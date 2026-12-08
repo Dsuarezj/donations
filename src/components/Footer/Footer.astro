@@ -48,6 +48,9 @@ const links = pages
         <a href={officialSnapshot.report.url} target="_blank" rel="noopener">{officialSourceName(officialSnapshot)}</a>
       </p>
       <p>{t("footer.privacy")}</p>
+      <p hidden>
+        <button type="button" class="site-footer__consent" data-consent-reset>{t("footer.consent")}</button>
+      </p>
       {
         (campaign.instagram_url || campaign.contact_email) && (
           <p class="site-footer__contact">
@@ -63,6 +66,12 @@ const links = pages
     </div>
   </div>
 </footer>
+
+<script>
+  import { mountConsentReset } from "@components/Consent/consent";
+
+  mountConsentReset();
+</script>
 
 <style>
   .site-footer {
@@ -121,6 +130,17 @@ const links = pages
     display: grid;
     gap: 0.5rem;
     align-content: start;
+  }
+
+  .site-footer__consent {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
 
   .site-footer__contact {

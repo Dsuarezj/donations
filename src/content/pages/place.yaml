@@ -40,7 +40,7 @@ modules:
     lead:
       es: "Publicaciones reales de Instagram sobre la situación en {place}."
       en: "Real Instagram posts about the situation in {place}."
-    limit: 3
+    limit: 6
   - type: testimonials
     eyebrow: { es: "Voces", en: "Voices" }
     heading: { es: "Lo que nos cuentan", en: "What people tell us" }

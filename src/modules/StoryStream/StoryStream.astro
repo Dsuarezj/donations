@@ -17,12 +17,16 @@ const { lang, place } = context;
 const t = useTranslations(lang);
 const placeName = place ? pick(place, "name", lang) : "";
 const fill = (text: string | undefined) => text?.replaceAll("{place}", placeName);
+const allPosts = (await getRows("stream"))
+  .filter((post) => post.published)
+  .sort((first, second) => (second.added_on ?? "").localeCompare(first.added_on ?? ""));
+
 const posts = place
-  ? (await getRows("stream"))
-      .filter((post) => post.published && post.location_id === place.id)
-      .sort((first, second) => (second.added_on ?? "").localeCompare(first.added_on ?? ""))
-      .slice(0, module.limit)
-  : [];
+  ? allPosts.filter((post) => post.location_id === place.id).slice(0, module.limit)
+  : [
+      ...allPosts.filter((post, index, list) => list.findIndex((item) => item.location_id === post.location_id) === index),
+      ...allPosts.filter((post, index, list) => list.findIndex((item) => item.location_id === post.location_id) !== index)
+    ].slice(0, module.limit);
 ---
 
 {
@@ -55,6 +59,8 @@ const posts = place
 }
 
 <script>
+  import { CONSENT_EVENT, currentConsent, saveConsent } from "@components/Consent/consent";
+
   const EMBED_SCRIPT_URL = "https://www.instagram.com/embed.js";
 
   declare global {
@@ -80,11 +86,17 @@ const posts = place
     document.body.append(script);
   }
 
-  for (const container of document.querySelectorAll<HTMLElement>("[data-story-stream]")) {
-    const button = container.querySelector<HTMLButtonElement>("[data-stream-load]");
-    const gate = container.querySelector<HTMLElement>("[data-stream-gate]");
-    button?.addEventListener("click", () => {
+  function activateStreams() {
+    if (currentConsent() !== "granted") {
+      return;
+    }
+    let mounted = false;
+    for (const container of document.querySelectorAll<HTMLElement>("[data-story-stream]")) {
+      container.querySelector<HTMLElement>("[data-stream-gate]")?.setAttribute("hidden", "");
       for (const item of container.querySelectorAll<HTMLElement>("[data-stream-post]")) {
+        if (item.dataset.streamLoaded === "true") {
+          continue;
+        }
         const url = item.dataset.streamPost;
         if (!url) {
           continue;
@@ -94,11 +106,21 @@ const posts = place
         quote.dataset.instgrmPermalink = url;
         quote.dataset.instgrmVersion = "14";
         item.replaceChildren(quote);
+        item.dataset.streamLoaded = "true";
+        mounted = true;
       }
-      gate?.setAttribute("hidden", "");
+    }
+    if (mounted) {
       loadInstagramEmbeds();
-    });
+    }
   }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-stream-load]")) {
+    button.addEventListener("click", () => saveConsent("granted"));
+  }
+
+  window.addEventListener(CONSENT_EVENT, activateStreams);
+  activateStreams();
 </script>
 
 <style>
@@ -127,22 +149,26 @@ const posts = place
 
   .stream__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 1.25rem;
-    align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem 1rem;
   }
 
   .stream__item {
     min-width: 0;
+    height: 34rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--surface);
   }
 
   .stream__fallback {
-    display: block;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 1.5rem;
     font-weight: 600;
+    text-align: center;
     text-decoration: none;
   }
 
@@ -155,5 +181,36 @@ const posts = place
     min-width: 0 !important;
     max-width: 100% !important;
     margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  @media (max-width: 47.99rem) {
+    .stream__grid {
+      display: flex;
+      gap: 0.85rem;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .stream__item {
+      flex: 0 0 85%;
+      height: 30rem;
+      scroll-snap-align: start;
+    }
+
+    .stream__item:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .stream__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>

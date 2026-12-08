@@ -1,6 +1,5 @@
 ---
 import Icon from "@components/Icon/Icon.astro";
-import Photo from "@components/Photo/Photo.astro";
 import ContactBadge from "@components/Place/ContactBadge.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize, pick } from "@i18n/localize";
@@ -34,9 +33,6 @@ const places = await Promise.all(
       places.map(({ place, href }) => (
         <li>
           <a class="card place-card" href={href}>
-            {place.image && (
-              <Photo src={place.image} alt={pick(place, "image_alt", lang)} widths={[400, 640, 900]} sizes="(min-width: 60rem) 33vw, 100vw" class="place-card__photo" />
-            )}
             <div class="place-card__body">
               <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
               <h3>{pick(place, "name", lang)}</h3>
@@ -91,7 +87,6 @@ const places = await Promise.all(
 
   .place-card {
     display: grid;
-    grid-template-rows: auto 1fr;
     overflow: hidden;
     text-decoration: none;
     transition:
@@ -102,12 +97,6 @@ const places = await Promise.all(
   .place-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow);
-  }
-
-  .place-card :global(.place-card__photo) {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
   }
 
   .place-card__body {

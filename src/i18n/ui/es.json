@@ -153,13 +153,20 @@
   "footer": {
     "tagline": "Ayudamos a que tu dinero llegue a donde hace falta.",
     "volunteers": "Iniciativa voluntaria e independiente, sin ánimo de lucro.",
-    "privacy": "Esta página no usa analítica ni cookies.",
+    "privacy": "Esta página no usa analítica ni cookies propias.",
+    "consent": "Cambiar mi elección sobre Instagram",
     "dataDate": "Datos actualizados el {date}",
     "explore": "Explorar",
     "officialData": "Cifras oficiales: {source}"
   },
   "sticky": {
     "text": "Tu ayuda llega a quien la necesita"
+  },
+  "consent": {
+    "title": "Contenido de Instagram",
+    "text": "Algunas páginas muestran publicaciones de Instagram sobre la emergencia. Si las aceptas, Instagram (Meta) puede guardar cookies. Puedes cambiar tu elección al pie de la página.",
+    "accept": "Mostrar Instagram",
+    "deny": "No mostrar"
   },
   "report": {
     "source": "Datos del {source}, publicado el {date}.",

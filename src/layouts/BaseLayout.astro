@@ -5,6 +5,7 @@ import "@fontsource-variable/inter";
 import "@styles/global.css";
 import { getImage } from "astro:assets";
 import socialPhoto from "@assets/photos/esmeraldas-pianguapi-cruce.jpg";
+import ConsentBanner from "@components/Consent/ConsentBanner.astro";
 import Footer from "@components/Footer/Footer.astro";
 import Header from "@components/Header/Header.astro";
 import InstallPrompt from "@components/InstallPrompt/InstallPrompt.astro";
@@ -63,6 +64,7 @@ const socialImage = await getImage({ src: socialPhoto, width: 1200, height: 630,
     <Footer lang={lang} />
     <StickyDonate lang={lang} />
     <InstallPrompt lang={lang} />
+    <ConsentBanner lang={lang} />
     <script>
       if (import.meta.env.PROD && "serviceWorker" in navigator) {
         window.addEventListener("load", () => {

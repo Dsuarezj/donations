@@ -184,12 +184,12 @@ modules:
       label: { es: "Donar una vez", en: "Give once" }
       to: { donate: once }
 
-  - type: gallery
+  - type: story-stream
     eyebrow: { es: "En imágenes", en: "In pictures" }
     heading: { es: "Así se ve la emergencia", en: "What the emergency looks like" }
     lead:
-      es: "Imágenes reales de las inundaciones en Ecuador."
-      en: "Real photographs of the floods in Ecuador."
+      es: "Publicaciones reales de Instagram desde los lugares más golpeados de Ecuador."
+      en: "Real Instagram posts from the hardest-hit places in Ecuador."
     limit: 6
 
   - type: testimonials

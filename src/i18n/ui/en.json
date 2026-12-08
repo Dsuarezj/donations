@@ -153,13 +153,20 @@
   "footer": {
     "tagline": "We help your money reach the places where it is needed.",
     "volunteers": "An independent, non-profit volunteer initiative.",
-    "privacy": "This site uses no analytics and sets no cookies.",
+    "privacy": "This site uses no analytics and sets no cookies of its own.",
+    "consent": "Change my choice about Instagram",
     "dataDate": "Data updated {date}",
     "explore": "Explore",
     "officialData": "Official figures: {source}"
   },
   "sticky": {
     "text": "Your help reaches the people who need it"
+  },
+  "consent": {
+    "title": "Instagram content",
+    "text": "Some pages show Instagram posts about the emergency. If you accept them, Instagram (Meta) may store cookies. You can change your choice at the bottom of the page.",
+    "accept": "Show Instagram",
+    "deny": "Do not show"
   },
   "report": {
     "source": "Data from {source}, published on {date}.",
