@@ -1,0 +1,277 @@
+---
+import { getCollection } from "astro:content";
+import ActionLink from "@components/ActionLink.astro";
+import BrandMark from "@components/BrandMark.astro";
+import Icon from "@components/Icon/Icon.astro";
+import { site } from "@config/site";
+import { languageInfo, languages, type Lang } from "@i18n/config";
+import { localize } from "@i18n/localize";
+import { localizedPath } from "@i18n/paths";
+import { useTranslations } from "@i18n/ui";
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const pages = await getCollection("pages");
+const items = pages
+  .filter((page) => page.data.nav)
+  .sort((first, second) => first.data.nav!.order - second.data.nav!.order)
+  .map((page) => ({ label: localize(page.data.nav!.label, lang), href: localizedPath(lang, page.data.path[lang]) }));
+const currentPath = Astro.url.pathname;
+const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: { donate: "monthly" as const } };
+---
+
+<header class="site-header" data-theme="ink" data-site-header>
+  <div class="wrap site-header__bar">
+    <a class="brand" href={localizedPath(lang)}>
+      <BrandMark />
+      <span>{site.name[lang]}</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label={t("nav.main")} data-site-nav>
+      <ul role="list">
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={currentPath.startsWith(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="site-nav__donate">
+        <ActionLink action={donate} lang={lang} block />
+      </div>
+    </nav>
+
+    <div class="site-header__tools">
+      <div class="language-switch" role="group" aria-label={t("nav.language")}>
+        {
+          languages.map((code) => (
+            <a
+              href={alternates[code]}
+              hreflang={code}
+              lang={code}
+              data-language={code}
+              aria-current={code === lang ? "true" : undefined}
+              aria-label={code === lang ? languageInfo[code].name : t("nav.switchTo", { language: languageInfo[code].name })}
+            >
+              {languageInfo[code].short}
+            </a>
+          ))
+        }
+      </div>
+      <div class="site-header__donate">
+        <ActionLink action={donate} lang={lang} />
+      </div>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="visually-hidden">{t("nav.menu")}</span>
+        <Icon name="menu" class="menu-toggle__open" />
+        <Icon name="close" class="menu-toggle__close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(12, 27, 42, 0.94);
+    color: var(--fg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand :global(.brand-mark) {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .site-header__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .language-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .language-switch a {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    min-height: 2.25rem;
+    padding-inline: 0.5rem;
+    border-radius: 999px;
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--fg-muted);
+  }
+
+  .language-switch a[aria-current="true"] {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .site-header__donate :global(.btn) {
+    min-height: 2.6rem;
+    padding: 0.4rem 1.1rem;
+    font-size: var(--step--1);
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle :global(.menu-toggle__close),
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__open) {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded="true"] :global(.menu-toggle__close) {
+    display: block;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .site-nav a:not(:global(.btn)) {
+    display: block;
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--fg-muted);
+  }
+
+  .site-nav a:not(:global(.btn)):hover,
+  .site-nav a[aria-current="page"] {
+    color: var(--fg);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .site-nav__donate {
+    display: none;
+  }
+
+  @media (max-width: 71.99rem) {
+    .site-header__donate {
+      display: none;
+    }
+
+    .site-nav {
+      position: absolute;
+      inset: 100% 0 auto 0;
+      display: none;
+      padding: 1rem var(--gutter) 1.5rem;
+      background: var(--ink);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+    }
+
+    .site-nav[data-open] {
+      display: block;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .site-nav a:not(:global(.btn)) {
+      padding: 0.9rem 0.25rem;
+      border-radius: 0;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--step-1);
+      color: var(--fg);
+    }
+
+    .site-nav__donate {
+      display: block;
+      margin-top: 1.25rem;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .brand span {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<script>
+  import { LANGUAGE_STORAGE_KEY } from "@i18n/config";
+
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const nav = document.querySelector<HTMLElement>("[data-site-nav]");
+
+  function setMenu(open: boolean) {
+    toggle?.setAttribute("aria-expanded", String(open));
+    nav?.toggleAttribute("data-open", open);
+  }
+
+  toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  nav?.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("a")) {
+      setMenu(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setMenu(false);
+    }
+  });
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-language]")) {
+    link.addEventListener("click", () => localStorage.setItem(LANGUAGE_STORAGE_KEY, link.dataset.language ?? ""));
+  }
+</script>

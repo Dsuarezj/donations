@@ -1,0 +1,139 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import Photo from "@components/Photo/Photo.astro";
+import ContactBadge from "@components/Place/ContactBadge.astro";
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getPlaces } from "@services/content";
+import { getPlaceHref } from "@services/links";
+import { formatNumber } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"place-list">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang, place: currentPlace } = context;
+const t = useTranslations(lang);
+const places = await Promise.all(
+  (await getPlaces())
+    .filter((place) => place.id !== currentPlace?.id)
+    .map(async (place) => ({ place, href: await getPlaceHref(place.id, lang) }))
+);
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+  <ul class:list={["place-list", currentPlace && "place-list--row"]} role="list">
+    {
+      places.map(({ place, href }) => (
+        <li>
+          <a class="card place-card" href={href}>
+            {place.image && (
+              <Photo src={place.image} alt={pick(place, "image_alt", lang)} widths={[400, 640, 900]} sizes="(min-width: 60rem) 33vw, 100vw" class="place-card__photo" />
+            )}
+            <div class="place-card__body">
+              <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
+              <h3>{pick(place, "name", lang)}</h3>
+              <p class="fine-print">{pick(place, "region", lang)}</p>
+              <p>{pick(place, "headline", lang)}</p>
+              {place.people_affected && (
+                <p class="place-card__figure">
+                  <strong>{formatNumber(place.people_affected, lang)}</strong> {t("place.people")}
+                </p>
+              )}
+              <ContactBadge confirmed={place.field_contact} lang={lang} />
+              <span class="text-link">
+                {t("common.learnMore")}
+                <Icon name="arrow" />
+              </span>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Block>
+
+<style>
+  .place-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+
+  .place-list li {
+    display: grid;
+  }
+
+  @media (max-width: 47.99rem) {
+    .place-list--row {
+      position: relative;
+      display: flex;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .place-list--row li {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+    }
+  }
+
+  .place-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    text-decoration: none;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .place-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .place-card :global(.place-card__photo) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .place-card__body {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.55rem;
+    padding: 1.3rem;
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  h3 + .fine-print {
+    margin-top: -0.4rem;
+    font-weight: 600;
+  }
+
+  .place-card__figure strong {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--number);
+  }
+
+  .text-link {
+    margin-top: 0.4rem;
+  }
+</style>

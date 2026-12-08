@@ -1,0 +1,42 @@
+path: { en: places, es: lugares }
+title: { es: "Lugares afectados", en: "Affected places" }
+description:
+  es: "Mapa y lista de los lugares de Ecuador más golpeados por El Niño, con cifras oficiales y lo que hace falta en cada uno."
+  en: "Map and list of the places in Ecuador hit hardest by El Niño, with official figures and what is needed in each one."
+nav:
+  order: 1
+  label: { es: "Lugares", en: "Places" }
+modules:
+  - type: page-header
+    eyebrow: { es: "Dónde", en: "Where" }
+    title: { es: "Los lugares más golpeados", en: "The hardest-hit places" }
+    lead:
+      es: "Estos son los puntos donde El Niño ha causado los mayores desastres desde agosto. La lista crece: añadimos lugares a medida que ocurren nuevas emergencias."
+      en: "These are the points where El Niño has caused the worst disasters since August. The list grows: we add places as new emergencies happen."
+  - type: crisis-map
+    anchor: map
+    theme: sand
+    heading: { es: "Mapa de la emergencia", en: "Map of the emergency" }
+    lead:
+      es: "Toca un punto para ver cuántas familias están afectadas y qué necesitan."
+      en: "Tap a point to see how many families are affected and what they need."
+    alerts: false
+    action:
+      label: { es: "Ver todos los puntos del informe oficial", en: "See every point in the official report" }
+      to: { page: situation }
+  - type: place-list
+    heading: { es: "Lugar por lugar", en: "Place by place" }
+    lead:
+      es: "Cada lugar tiene su propia página, con lo que pasó, lo que se necesita y lo que hemos entregado."
+      en: "Each place has its own page, with what happened, what is needed and what we have delivered."
+  - type: donate-band
+    theme: ocean
+    title:
+      es: "Tu donación llega al lugar donde más falta hace cada semana"
+      en: "Your donation goes to the place where it is most needed each week"
+    action:
+      label: { es: "Donar cada mes", en: "Give monthly" }
+      to: { donate: monthly }
+    secondary:
+      label: { es: "Donar una vez", en: "Give once" }
+      to: { donate: once }

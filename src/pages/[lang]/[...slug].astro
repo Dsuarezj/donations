@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import type { Row } from "@content/tables";
+import { languages, type Lang } from "@i18n/config";
+import { pick, localize } from "@i18n/localize";
+import { localizedPath } from "@i18n/paths";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import MingaBody from "@minga/MingaBody.astro";
+import type { Page } from "@minga/schema";
+import { getPlaces } from "@services/content";
+import { PLACES_PAGE_ID } from "@services/links";
+
+interface Props {
+  pageId: string;
+  page: Page;
+  place?: Row<"locations">;
+  placesSlug: Record<Lang, string>;
+}
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages");
+  const places = await getPlaces();
+  const placesPage = pages.find((page) => page.id === PLACES_PAGE_ID);
+  const placeTemplate = pages.find((page) => page.data.template === "place");
+  if (!placesPage || !placeTemplate) {
+    throw new Error('The pages collection needs a "places" page and a page with template "place".');
+  }
+  const placesSlug = Object.fromEntries(languages.map((lang) => [lang, placesPage.data.path[lang] ?? ""])) as Record<Lang, string>;
+
+  return languages.flatMap((lang) => [
+    ...pages
+      .filter((page) => page.data.template === "page")
+      .map((page) => ({
+        params: { lang, slug: page.data.path[lang] || undefined },
+        props: { pageId: page.id, page: page.data, placesSlug }
+      })),
+    ...places.map((place) => ({
+      params: { lang, slug: `${placesSlug[lang]}/${place.id}` },
+      props: { pageId: placeTemplate.id, page: placeTemplate.data, place, placesSlug }
+    }))
+  ]);
+}
+
+const { pageId, page, place, placesSlug } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const alternates = Object.fromEntries(
+  languages.map((code) => [code, place ? localizedPath(code, placesSlug[code], place.id) : localizedPath(code, page.path[code])])
+) as Record<Lang, string>;
+const title = place ? `${pick(place, "name", lang)}, ${pick(place, "region", lang)}` : localize(page.title, lang);
+const description = place ? pick(place, "summary", lang) : localize(page.description, lang);
+---
+
+<BaseLayout lang={lang} title={title} description={description} alternates={alternates} isHome={pageId === "home"}>
+  <MingaBody modules={page.modules} context={{ lang, pageId, place }} />
+</BaseLayout>

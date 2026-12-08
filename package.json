@@ -1,0 +1,37 @@
+{
+  "name": "ayuda-que-llega",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ayuda que Llega / Aid That Arrives: sitio de la campaña de ayuda por El Niño en Ecuador.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "check": "astro check",
+    "test": "vitest run",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "sync:official": "node scripts/sync-official.ts",
+    "sync:media": "node scripts/sync-media.ts",
+    "export:sheets": "node scripts/export-sheets-csv.ts",
+    "icons": "node scripts/generate-icons.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "astro": "^7.4.14",
+    "leaflet": "^1.9.4",
+    "sharp": "^0.35.6",
+    "unpdf": "^3.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.0",
+    "vitest": "~5.1.2"
+  }
+}

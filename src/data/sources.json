@@ -1,0 +1,130 @@
+[
+  {
+    "id": "national-efe",
+    "location_id": "national",
+    "title": "El fenómeno de El Niño en Ecuador deja 47 fallecidos y más de 180.000 afectados desde agosto",
+    "publisher": "EFE",
+    "url": "https://efe.com/medio-ambiente/2026-12-08/fenomeno-el-nino-ecuador-fallecidos-afectados/",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "national-un3",
+    "location_id": "national",
+    "title": "Ecuador: ENOS, lluvia e inundaciones. Flash Update n.º 03",
+    "publisher": "Naciones Unidas en Ecuador (ReliefWeb)",
+    "url": "https://reliefweb.int/report/ecuador/ecuador-enos-lluvia-e-inundaciones-flash-update-no-03-al-6-de-diciembre-2026",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "national-un2",
+    "location_id": "national",
+    "title": "Ecuador: ENOS, lluvia e inundaciones. Flash Update n.º 02",
+    "publisher": "Naciones Unidas en Ecuador (ReliefWeb)",
+    "url": "https://reliefweb.int/report/ecuador/ecuador-enos-lluvia-e-inundaciones-flash-update-no-02-al-17-de-noviembre-2026",
+    "date": "2026-11-19"
+  },
+  {
+    "id": "national-ifrc",
+    "location_id": "national",
+    "title": "Ecuador ENSO Floods 2026: DREF Operational Update (MDREC032)",
+    "publisher": "IFRC (ReliefWeb)",
+    "url": "https://reliefweb.int/report/ecuador/ecuador-enso-floods-2026-dref-operational-update-mdrec032",
+    "date": "2026-11-19"
+  },
+  {
+    "id": "sv-un3",
+    "location_id": "san-vicente",
+    "title": "Ecuador: ENOS, lluvia e inundaciones. Flash Update n.º 03",
+    "publisher": "Naciones Unidas en Ecuador (ReliefWeb)",
+    "url": "https://reliefweb.int/report/ecuador/ecuador-enos-lluvia-e-inundaciones-flash-update-no-03-al-6-de-diciembre-2026",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "sv-elcomercio",
+    "location_id": "san-vicente",
+    "title": "Más de 9 000 personas reciben atención tras las inundaciones en San Vicente",
+    "publisher": "El Comercio",
+    "url": "https://www.elcomercio.com/actualidad/ecuador/mas-de-9-000-personas-reciben-atencion-tras-inundaciones-san-vicente/",
+    "date": "2026-12-06"
+  },
+  {
+    "id": "sv-efe",
+    "location_id": "san-vicente",
+    "title": "El fenómeno de El Niño en Ecuador deja 47 fallecidos y más de 180.000 afectados desde agosto",
+    "publisher": "EFE",
+    "url": "https://efe.com/medio-ambiente/2026-12-08/fenomeno-el-nino-ecuador-fallecidos-afectados/",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "sc-afp",
+    "location_id": "santa-cruz",
+    "title": "Más de 7.000 afectados por graves inundaciones en Galápagos asociadas a El Niño",
+    "publisher": "AFP, vía RFI",
+    "url": "https://www.rfi.fr/es/m%C3%A1s-noticias/20261122-m%C3%A1s-de-7-000-afectados-por-graves-inundaciones-en-gal%C3%A1pagos-asociadas-a-el-ni%C3%B1o",
+    "date": "2026-11-22"
+  },
+  {
+    "id": "sc-elcomercio",
+    "location_id": "santa-cruz",
+    "title": "Galápagos enfrenta nuevas inundaciones y evacuaciones en Santa Cruz",
+    "publisher": "El Comercio",
+    "url": "https://www.elcomercio.com/actualidad/ecuador/galapagos-enfrenta-nuevas-inundaciones-evacuaciones-santa-cruz/",
+    "date": "2026-11-21"
+  },
+  {
+    "id": "es-un3",
+    "location_id": "esmeraldas",
+    "title": "Ecuador: ENOS, lluvia e inundaciones. Flash Update n.º 03",
+    "publisher": "Naciones Unidas en Ecuador (ReliefWeb)",
+    "url": "https://reliefweb.int/report/ecuador/ecuador-enos-lluvia-e-inundaciones-flash-update-no-03-al-6-de-diciembre-2026",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "es-eluniverso",
+    "location_id": "esmeraldas",
+    "title": "Gobierno moviliza kits humanitarios, brigadas médicas y maquinaria a nueve provincias por las lluvias",
+    "publisher": "El Universo",
+    "url": "https://www.eluniverso.com/comunidad/ecuador/gobierno-moviliza-kits-humanitarios-brigadas-medicas-y-maquinaria-a-nueve-provincias-por-las-lluvias-nota/",
+    "date": "2026-12-06"
+  },
+  {
+    "id": "ba-lahora",
+    "location_id": "babahoyo",
+    "title": "Babahoyo mantiene cinco espacios de acogida para familias afectadas por las inundaciones",
+    "publisher": "La Hora",
+    "url": "https://www.lahora.com.ec/losrios/babahoyo-mantiene-cinco-espacios-de-acogida-para-familias-afectadas-por-las-inundaciones-20261202-0018.html",
+    "date": "2026-12-02"
+  },
+  {
+    "id": "ba-primicias",
+    "location_id": "babahoyo",
+    "title": "Imágenes del fenómeno de El Niño en Los Ríos: Babahoyo, bajo el agua",
+    "publisher": "Primicias",
+    "url": "https://www.primicias.ec/sociedad/imagenes-fenomeno-elnino-losrios-babahoyo-lluvias-inundaciones-ecuador-138073/",
+    "date": "2026-11-26"
+  },
+  {
+    "id": "mi-eluniverso",
+    "location_id": "milagro",
+    "title": "Lluvias y desbordamiento de ríos anegaron barrios de Milagro y de otros cinco cantones de Guayas",
+    "publisher": "El Universo",
+    "url": "https://www.eluniverso.com/comunidad/ecuador/lluvias-y-desbordamiento-de-rios-anegaron-barrios-de-milagro-y-de-otros-cinco-cantones-de-guayas-nota/",
+    "date": "2026-11-27"
+  },
+  {
+    "id": "ch-eluniverso",
+    "location_id": "chone",
+    "title": "Chone declara emergencia por lluvias e inundaciones de El Niño",
+    "publisher": "El Universo",
+    "url": "https://www.eluniverso.com/comunidad/ecuador/chone-declara-emergencia-por-lluvias-e-inundaciones-de-el-nino-nota/",
+    "date": "2026-12-03"
+  },
+  {
+    "id": "ma-eluniverso",
+    "location_id": "machala",
+    "title": "Machala habilita un segundo albergue tras llenarse el Coliseo 3000 por las inundaciones",
+    "publisher": "El Universo",
+    "url": "https://www.eluniverso.com/comunidad/ecuador/machala-habilita-un-segundo-albergue-tras-llenarse-el-coliseo-3000-por-las-inundaciones-nota/",
+    "date": "2026-10-28"
+  }
+]

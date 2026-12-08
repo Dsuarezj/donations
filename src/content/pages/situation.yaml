@@ -1,0 +1,39 @@
+path: { en: situation, es: situacion }
+title: { es: "Situación según el informe oficial", en: "Situation according to the official report" }
+description:
+  es: "Todos los puntos afectados por El Niño en Ecuador según el último informe de la Secretaría Nacional de Gestión de Riesgos: mapa, cifras por provincia y albergues abiertos."
+  en: "Every place affected by El Niño in Ecuador according to the latest report of the National Secretariat for Risk Management: map, figures by province and open shelters."
+nav:
+  order: 1.5
+  label: { es: "Situación", en: "Situation" }
+modules:
+  - type: page-header
+    eyebrow: { es: "Informe oficial", en: "Official report" }
+    title: { es: "Todos los puntos de la emergencia", en: "Every point of the emergency" }
+    lead:
+      es: "Aquí está todo lo que recoge el último informe de situación de la Secretaría Nacional de Gestión de Riesgos de Ecuador. Se actualiza solo con cada informe nuevo."
+      en: "Here is everything in the latest situation report from Ecuador's National Secretariat for Risk Management. It updates itself with every new report."
+  - type: crisis-map
+    anchor: map
+    theme: sand
+    heading: { es: "Mapa completo", en: "Full map" }
+    lead:
+      es: "Los lugares que seguimos, con su nivel de impacto, y en blanco los nuevos puntos del informe oficial donde todavía no tenemos contacto."
+      en: "The places we follow, with their level of impact, and in white the new points in the official report where we do not have a contact yet."
+  - type: official-report
+    anchor: report
+    heading: { es: "Las cifras del informe", en: "The figures in the report" }
+    lead:
+      es: "Cifras acumuladas desde el 29 de agosto de 2026, cuando se declaró la alerta roja por El Niño."
+      en: "Cumulative figures since 29 August 2026, when the red alert for El Niño was declared."
+  - type: donate-band
+    theme: ocean
+    title:
+      es: "Detrás de cada cifra hay familias que necesitan lo básico cada día"
+      en: "Behind every figure there are families who need the basics every day"
+    action:
+      label: { es: "Donar cada mes", en: "Give monthly" }
+      to: { donate: monthly }
+    secondary:
+      label: { es: "Donar una vez", en: "Give once" }
+      to: { donate: once }

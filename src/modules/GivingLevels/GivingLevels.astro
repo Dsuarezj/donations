@@ -1,0 +1,107 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getRows } from "@services/content";
+import { formatMoney } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"giving-levels">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+const estimates = (await getRows("estimates")).sort((first, second) => first.amount - second.amount);
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+  <ul class="giving" role="list">
+    {
+      estimates.map((estimate) => (
+        <li class="card">
+          <Icon name={estimate.category} />
+          <p class="giving__amount">{formatMoney(estimate.amount, estimate.currency, lang)}</p>
+          <p>
+            <span class="giving__verb">{t("giving.could")}</span> {pick(estimate, "text", lang)}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="giving__footer">
+    <ActionLink action={module.action} lang={lang} large />
+    <p class="fine-print">
+      <strong>{t("giving.disclaimerLabel")}:</strong>
+      {localize(module.disclaimer, lang)}
+    </p>
+  </div>
+</Block>
+
+<style>
+  .giving {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+  }
+
+  .giving li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.5rem 1.4rem;
+  }
+
+  .giving :global(svg) {
+    width: 1.9rem;
+    height: 1.9rem;
+    color: var(--accent);
+  }
+
+  .giving__amount {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--number);
+  }
+
+  .giving__verb {
+    font-weight: 700;
+  }
+
+  @media (max-width: 35.99rem) {
+    .giving li {
+      grid-template-columns: 5.5rem 1fr;
+      align-items: center;
+      gap: 0.25rem 1rem;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .giving :global(svg) {
+      display: none;
+    }
+
+    .giving__amount {
+      font-size: var(--step-2);
+    }
+  }
+
+  .giving__footer {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .giving__footer .fine-print {
+    max-width: 44rem;
+  }
+</style>

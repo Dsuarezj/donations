@@ -1,0 +1,92 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import type { Row } from "@content/tables";
+import type { Lang } from "@i18n/config";
+import { pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  needs: Row<"needs">[];
+  lang: Lang;
+  detailed?: boolean;
+}
+
+const { needs, lang, detailed = false } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ul role="list" class="need-list">
+  {
+    needs.map((need) => (
+      <li>
+        <Icon name={need.category} class="need-list__icon" />
+        <div>
+          <p class="need-list__item">{pick(need, "item", lang)}</p>
+          {detailed && pick(need, "note", lang) && <p class="need-list__note">{pick(need, "note", lang)}</p>}
+          {detailed && (
+            <p class="fine-print">
+              {pick(need, "reported_by", lang) && `${t("place.reportedBy", { who: pick(need, "reported_by", lang) })} · `}
+              {formatDate(need.updated_on, lang, "short")}
+            </p>
+          )}
+        </div>
+        <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
+          {need.status === "partial" ? t("needStatus.partial") : t(`urgency.${need.urgency}`)}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .need-list {
+    display: grid;
+  }
+
+  .need-list li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 0.25rem 0.85rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .need-list li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .need-list :global(.need-list__icon) {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.1rem;
+    color: var(--accent);
+  }
+
+  .need-list__item {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .need-list__note {
+    font-size: 0.95rem;
+    color: var(--fg-muted);
+  }
+
+  .chip {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 26rem) {
+    .need-list li {
+      grid-template-columns: auto 1fr;
+    }
+
+    .chip {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+</style>

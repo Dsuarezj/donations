@@ -1,0 +1,27 @@
+---
+import { localize, paragraphs } from "@i18n/localize";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+
+interface Props {
+  module: ModuleOf<"prose">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+---
+
+<Block module={module} narrow>
+  <div class="prose">
+    {module.heading && <h2>{localize(module.heading, lang)}</h2>}
+    {paragraphs(localize(module.body, lang)).map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+</Block>
+
+<style>
+  h2 {
+    font-size: var(--step-3);
+  }
+</style>

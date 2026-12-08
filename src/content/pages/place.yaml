@@ -1,0 +1,53 @@
+template: place
+path: { en: place, es: lugar }
+title: { es: "Lugar afectado", en: "Affected place" }
+description: { es: "Qué pasó, qué se necesita y qué hemos entregado.", en: "What happened, what is needed and what we have delivered." }
+modules:
+  - type: place-header
+    primary:
+      label: { es: "Donar para este lugar", en: "Donate for this place" }
+      to: { donate: monthly }
+  - type: place-story
+    heading: { es: "Qué pasó en {place}", en: "What happened in {place}" }
+    sourcesHeading: { es: "Fuentes", en: "Sources" }
+  - type: needs-board
+    anchor: needs
+    theme: sand
+    eyebrow: { es: "Qué hace falta", en: "What is needed" }
+    heading: { es: "Qué hace falta aquí", en: "What is needed here" }
+    action:
+      label: { es: "Ayudar a cubrir esta lista", en: "Help cover this list" }
+      to: { donate: monthly }
+  - type: ledger
+    anchor: deliveries
+    eyebrow: { es: "Entregas", en: "Deliveries" }
+    heading: { es: "Lo que hemos entregado aquí", en: "What we have delivered here" }
+    emptyTitle: { es: "Todavía no hay entregas en este lugar", en: "There are no deliveries in this place yet" }
+    emptyText:
+      es: "Cuando hagamos la primera, verás aquí estos datos de cada compra:"
+      en: "When we make the first one, you will see these details for every purchase:"
+    action:
+      label: { es: "Ver todas las compras", en: "See all purchases" }
+      to: { page: transparency }
+  - type: gallery
+    theme: sand
+    eyebrow: { es: "Fotos", en: "Photos" }
+    heading: { es: "Imágenes de la zona", en: "Images from the area" }
+  - type: story-stream
+    anchor: stream
+    eyebrow: { es: "En redes", en: "On social media" }
+    heading: { es: "Lo que se cuenta desde {place}", en: "What is being shared from {place}" }
+    lead:
+      es: "Publicaciones reales de Instagram sobre la situación en {place}."
+      en: "Real Instagram posts about the situation in {place}."
+    limit: 3
+  - type: testimonials
+    eyebrow: { es: "Voces", en: "Voices" }
+    heading: { es: "Lo que nos cuentan", en: "What people tell us" }
+  - type: updates
+    eyebrow: { es: "Bitácora", en: "Field log" }
+    heading: { es: "Novedades de este lugar", en: "News from this place" }
+  - type: place-list
+    theme: sand
+    eyebrow: { es: "Otros lugares", en: "Other places" }
+    heading: { es: "La emergencia no está en un solo punto", en: "The emergency is not in a single place" }

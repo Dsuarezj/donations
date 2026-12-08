@@ -1,0 +1,78 @@
+---
+import BrandMark from "@components/BrandMark.astro";
+import { site } from "@config/site";
+import { fallbackLang, languageInfo, languages } from "@i18n/config";
+import { localizedPath } from "@i18n/paths";
+import "@styles/global.css";
+---
+
+<!doctype html>
+<html lang={fallbackLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name.es} · {site.name.en}</title>
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="robots" content="noindex" />
+    <noscript><meta http-equiv="refresh" content={`0; url=${localizedPath(fallbackLang)}`} /></noscript>
+  </head>
+  <body data-theme="ink">
+    <main class="language-gate" data-language-gate data-paths={JSON.stringify(Object.fromEntries(languages.map((lang) => [lang, localizedPath(lang)])))}>
+      <BrandMark />
+      <h1>{site.name.es} · {site.name.en}</h1>
+      <ul role="list">
+        {
+          languages.map((lang) => (
+            <li>
+              <a class="btn btn--solid" href={localizedPath(lang)} hreflang={lang} lang={lang}>
+                {languageInfo[lang].name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+    <script>
+      import { LANGUAGE_STORAGE_KEY } from "@i18n/config";
+      import { resolveLanguage } from "@i18n/detect";
+
+      const gate = document.querySelector<HTMLElement>("[data-language-gate]");
+      const paths = JSON.parse(gate?.dataset.paths ?? "{}");
+      const deviceLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
+      location.replace(paths[resolveLanguage(localStorage.getItem(LANGUAGE_STORAGE_KEY), deviceLanguages)]);
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    background: var(--ink);
+    color: #f4f1ea;
+  }
+
+  .language-gate {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.25rem;
+    min-height: 100svh;
+    padding: var(--gutter);
+    text-align: center;
+  }
+
+  .language-gate :global(.brand-mark) {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  h1 {
+    font-size: var(--step-2);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@components/Icon/Icon.astro";
+import { findLocalPhoto, isRemotePhoto } from "@services/photos";
+
+interface Props {
+  src?: string;
+  alt: string;
+  placeholder?: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  placeholder,
+  widths = [480, 800, 1200, 1600],
+  sizes = "(min-width: 60rem) 50vw, 100vw",
+  eager = false,
+  class: className
+} = Astro.props;
+const isRemote = Boolean(src && isRemotePhoto(src));
+const local = src && !isRemote ? findLocalPhoto(src) : undefined;
+---
+
+{
+  local ? (
+    <Image
+      src={local}
+      alt={alt}
+      widths={widths.filter((width) => width <= local.width).concat(local.width)}
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      class={className}
+    />
+  ) : isRemote ? (
+    <img src={src} alt={alt} loading="lazy" decoding="async" class={className} />
+  ) : (
+    <div class:list={["photo-placeholder", className]} role="img" aria-label={placeholder ?? alt}>
+      <Icon name="camera" />
+      {placeholder && <span>{placeholder}</span>}
+    </div>
+  )
+}
+
+<style>
+  .photo-placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    min-height: 12rem;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--fg-muted, #505c68);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgba(28, 110, 140, 0.07) 14px 15px),
+      linear-gradient(160deg, var(--foam), var(--sand-deep));
+  }
+
+  .photo-placeholder svg {
+    width: 2rem;
+    height: 2rem;
+    opacity: 0.7;
+  }
+</style>

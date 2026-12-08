@@ -1,0 +1,144 @@
+---
+import { getCollection } from "astro:content";
+import BrandMark from "@components/BrandMark.astro";
+import { site } from "@config/site";
+import type { Lang } from "@i18n/config";
+import { localize } from "@i18n/localize";
+import { localizedPath } from "@i18n/paths";
+import { useTranslations } from "@i18n/ui";
+import { getCampaign, officialSnapshot } from "@services/content";
+import { officialSourceName } from "@services/official";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const campaign = await getCampaign();
+const pages = await getCollection("pages");
+const links = pages
+  .filter((page) => page.data.template === "page" && page.id !== "home")
+  .sort((first, second) => (first.data.nav?.order ?? 99) - (second.data.nav?.order ?? 99))
+  .map((page) => ({ label: localize(page.data.nav?.label ?? page.data.title, lang), href: localizedPath(lang, page.data.path[lang]) }));
+---
+
+<footer class="site-footer" data-theme="ink">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__about">
+      <a class="site-footer__brand" href={localizedPath(lang)}>
+        <BrandMark />
+        <span>{site.name[lang]}</span>
+      </a>
+      <p>{t("footer.tagline")}</p>
+      <p class="fine-print">{t("footer.volunteers")}</p>
+    </div>
+    <nav aria-label={t("footer.explore")}>
+      <h2>{t("footer.explore")}</h2>
+      <ul role="list">
+        <li><a href={localizedPath(lang)}>{t("common.home")}</a></li>
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__meta fine-print">
+      <p>{t("footer.dataDate", { date: formatDate(campaign.updated_on, lang) })}</p>
+      <p>
+        {t("footer.officialData", { source: "" })}
+        <a href={officialSnapshot.report.url} target="_blank" rel="noopener">{officialSourceName(officialSnapshot)}</a>
+      </p>
+      <p>{t("footer.privacy")}</p>
+      {
+        (campaign.instagram_url || campaign.contact_email) && (
+          <p class="site-footer__contact">
+            {campaign.instagram_url && (
+              <a href={campaign.instagram_url} target="_blank" rel="noopener">
+                Instagram
+              </a>
+            )}
+            {campaign.contact_email && <a href={`mailto:${campaign.contact_email}`}>{campaign.contact_email}</a>}
+          </p>
+        )
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(2.5rem, 6vw, 4rem) calc(clamp(2.5rem, 6vw, 4rem) + 4.5rem);
+    background: var(--bg);
+    color: var(--fg);
+    border-top: 1px solid var(--line);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .site-footer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-footer__about {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 26rem;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  nav ul {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer__meta {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .site-footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .site-footer {
+      padding-bottom: clamp(2.5rem, 6vw, 4rem);
+    }
+  }
+</style>

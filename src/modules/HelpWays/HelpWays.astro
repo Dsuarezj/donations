@@ -1,0 +1,72 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import SectionHead from "@components/SectionHead.astro";
+import Share from "@components/Share/Share.astro";
+import { localize } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+
+interface Props {
+  module: ModuleOf<"help-ways">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+  <ul class="help-ways" role="list">
+    {
+      module.ways.map((way, index) => (
+        <li class:list={["card", index === 0 && "help-ways__main"]}>
+          <Icon name={way.icon} />
+          <h3>{localize(way.title, lang)}</h3>
+          <p>{localize(way.text, lang)}</p>
+          {way.action && <ActionLink action={way.action} lang={lang} variant={index === 0 ? undefined : "text"} />}
+          {way.share && <Share lang={lang} text={t("share.text")} />}
+        </li>
+      ))
+    }
+  </ul>
+</Block>
+
+<style>
+  .help-ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+  }
+
+  .help-ways li {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: 1.6rem 1.5rem;
+  }
+
+  .help-ways__main {
+    border-color: var(--coral);
+    border-width: 2px;
+  }
+
+  .help-ways li > :global(svg) {
+    width: 2.1rem;
+    height: 2.1rem;
+    color: var(--accent);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  p {
+    color: var(--fg-muted);
+  }
+</style>

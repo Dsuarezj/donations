@@ -1,0 +1,194 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { localize } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { officialSnapshot } from "@services/content";
+import { officialSourceName, rankProvinces } from "@services/official";
+import { formatDate, formatNumber } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"official-report">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+const { national, report, shelters } = officialSnapshot;
+const totals = [
+  { value: national.impacted, label: t("report.impacted") },
+  { value: national.affected, label: t("report.affected") },
+  { value: national.displaced, label: t("report.displaced") },
+  { value: national.deaths, label: t("report.deaths") },
+  { value: national.homesAffected, label: t("report.homesAffected") },
+  { value: national.homesDestroyed, label: t("report.homesDestroyed") },
+  { value: national.cantons, label: t("report.cantons") },
+  { value: national.shelteredPeople, label: t("report.sheltered") }
+].filter((total) => total.value > 0);
+const provinces = rankProvinces(officialSnapshot);
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+
+  <p class="fine-print report__source">
+    {t("report.source", { source: officialSourceName(officialSnapshot), date: formatDate(report.publishedOn, lang) })}{" "}
+    <a href={report.url} target="_blank" rel="noopener">
+      {t("map.openReport")}
+      <span class="visually-hidden">{t("a11y.newTab")}</span>
+    </a>
+  </p>
+
+  <dl class="report__totals">
+    {
+      totals.map((total) => (
+        <div class="card">
+          <dt>{formatNumber(total.value, lang)}</dt>
+          <dd>{total.label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h3>{t("report.provincesHeading")}</h3>
+  <div class="report__table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t("report.province")}</th>
+          <th scope="col">{t("report.events")}</th>
+          <th scope="col">{t("report.impacted")}</th>
+          <th scope="col">{t("report.displaced")}</th>
+          <th scope="col">{t("report.deaths")}</th>
+          <th scope="col">{t("report.homesAffected")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          provinces.map((province) => (
+            <tr>
+              <th scope="row">{province.name}</th>
+              <td>{formatNumber(province.events, lang)}</td>
+              <td>{formatNumber(province.impacted, lang)}</td>
+              <td>{formatNumber(province.displaced, lang)}</td>
+              <td>{formatNumber(province.deaths, lang)}</td>
+              <td>{formatNumber(province.homesAffected, lang)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  {
+    shelters.length > 0 && (
+      <>
+        <h3>{t("report.sheltersHeading")}</h3>
+        <div class="report__table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t("report.shelter")}</th>
+                <th scope="col">{t("report.province")}</th>
+                <th scope="col">{t("report.openedOn")}</th>
+                <th scope="col">{t("report.families")}</th>
+                <th scope="col">{t("report.people")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shelters.map((shelter) => (
+                <tr>
+                  <th scope="row">{shelter.place}</th>
+                  <td>{shelter.province}</td>
+                  <td>{formatDate(shelter.openedOn, lang, "short")}</td>
+                  <td>{formatNumber(shelter.families, lang)}</td>
+                  <td>{formatNumber(shelter.people, lang)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )
+  }
+</Block>
+
+<style>
+  .report__source {
+    max-width: 44rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .report__totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(45%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .report__totals div {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .report__totals dt {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--number);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .report__totals dd {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--fg-muted);
+  }
+
+  h3 {
+    margin-bottom: 0.9rem;
+    font-size: var(--step-2);
+  }
+
+  .report__table {
+    margin-bottom: 2.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  th:first-child {
+    text-align: left;
+  }
+
+  thead th {
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+</style>

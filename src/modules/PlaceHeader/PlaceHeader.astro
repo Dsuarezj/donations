@@ -1,0 +1,153 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import Photo from "@components/Photo/Photo.astro";
+import ContactBadge from "@components/Place/ContactBadge.astro";
+import PlaceFigures from "@components/Place/PlaceFigures.astro";
+import { pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getPageHref, PLACES_PAGE_ID } from "@services/links";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"place-header">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang, place } = context;
+if (!place) {
+  throw new Error('The "place-header" module only works on pages with template "place".');
+}
+const t = useTranslations(lang);
+const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
+---
+
+<section id={module.anchor} class="place-header" data-theme="ink" data-module="place-header">
+  {
+    place.image && (
+      <div class="place-header__media">
+        <Photo src={place.image} alt={pick(place, "image_alt", lang)} sizes="100vw" eager />
+      </div>
+    )
+  }
+  <div class="wrap place-header__content">
+    <a class="place-header__back" href={placesHref}>
+      <Icon name="arrow-left" />
+      {t("place.all")}
+    </a>
+    <div class="place-header__chips">
+      <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
+      <ContactBadge confirmed={place.field_contact} lang={lang} />
+    </div>
+    <h1>{pick(place, "name", lang)}</h1>
+    <p class="place-header__region">
+      {pick(place, "region", lang)}
+      {place.event_date && ` · ${t("place.since", { date: formatDate(place.event_date, lang) })}`}
+    </p>
+    <p class="place-header__headline">{pick(place, "headline", lang)}</p>
+    <PlaceFigures place={place} lang={lang} />
+    <div class="actions">
+      <ActionLink action={module.primary} lang={lang} large primary />
+    </div>
+  </div>
+  {place.image_credit && <p class="place-header__credit">{place.image_credit}</p>}
+</section>
+
+<style>
+  .place-header {
+    position: relative;
+    padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4.5rem);
+    background: linear-gradient(160deg, var(--ocean), var(--ink) 75%);
+    color: var(--fg);
+    isolation: isolate;
+  }
+
+  .place-header__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .place-header__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .place-header__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 19, 30, 0.72), rgba(8, 19, 30, 0.9));
+  }
+
+  .place-header__content {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  .place-header__content > :global(.place-figures) {
+    width: 100%;
+    max-width: 48rem;
+    margin-block: 0.75rem;
+  }
+
+  .place-header__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--fg-muted);
+  }
+
+  .place-header__back:hover {
+    color: var(--fg);
+  }
+
+  .place-header__back :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .place-header__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .place-header__chips :global(.chip:not(.chip--critical):not(.chip--high):not(.chip--moderate):not(.chip--ok)) {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+
+  .place-header__region {
+    margin-top: -0.6rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  .place-header__headline {
+    max-width: 40rem;
+    font-size: var(--step-2);
+    font-family: var(--font-display);
+    line-height: 1.25;
+  }
+
+  .place-header__credit {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 0.5rem;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+</style>

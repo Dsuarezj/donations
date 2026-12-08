@@ -1,0 +1,173 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getCampaign, getPlaces, getRows } from "@services/content";
+import { summarizeLedger } from "@services/ledger";
+import { openNeeds } from "@services/places";
+import { formatDate, formatMoney, formatNumber } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"impact">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+const campaign = await getCampaign();
+const ledger = summarizeLedger(await getRows("purchases"));
+const isStarting = campaign.status === "starting" && ledger.purchases === 0;
+
+const firstPlace = (await getPlaces()).find((place) => place.field_contact);
+const firstNeeds = firstPlace ? openNeeds(await getRows("needs"), firstPlace.id).slice(0, 5) : [];
+
+const stats = [
+  { value: formatMoney(campaign.raised ?? 0, campaign.currency, lang), label: t("impact.raised"), show: (campaign.raised ?? 0) > 0 },
+  { value: formatNumber(campaign.donors ?? 0, lang), label: t("impact.donors"), show: (campaign.donors ?? 0) > 0 },
+  { value: formatNumber(campaign.monthly_donors ?? 0, lang), label: t("impact.monthly"), show: (campaign.monthly_donors ?? 0) > 0 },
+  { value: formatMoney(ledger.spentEur, "EUR", lang), label: t("impact.spent"), show: ledger.spentEur > 0 },
+  { value: formatNumber(ledger.itemsDelivered, lang), label: t("impact.items"), show: ledger.itemsDelivered > 0 },
+  { value: formatNumber(ledger.familiesReached, lang), label: t("impact.families"), show: ledger.familiesReached > 0 },
+  { value: formatNumber(ledger.placesReached, lang), label: t("impact.places"), show: ledger.placesReached > 0 }
+].filter((stat) => stat.show);
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+
+  {
+    isStarting ? (
+      <div class="impact-start">
+        <div class="impact-start__statement">
+          <h3>{localize(module.startingTitle, lang)}</h3>
+          <p>{localize(module.startingText, lang)}</p>
+          {module.action && <ActionLink action={module.action} lang={lang} />}
+        </div>
+        {firstPlace && firstNeeds.length > 0 && (
+          <div class="card impact-start__list">
+            <p class="eyebrow">{pick(firstPlace, "name", lang)}</p>
+            <ul role="list">
+              {firstNeeds.map((need) => (
+                <li>
+                  <Icon name={need.category} />
+                  {pick(need, "item", lang)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    ) : (
+      <>
+        <dl class="impact-stats">
+          {stats.map((stat) => (
+            <div>
+              <dt>{stat.value}</dt>
+              <dd>{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
+        {campaign.goal && <p class="impact-goal">{t("impact.goal", { amount: formatMoney(campaign.goal, campaign.currency, lang) })}</p>}
+        {module.action && (
+          <div class="actions">
+            <ActionLink action={module.action} lang={lang} />
+          </div>
+        )}
+      </>
+    )
+  }
+  <p class="fine-print impact-updated">{t("common.updated", { date: formatDate(campaign.updated_on, lang) })}</p>
+</Block>
+
+<style>
+  .impact-start {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .impact-start__statement {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  .impact-start__statement h3 {
+    font-size: var(--step-2);
+    color: var(--accent);
+  }
+
+  .impact-start__statement p {
+    max-width: 36rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .impact-start__list {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .impact-start__list ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .impact-start__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+  }
+
+  .impact-start__list :global(svg) {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--accent);
+  }
+
+  .impact-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1.75rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .impact-stats dt {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--number);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .impact-stats dd {
+    margin-top: 0.4rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  .impact-goal {
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  .impact-updated {
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 56rem) {
+    .impact-start {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

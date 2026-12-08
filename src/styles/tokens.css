@@ -1,0 +1,74 @@
+:root {
+  --ink: #0c1b2a;
+  --ink-soft: #14293d;
+  --ocean: #0f3d57;
+  --tide: #1c6e8c;
+  --foam: #dff1f4;
+  --paper: #fffdf8;
+  --sand: #f6efe3;
+  --sand-deep: #eadfcd;
+  --sun: #ffc93c;
+  --coral: #d63b21;
+  --coral-deep: #b9321a;
+  --leaf: #23704f;
+  --amber: #9a5b00;
+
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --step--1: clamp(0.84rem, 0.81rem + 0.14vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.32rem + 0.9vw, 2.05rem);
+  --step-3: clamp(1.9rem, 1.55rem + 1.75vw, 2.95rem);
+  --step-4: clamp(2.35rem, 1.7rem + 3.2vw, 4.4rem);
+
+  --wrap: 72rem;
+  --wrap-narrow: 46rem;
+  --gutter: clamp(1.15rem, 4vw, 2.5rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+  --radius: 18px;
+  --radius-small: 10px;
+  --header-height: 4rem;
+  --shadow: 0 1px 2px rgba(12, 27, 42, 0.06), 0 12px 32px -12px rgba(12, 27, 42, 0.22);
+}
+
+[data-theme="paper"] {
+  --bg: var(--paper);
+  --fg: #17222d;
+  --fg-muted: #505c68;
+  --card: #ffffff;
+  --line: rgba(12, 27, 42, 0.13);
+  --accent: var(--tide);
+  --number: var(--ocean);
+}
+
+[data-theme="sand"] {
+  --bg: var(--sand);
+  --fg: #17222d;
+  --fg-muted: #4f5a63;
+  --card: #fffdf8;
+  --line: rgba(12, 27, 42, 0.14);
+  --accent: var(--tide);
+  --number: var(--ocean);
+}
+
+[data-theme="ink"] {
+  --bg: var(--ink);
+  --fg: #f4f1ea;
+  --fg-muted: #b5c1cc;
+  --card: var(--ink-soft);
+  --line: rgba(255, 255, 255, 0.16);
+  --accent: var(--sun);
+  --number: var(--sun);
+}
+
+[data-theme="ocean"] {
+  --bg: var(--ocean);
+  --fg: #f4f8f9;
+  --fg-muted: #c3d7de;
+  --card: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.2);
+  --accent: var(--sun);
+  --number: var(--sun);
+}

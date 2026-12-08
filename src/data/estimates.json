@@ -1,0 +1,34 @@
+[
+  {
+    "id": "e10",
+    "amount": 10,
+    "currency": "EUR",
+    "category": "baby",
+    "text_es": "un paquete de pañales y pañitos húmedos para un bebé",
+    "text_en": "a pack of nappies and wet wipes for one baby"
+  },
+  {
+    "id": "e20",
+    "amount": 20,
+    "currency": "EUR",
+    "category": "hygiene",
+    "text_es": "un kit de aseo para una familia: jabón, champú, toallas sanitarias, repelente y desodorante",
+    "text_en": "a hygiene kit for one family: soap, shampoo, sanitary pads, repellent and deodorant"
+  },
+  {
+    "id": "e50",
+    "amount": 50,
+    "currency": "EUR",
+    "category": "hygiene",
+    "text_es": "kits de aseo para tres familias que lo perdieron todo",
+    "text_en": "hygiene kits for three families who lost everything"
+  },
+  {
+    "id": "e100",
+    "amount": 100,
+    "currency": "EUR",
+    "category": "health",
+    "text_es": "kits de aseo para cinco familias y repelente para un albergue",
+    "text_en": "hygiene kits for five families and repellent for a shelter"
+  }
+]

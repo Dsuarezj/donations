@@ -1,0 +1,102 @@
+{
+  "bolivar/caluma": {
+    "lat": -1.5977,
+    "lng": -79.1963
+  },
+  "bolivar/echeandia": {
+    "lat": -1.447,
+    "lng": -79.2736
+  },
+  "bolivar/las naves": {
+    "lat": -1.2813,
+    "lng": -79.3013
+  },
+  "chimborazo/riobamba": {
+    "lat": -1.6717,
+    "lng": -78.6607
+  },
+  "el oro/pasaje": {
+    "lat": -3.3235,
+    "lng": -79.7626
+  },
+  "el oro/santa rosa": {
+    "lat": -3.4146,
+    "lng": -80.1549
+  },
+  "esmeraldas/esmeraldas": {
+    "lat": 0.9668,
+    "lng": -79.6524
+  },
+  "esmeraldas/muisne": {
+    "lat": 0.5387,
+    "lng": -79.8817
+  },
+  "guayas/milagro": {
+    "lat": -2.118,
+    "lng": -79.5552
+  },
+  "guayas/nobol": {
+    "lat": -1.9818,
+    "lng": -80.0671
+  },
+  "guayas/pedro carbo": {
+    "lat": -1.8673,
+    "lng": -80.301
+  },
+  "loja/puyango": {
+    "lat": -3.9653,
+    "lng": -80.0735
+  },
+  "loja/zapotillo": {
+    "lat": -4.2341,
+    "lng": -80.2891
+  },
+  "los rios/babahoyo": {
+    "lat": -1.8763,
+    "lng": -79.5069
+  },
+  "los rios/mocache": {
+    "lat": -1.1979,
+    "lng": -79.5513
+  },
+  "los rios/montalvo": {
+    "lat": -1.8026,
+    "lng": -79.3481
+  },
+  "los rios/quevedo": {
+    "lat": -1.067,
+    "lng": -79.4777
+  },
+  "los rios/quinsaloma": {
+    "lat": -1.1461,
+    "lng": -79.3469
+  },
+  "los rios/ventanas": {
+    "lat": -1.3254,
+    "lng": -79.3352
+  },
+  "manabi/chone": {
+    "lat": -0.3828,
+    "lng": -80.0722
+  },
+  "manabi/jipijapa": {
+    "lat": -1.5158,
+    "lng": -80.6125
+  },
+  "manabi/manta": {
+    "lat": -1.032,
+    "lng": -80.8169
+  },
+  "manabi/portoviejo": {
+    "lat": -1.0528,
+    "lng": -80.4534
+  },
+  "manabi/san vicente": {
+    "lat": -0.4374,
+    "lng": -80.3761
+  },
+  "santo domingo de los tsachilas/santo domingo": {
+    "lat": -0.2546,
+    "lng": -79.1687
+  }
+}

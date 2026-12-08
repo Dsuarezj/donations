@@ -1,0 +1,188 @@
+{
+  "common": {
+    "donate": "Donate",
+    "learnMore": "Find out more",
+    "source": "Source",
+    "sources": "Sources",
+    "asOf": "as of {date}",
+    "updated": "Updated {date}",
+    "close": "Close",
+    "home": "Home",
+    "back": "Back"
+  },
+  "nav": {
+    "menu": "Menu",
+    "main": "Main navigation",
+    "skip": "Skip to content",
+    "language": "Language",
+    "switchTo": "View this page in {language}"
+  },
+  "a11y": {
+    "newTab": "(opens in a new tab)"
+  },
+  "share": {
+    "native": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "text": "El Niño has left thousands of families in Ecuador with nothing. See what is needed and where the aid arrives:"
+  },
+  "categories": {
+    "hygiene": "Hygiene",
+    "baby": "Babies",
+    "health": "Health",
+    "food": "Food",
+    "water": "Water",
+    "shelter": "Bedding and shelter",
+    "clothing": "Clothing",
+    "other": "Other"
+  },
+  "urgency": {
+    "critical": "Urgent",
+    "high": "High priority",
+    "medium": "Medium priority"
+  },
+  "severity": {
+    "critical": "Critical impact",
+    "high": "High impact",
+    "moderate": "Moderate impact"
+  },
+  "needStatus": {
+    "needed": "Needed",
+    "partial": "Partly covered",
+    "covered": "Covered"
+  },
+  "purchaseStatus": {
+    "purchased": "Bought",
+    "in_transit": "On its way",
+    "delivered": "Delivered"
+  },
+  "place": {
+    "people": "people affected",
+    "families": "families affected",
+    "homes": "homes damaged",
+    "sheltered": "people in shelters",
+    "contactYes": "On-site contact confirmed",
+    "contactNo": "Looking for an on-site contact",
+    "since": "Emergency since {date}",
+    "view": "See what is happening in {name}",
+    "all": "All places",
+    "needsHeading": "What is needed here",
+    "noNeeds": "We are confirming needs with people helping in the area.",
+    "figuresAsOf": "Official figures as of {date}",
+    "reportedBy": "Reported by: {who}",
+    "needsCount": "{count} needs reported"
+  },
+  "map": {
+    "label": "Map of the worst-affected places in Ecuador",
+    "loading": "Loading the map…",
+    "unavailable": "The map is not available offline. The list of places is below.",
+    "legendAlert": "New points from the official report",
+    "topNeeds": "Most urgent",
+    "alertsHeading": "New points in the official report",
+    "alertsLead": "Automatic list based on {source}, published on {date}. We do not have a contact in these places yet.",
+    "alertPeople": "{count} people affected",
+    "alertEstimated": "{count} people in the affected area, by an initial estimate",
+    "alertDeaths": "{count} people killed",
+    "alertEvents": "{count} events since {date}",
+    "alertLatest": "Latest event: {date}",
+    "openReport": "Open the official report",
+    "alertDeath": "1 person killed"
+  },
+  "ledger": {
+    "date": "Date",
+    "item": "What was bought",
+    "quantity": "Quantity",
+    "amount": "Amount",
+    "place": "Destination",
+    "status": "Status",
+    "receipt": "Receipt",
+    "viewReceipt": "View receipt",
+    "noReceipt": "Pending",
+    "total": "Total turned into aid",
+    "byCategory": "What it was spent on"
+  },
+  "impact": {
+    "raised": "raised",
+    "donors": "people have donated",
+    "monthly": "people give every month",
+    "spent": "already turned into aid",
+    "items": "items delivered",
+    "families": "families have received aid",
+    "places": "places with deliveries",
+    "goal": "Current goal: {amount}"
+  },
+  "giving": {
+    "could": "could cover",
+    "disclaimerLabel": "About these figures"
+  },
+  "updateKind": {
+    "campaign": "Campaign",
+    "purchase": "Purchase",
+    "delivery": "Delivery",
+    "field": "From the ground"
+  },
+  "collection": {
+    "verified": "Verified by our contacts",
+    "official": "Announced by the institution",
+    "hours": "Opening hours",
+    "accepts": "Accepts",
+    "address": "Address",
+    "announcement": "See the announcement",
+    "checkedOn": "Checked on {date}",
+    "poster": "Poster for the {name} collection point"
+  },
+  "stream": {
+    "notice": "Posts load from Instagram (Meta) only if you click the button. Loading them allows Instagram to store cookies.",
+    "load": "Load Instagram posts",
+    "openPost": "Open post on Instagram"
+  },
+  "gallery": {
+    "open": "Enlarge photo",
+    "photoBy": "Photo: {credit}",
+    "next": "Next photo",
+    "previous": "Previous photo"
+  },
+  "testimonial": {
+    "anonymous": "Anonymous testimony"
+  },
+  "install": {
+    "invite": "Add this page to your phone to follow every delivery.",
+    "action": "Install",
+    "iosHint": "To add it: tap Share, then “Add to Home Screen”."
+  },
+  "footer": {
+    "tagline": "We help your money reach the places where it is needed.",
+    "volunteers": "An independent, non-profit volunteer initiative.",
+    "privacy": "This site uses no analytics and sets no cookies.",
+    "dataDate": "Data updated {date}",
+    "explore": "Explore",
+    "officialData": "Official figures: {source}"
+  },
+  "sticky": {
+    "text": "Your help reaches the people who need it"
+  },
+  "report": {
+    "source": "Data from {source}, published on {date}.",
+    "impacted": "People affected",
+    "affected": "Directly affected",
+    "displaced": "Left with severe losses",
+    "deaths": "Deaths",
+    "homesAffected": "Homes affected",
+    "homesDestroyed": "Homes destroyed",
+    "cantons": "Cantons affected",
+    "sheltered": "People in shelters",
+    "provincesHeading": "By province",
+    "sheltersHeading": "Open shelters",
+    "province": "Province",
+    "events": "Events",
+    "shelter": "Shelter",
+    "openedOn": "Opened on",
+    "families": "Families",
+    "people": "People"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The link may have changed. From the home page you can see what is needed and where the aid arrives.",
+    "action": "Go to the home page"
+  }
+}

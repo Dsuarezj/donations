@@ -1,0 +1,75 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import { localize } from "@i18n/localize";
+import { localizedPath } from "@i18n/paths";
+import { useTranslations } from "@i18n/ui";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+
+interface Props {
+  module: ModuleOf<"page-header">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+---
+
+<section id={module.anchor} class="page-header" data-theme="ink" data-module="page-header">
+  <div class="wrap">
+    <a class="page-header__back" href={localizedPath(lang)}>
+      <Icon name="arrow-left" />
+      {t("common.home")}
+    </a>
+    {module.eyebrow && <p class="eyebrow">{localize(module.eyebrow, lang)}</p>}
+    <h1>{localize(module.title, lang)}</h1>
+    {module.lead && <p class="page-header__lead">{localize(module.lead, lang)}</p>}
+  </div>
+</section>
+
+<style>
+  .page-header {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem);
+    background: linear-gradient(160deg, var(--ocean), var(--ink) 75%);
+    color: var(--fg);
+  }
+
+  .page-header .wrap {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  .page-header__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--fg-muted);
+  }
+
+  .page-header__back:hover {
+    color: var(--fg);
+  }
+
+  .page-header__back :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  h1 {
+    max-width: 20ch;
+    font-size: var(--step-4);
+  }
+
+  .page-header__lead {
+    max-width: 40rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--fg-muted);
+  }
+</style>

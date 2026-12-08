@@ -1,0 +1,37 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import type { Lang } from "@i18n/config";
+import { localize } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import type { Action } from "@minga/fields";
+import { resolveLink } from "@services/links";
+
+interface Props {
+  action: Action;
+  lang: Lang;
+  variant?: "donate" | "solid" | "ghost" | "text";
+  large?: boolean;
+  block?: boolean;
+  primary?: boolean;
+}
+
+const { action, lang, large = false, block = false, primary = false } = Astro.props;
+const t = useTranslations(lang);
+const resolved = await resolveLink(action.to, lang);
+const variant = Astro.props.variant ?? (resolved.donate ? "donate" : "solid");
+const isText = variant === "text";
+---
+
+<a
+  href={resolved.href}
+  class:list={[isText ? "text-link" : ["btn", `btn--${variant}`, large && "btn--large", block && "btn--block"]]}
+  target={resolved.external ? "_blank" : undefined}
+  rel={resolved.external ? "noopener" : undefined}
+  data-donate={resolved.donate ? "" : undefined}
+  data-donate-primary={resolved.donate && primary ? "" : undefined}
+>
+  {resolved.donate && <Icon name="heart" />}
+  <span>{localize(action.label, lang)}</span>
+  {!resolved.donate && <Icon name={resolved.external ? "external" : "arrow"} />}
+  {resolved.external && <span class="visually-hidden">{t("a11y.newTab")}</span>}
+</a>

@@ -1,0 +1,19 @@
+---
+import type { ModuleContext } from "./context";
+import { registry } from "./registry";
+import type { Module } from "./schema";
+
+interface Props {
+  modules: Module[];
+  context: ModuleContext;
+}
+
+const { modules, context } = Astro.props;
+---
+
+{
+  modules.map((module) => {
+    const Component = registry[module.type];
+    return <Component module={module} context={context} />;
+  })
+}

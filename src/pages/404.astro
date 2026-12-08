@@ -1,0 +1,62 @@
+---
+import { site } from "@config/site";
+import { fallbackLang, languages } from "@i18n/config";
+import { localizedPath } from "@i18n/paths";
+import { useTranslations } from "@i18n/ui";
+import "@styles/global.css";
+---
+
+<!doctype html>
+<html lang={fallbackLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 · {site.name[fallbackLang]}</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body data-theme="ink">
+    <main class="not-found">
+      {
+        languages.map((lang) => {
+          const t = useTranslations(lang);
+          return (
+            <section lang={lang}>
+              <h1>{t("notFound.title")}</h1>
+              <p>{t("notFound.text")}</p>
+              <a class="btn btn--solid" href={localizedPath(lang)}>
+                {t("notFound.action")}
+              </a>
+            </section>
+          );
+        })
+      }
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    background: var(--ink);
+    color: #f4f1ea;
+  }
+
+  .not-found {
+    display: grid;
+    align-content: center;
+    gap: 3rem;
+    min-height: 100svh;
+    width: min(100% - 2 * var(--gutter), 40rem);
+    margin-inline: auto;
+    padding-block: 3rem;
+  }
+
+  section {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: var(--step-3);
+  }
+</style>

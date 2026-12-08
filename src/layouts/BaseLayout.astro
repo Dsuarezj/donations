@@ -1,0 +1,74 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/inter";
+import "@styles/global.css";
+import { getImage } from "astro:assets";
+import socialPhoto from "@assets/photos/esmeraldas-pianguapi-cruce.jpg";
+import Footer from "@components/Footer/Footer.astro";
+import Header from "@components/Header/Header.astro";
+import InstallPrompt from "@components/InstallPrompt/InstallPrompt.astro";
+import StickyDonate from "@components/StickyDonate/StickyDonate.astro";
+import { site } from "@config/site";
+import { fallbackLang, languages, type Lang } from "@i18n/config";
+import { withBase } from "@i18n/paths";
+import { useTranslations } from "@i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  alternates: Record<Lang, string>;
+  isHome?: boolean;
+}
+
+const { lang, title, description, alternates, isHome = false } = Astro.props;
+const t = useTranslations(lang);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const pageTitle = isHome ? `${site.name[lang]} · ${title}` : `${title} · ${site.name[lang]}`;
+const socialImage = await getImage({ src: socialPhoto, width: 1200, height: 630, format: "jpg" });
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="canonical" href={absolute(alternates[lang])} />
+    {languages.map((code) => <link rel="alternate" hreflang={code} href={absolute(alternates[code])} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(alternates[fallbackLang])} />
+    <link rel="manifest" href={withBase("/manifest.webmanifest")} />
+    <link rel="icon" href={withBase("/icons/icon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase("/icons/icon-180.png")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name[lang]} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(alternates[lang])} />
+    <meta property="og:image" content={absolute(socialImage.src)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t("nav.skip")}</a>
+    <Header lang={lang} alternates={alternates} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <StickyDonate lang={lang} />
+    <InstallPrompt lang={lang} />
+    <script>
+      if (import.meta.env.PROD && "serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sw.js`);
+        });
+      }
+    </script>
+  </body>
+</html>

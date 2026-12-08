@@ -1,0 +1,188 @@
+{
+  "common": {
+    "donate": "Donar",
+    "learnMore": "Saber más",
+    "source": "Fuente",
+    "sources": "Fuentes",
+    "asOf": "al {date}",
+    "updated": "Actualizado el {date}",
+    "close": "Cerrar",
+    "home": "Inicio",
+    "back": "Volver"
+  },
+  "nav": {
+    "menu": "Menú",
+    "main": "Navegación principal",
+    "skip": "Saltar al contenido",
+    "language": "Idioma",
+    "switchTo": "Ver esta página en {language}"
+  },
+  "a11y": {
+    "newTab": "(se abre en una pestaña nueva)"
+  },
+  "share": {
+    "native": "Compartir",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "text": "El Niño ha dejado a miles de familias sin nada en Ecuador. Aquí se ve qué hace falta y a dónde llega la ayuda:"
+  },
+  "categories": {
+    "hygiene": "Aseo",
+    "baby": "Bebés",
+    "health": "Salud",
+    "food": "Alimentos",
+    "water": "Agua",
+    "shelter": "Abrigo y descanso",
+    "clothing": "Ropa",
+    "other": "Otros"
+  },
+  "urgency": {
+    "critical": "Urgente",
+    "high": "Prioridad alta",
+    "medium": "Prioridad media"
+  },
+  "severity": {
+    "critical": "Impacto crítico",
+    "high": "Impacto alto",
+    "moderate": "Impacto moderado"
+  },
+  "needStatus": {
+    "needed": "Hace falta",
+    "partial": "Cubierto en parte",
+    "covered": "Cubierto"
+  },
+  "purchaseStatus": {
+    "purchased": "Comprado",
+    "in_transit": "En camino",
+    "delivered": "Entregado"
+  },
+  "place": {
+    "people": "personas afectadas",
+    "families": "familias afectadas",
+    "homes": "viviendas dañadas",
+    "sheltered": "personas en albergues",
+    "contactYes": "Contacto en sitio confirmado",
+    "contactNo": "Buscando contacto en sitio",
+    "since": "Emergencia desde el {date}",
+    "view": "Ver qué pasa en {name}",
+    "all": "Todos los lugares",
+    "needsHeading": "Qué hace falta aquí",
+    "noNeeds": "Estamos confirmando las necesidades con personas que ayudan en la zona.",
+    "figuresAsOf": "Cifras oficiales al {date}",
+    "reportedBy": "Lo reporta: {who}",
+    "needsCount": "{count} necesidades reportadas"
+  },
+  "map": {
+    "label": "Mapa de los lugares más afectados de Ecuador",
+    "loading": "Cargando el mapa…",
+    "unavailable": "El mapa no está disponible sin conexión. Debajo tienes la lista de lugares.",
+    "legendAlert": "Nuevos puntos del informe oficial",
+    "topNeeds": "Lo más urgente",
+    "alertsHeading": "Nuevos puntos según el informe oficial",
+    "alertsLead": "Lista automática a partir del {source}, publicado el {date}. Todavía no tenemos contacto en estos lugares.",
+    "alertPeople": "{count} personas afectadas",
+    "alertEstimated": "{count} personas en la zona afectada, según una estimación inicial",
+    "alertDeaths": "{count} personas fallecidas",
+    "alertEvents": "{count} eventos desde el {date}",
+    "alertLatest": "Último evento: {date}",
+    "openReport": "Abrir el informe oficial",
+    "alertDeath": "1 persona fallecida"
+  },
+  "ledger": {
+    "date": "Fecha",
+    "item": "Qué se compró",
+    "quantity": "Cantidad",
+    "amount": "Importe",
+    "place": "Destino",
+    "status": "Estado",
+    "receipt": "Recibo",
+    "viewReceipt": "Ver recibo",
+    "noReceipt": "Pendiente",
+    "total": "Total convertido en ayuda",
+    "byCategory": "En qué se ha gastado"
+  },
+  "impact": {
+    "raised": "recaudados",
+    "donors": "personas han donado",
+    "monthly": "personas donan cada mes",
+    "spent": "convertidos ya en ayuda",
+    "items": "artículos entregados",
+    "families": "familias han recibido ayuda",
+    "places": "lugares con entregas",
+    "goal": "Meta actual: {amount}"
+  },
+  "giving": {
+    "could": "podrían cubrir",
+    "disclaimerLabel": "Sobre estas cifras"
+  },
+  "updateKind": {
+    "campaign": "Campaña",
+    "purchase": "Compra",
+    "delivery": "Entrega",
+    "field": "Desde el lugar"
+  },
+  "collection": {
+    "verified": "Verificado por nuestros contactos",
+    "official": "Anunciado por la institución",
+    "hours": "Horario",
+    "accepts": "Recibe",
+    "address": "Dirección",
+    "announcement": "Ver el anuncio",
+    "checkedOn": "Comprobado el {date}",
+    "poster": "Cartel del punto de acopio {name}"
+  },
+  "stream": {
+    "notice": "Las publicaciones se cargan desde Instagram (Meta) solo si pulsas el botón. Al cargarlas, Instagram puede guardar cookies.",
+    "load": "Cargar publicaciones de Instagram",
+    "openPost": "Abrir publicación en Instagram"
+  },
+  "gallery": {
+    "open": "Ampliar la foto",
+    "photoBy": "Foto: {credit}",
+    "next": "Foto siguiente",
+    "previous": "Foto anterior"
+  },
+  "testimonial": {
+    "anonymous": "Testimonio anónimo"
+  },
+  "install": {
+    "invite": "Añade esta página a tu teléfono para seguir cada entrega.",
+    "action": "Instalar",
+    "iosHint": "Para añadirla: pulsa Compartir y después «Añadir a pantalla de inicio»."
+  },
+  "footer": {
+    "tagline": "Ayudamos a que tu dinero llegue a donde hace falta.",
+    "volunteers": "Iniciativa voluntaria e independiente, sin ánimo de lucro.",
+    "privacy": "Esta página no usa analítica ni cookies.",
+    "dataDate": "Datos actualizados el {date}",
+    "explore": "Explorar",
+    "officialData": "Cifras oficiales: {source}"
+  },
+  "sticky": {
+    "text": "Tu ayuda llega a quien la necesita"
+  },
+  "report": {
+    "source": "Datos del {source}, publicado el {date}.",
+    "impacted": "Personas afectadas",
+    "affected": "Afectadas directamente",
+    "displaced": "Damnificadas",
+    "deaths": "Fallecidas",
+    "homesAffected": "Viviendas afectadas",
+    "homesDestroyed": "Viviendas destruidas",
+    "cantons": "Cantones afectados",
+    "sheltered": "Personas en albergues",
+    "provincesHeading": "Por provincia",
+    "sheltersHeading": "Albergues abiertos",
+    "province": "Provincia",
+    "events": "Eventos",
+    "shelter": "Albergue",
+    "openedOn": "Abierto el",
+    "families": "Familias",
+    "people": "Personas"
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "text": "Puede que el enlace haya cambiado. Desde el inicio puedes ver qué hace falta y a dónde llega la ayuda.",
+    "action": "Ir al inicio"
+  }
+}

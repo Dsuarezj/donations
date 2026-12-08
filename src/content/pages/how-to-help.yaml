@@ -1,0 +1,77 @@
+path: { en: how-to-help, es: como-ayudar }
+title: { es: "Cómo ayudar", en: "How to help" }
+description:
+  es: "Dona desde cualquier país, lleva ayuda a un punto de acopio comprobado en Ecuador o comparte la campaña."
+  en: "Donate from any country, take aid to a checked collection point in Ecuador, or share the campaign."
+nav:
+  order: 3
+  label: { es: "Cómo ayudar", en: "How to help" }
+modules:
+  - type: page-header
+    eyebrow: { es: "Cómo ayudar", en: "How to help" }
+    title: { es: "Hay más de una forma de ayudar", en: "There is more than one way to help" }
+    lead:
+      es: "Si estás fuera de Ecuador, lo más útil es donar. Si tienes familia o amigos allí, también pueden llevar ayuda a un punto de acopio."
+      en: "If you are outside Ecuador, the most useful thing is to donate. If you have family or friends there, they can also take aid to a collection point."
+  - type: help-ways
+    heading: { es: "Elige cómo quieres ayudar", en: "Choose how you want to help" }
+    ways:
+      - icon: heart
+        title: { es: "Dona desde cualquier país", en: "Donate from any country" }
+        text:
+          es: "La donación se hace en WhyDonate, con tarjeta u otros medios de pago habituales en Europa. Puedes dar una vez o cada mes."
+          en: "Donations are made on WhyDonate, by card or other payment methods common in Europe. You can give once or every month."
+        action:
+          label: { es: "Donar ahora", en: "Donate now" }
+          to: { donate: monthly }
+      - icon: pin
+        title: { es: "Lleva ayuda a un punto de acopio", en: "Take aid to a collection point" }
+        text:
+          es: "Si tú o alguien cercano está en Ecuador, estos puntos reciben alimentos, agua y artículos de aseo."
+          en: "If you or someone close to you is in Ecuador, these points take food, water and hygiene items."
+        action:
+          label: { es: "Ver puntos de acopio", en: "See collection points" }
+          to: { anchor: points }
+      - icon: share
+        title: { es: "Comparte la campaña", en: "Share the campaign" }
+        text:
+          es: "Cada persona que se entera puede ser una familia más que recibe ayuda."
+          en: "Every person who finds out can mean one more family receiving help."
+        share: true
+  - type: giving-levels
+    theme: sand
+    eyebrow: { es: "Tu aporte", en: "Your gift" }
+    heading: { es: "Lo que tu donación podría lograr", en: "What your donation could do" }
+    disclaimer:
+      es: " son estimaciones con precios aproximados de supermercado en Ecuador. Las ajustaremos con cada recibo que publiquemos."
+      en: " these are estimates based on approximate supermarket prices in Ecuador. We will adjust them with every receipt we publish."
+    action:
+      label: { es: "Donar cada mes", en: "Give monthly" }
+      to: { donate: monthly }
+  - type: collection-points
+    anchor: points
+    eyebrow: { es: "En Ecuador", en: "In Ecuador" }
+    heading: { es: "Puntos de acopio", en: "Collection points" }
+    lead:
+      es: "Lugares que reciben donaciones en especie. Distinguimos los que han comprobado nuestros contactos de los que solo ha anunciado una institución."
+      en: "Places that take donations in kind. We distinguish the ones our contacts have checked from those only announced by an institution."
+    emptyText:
+      es: "Estamos comprobando los primeros puntos de acopio. Los publicaremos aquí en cuanto estén confirmados."
+      en: "We are checking the first collection points. We will publish them here as soon as they are confirmed."
+    disclaimer:
+      es: "Los puntos de acopio abren y cierran según avanza la emergencia. Antes de llevar una donación grande, confirma con la institución que sigue recibiendo. Esta campaña no gestiona estos puntos."
+      en: "Collection points open and close as the emergency evolves. Before taking a large donation, confirm with the institution that it is still accepting. This campaign does not run these points."
+  - type: closing
+    title:
+      es: "Lo que das hoy, *alguien lo usa esta semana.*"
+      en: "What you give today, *someone uses this week.*"
+    text:
+      es: "Pañales, jabón, repelente, toallas sanitarias. Cosas pequeñas que hacen la vida un poco más llevadera cuando se ha perdido casi todo."
+      en: "Nappies, soap, repellent, sanitary pads. Small things that make life a little more bearable when almost everything has been lost."
+    action:
+      label: { es: "Donar cada mes", en: "Give monthly" }
+      to: { donate: monthly }
+    secondary:
+      label: { es: "Donar una vez", en: "Give once" }
+      to: { donate: once }
+    share: false

@@ -1,0 +1,86 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getPlaces, getRows } from "@services/content";
+
+interface Props {
+  module: ModuleOf<"testimonials">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang, place } = context;
+const t = useTranslations(lang);
+const places = await getPlaces();
+const testimonials = (await getRows("testimonials")).filter(
+  (testimonial) => testimonial.published && (!place || testimonial.location_id === place.id)
+);
+const placeName = (id?: string) => {
+  const match = places.find((candidate) => candidate.id === id);
+  return match ? pick(match, "name", lang) : "";
+};
+---
+
+{
+  testimonials.length > 0 && (
+    <Block module={module}>
+      <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} />
+      <ul class="testimonials" role="list">
+        {testimonials.map((testimonial) => (
+          <li class="card">
+            <blockquote>
+              <p>{pick(testimonial, "quote", lang)}</p>
+            </blockquote>
+            <p class="testimonials__author">
+              <strong>{testimonial.author ?? t("testimonial.anonymous")}</strong>
+              <span>{[pick(testimonial, "role", lang), placeName(testimonial.location_id)].filter(Boolean).join(" · ")}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Block>
+  )
+}
+
+<style>
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+  }
+
+  .testimonials li {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.75rem;
+  }
+
+  blockquote {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  blockquote::before {
+    content: "“";
+    display: block;
+    height: 0.5em;
+    font-size: 3em;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .testimonials__author {
+    display: grid;
+    font-size: var(--step--1);
+  }
+
+  .testimonials__author span {
+    color: var(--fg-muted);
+  }
+</style>

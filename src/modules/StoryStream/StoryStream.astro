@@ -1,0 +1,159 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getRows } from "@services/content";
+
+interface Props {
+  module: ModuleOf<"story-stream">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang, place } = context;
+const t = useTranslations(lang);
+const placeName = place ? pick(place, "name", lang) : "";
+const fill = (text: string | undefined) => text?.replaceAll("{place}", placeName);
+const posts = place
+  ? (await getRows("stream"))
+      .filter((post) => post.published && post.location_id === place.id)
+      .sort((first, second) => (second.added_on ?? "").localeCompare(first.added_on ?? ""))
+      .slice(0, module.limit)
+  : [];
+---
+
+{
+  posts.length > 0 && (
+    <Block module={module}>
+      <SectionHead
+        eyebrow={fill(localize(module.eyebrow, lang))}
+        heading={fill(localize(module.heading, lang)) ?? ""}
+        lead={fill(localize(module.lead, lang))}
+      />
+      <div class="stream" data-story-stream>
+        <div class="stream__gate" data-stream-gate>
+          <p>{t("stream.notice")}</p>
+          <button type="button" class="button button--primary" data-stream-load>
+            {t("stream.load")}
+          </button>
+        </div>
+        <ul class="stream__grid" role="list">
+          {posts.map((post) => (
+            <li class="stream__item" data-stream-post={post.url}>
+              <a class="stream__fallback" href={post.url} target="_blank" rel="noopener">
+                {pick(post, "caption", lang) || t("stream.openPost")}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Block>
+  )
+}
+
+<script>
+  const EMBED_SCRIPT_URL = "https://www.instagram.com/embed.js";
+
+  declare global {
+    interface Window {
+      instgrm?: { Embeds?: { process?: () => void } };
+    }
+  }
+
+  function loadInstagramEmbeds() {
+    if (window.instgrm?.Embeds?.process) {
+      window.instgrm.Embeds.process();
+      return;
+    }
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${EMBED_SCRIPT_URL}"]`);
+    if (existing) {
+      existing.addEventListener("load", () => window.instgrm?.Embeds?.process?.(), { once: true });
+      return;
+    }
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = EMBED_SCRIPT_URL;
+    script.addEventListener("load", () => window.instgrm?.Embeds?.process?.(), { once: true });
+    document.body.append(script);
+  }
+
+  for (const container of document.querySelectorAll<HTMLElement>("[data-story-stream]")) {
+    const button = container.querySelector<HTMLButtonElement>("[data-stream-load]");
+    const gate = container.querySelector<HTMLElement>("[data-stream-gate]");
+    button?.addEventListener("click", () => {
+      for (const item of container.querySelectorAll<HTMLElement>("[data-stream-post]")) {
+        const url = item.dataset.streamPost;
+        if (!url) {
+          continue;
+        }
+        const quote = document.createElement("blockquote");
+        quote.className = "instagram-media";
+        quote.dataset.instgrmPermalink = url;
+        quote.dataset.instgrmVersion = "14";
+        item.replaceChildren(quote);
+      }
+      gate?.setAttribute("hidden", "");
+      loadInstagramEmbeds();
+    });
+  }
+</script>
+
+<style>
+  .stream {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .stream__gate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .stream__gate p {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--fg-muted);
+  }
+
+  .stream__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .stream__item {
+    min-width: 0;
+  }
+
+  .stream__fallback {
+    display: block;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .stream__fallback:hover {
+    text-decoration: underline;
+  }
+
+  .stream__item :global(.instagram-media) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+</style>

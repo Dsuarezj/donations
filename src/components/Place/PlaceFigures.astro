@@ -1,0 +1,92 @@
+---
+import type { Row } from "@content/tables";
+import type { Lang } from "@i18n/config";
+import { pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import { officialSnapshot } from "@services/content";
+import { officialSourceName } from "@services/official";
+import { formatDate, formatNumber } from "@utils/format";
+
+interface Props {
+  place: Row<"locations">;
+  lang: Lang;
+  compact?: boolean;
+}
+
+const { place, lang, compact = false } = Astro.props;
+const t = useTranslations(lang);
+const figures = [
+  { value: place.people_affected, label: t("place.people") },
+  { value: place.families_affected, label: t("place.families") },
+  { value: place.homes_affected, label: t("place.homes") },
+  { value: place.sheltered, label: t("place.sheltered") }
+].filter((figure): figure is { value: number; label: string } => Boolean(figure.value));
+const note = pick(place, "figures_note", lang);
+const isOfficial = Boolean(place.official_figures) && place.figures_as_of === officialSnapshot.report.publishedOn;
+---
+
+<div class:list={["place-figures", compact && "place-figures--compact"]}>
+  <dl>
+    {
+      figures.map((figure) => (
+        <div>
+          <dt>{formatNumber(figure.value, lang)}</dt>
+          <dd>{figure.label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    place.figures_as_of && (
+      <p class="fine-print">
+        {t("place.figuresAsOf", { date: formatDate(place.figures_as_of, lang) })}.{note && ` ${note}`}
+        {isOfficial && (
+          <>
+            {" "}
+            <a href={officialSnapshot.report.url} target="_blank" rel="noopener">
+              {officialSourceName(officialSnapshot)}
+            </a>
+          </>
+        )}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .place-figures {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--number);
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--fg-muted);
+  }
+
+  .place-figures--compact dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .place-figures--compact dt {
+    font-size: var(--step-2);
+  }
+</style>

@@ -1,0 +1,249 @@
+---
+import { getImage } from "astro:assets";
+import Icon from "@components/Icon/Icon.astro";
+import Photo from "@components/Photo/Photo.astro";
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getPlaces, getRows } from "@services/content";
+import { findLocalPhoto, isRemotePhoto } from "@services/photos";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"gallery">;
+  context: ModuleContext;
+}
+
+const FULL_WIDTH = 1600;
+
+const { module, context } = Astro.props;
+const { lang, place } = context;
+const t = useTranslations(lang);
+const places = await getPlaces();
+const rows = (await getRows("gallery"))
+  .filter((photo) => photo.published && (!place || photo.location_id === place.id))
+  .sort((first, second) => Number(second.featured) - Number(first.featured))
+  .slice(0, module.limit);
+const photos = await Promise.all(
+  rows.map(async (photo) => {
+    const match = places.find((candidate) => candidate.id === photo.location_id);
+    const full = isRemotePhoto(photo.image) ? photo.image : (await getImage({ src: findLocalPhoto(photo.image), width: FULL_WIDTH })).src;
+    return {
+      ...photo,
+      full,
+      alt: pick(photo, "alt", lang),
+      caption: pick(photo, "caption", lang),
+      where: [match && pick(match, "name", lang), photo.date && formatDate(photo.date, lang)].filter(Boolean).join(" · ")
+    };
+  })
+);
+---
+
+{
+  photos.length > 0 && (
+    <Block module={module}>
+      <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+      <ul class="gallery" role="list">
+        {photos.map((photo) => (
+          <li class:list={[photo.featured && "gallery__featured"]}>
+            <figure>
+              <button type="button" data-gallery-open data-full={photo.full} data-alt={photo.alt}>
+                <Photo src={photo.image} alt={photo.alt} widths={[400, 700, 1000]} sizes="(min-width: 60rem) 33vw, (min-width: 36rem) 50vw, 100vw" />
+                <span class="visually-hidden">{t("gallery.open")}</span>
+              </button>
+              <figcaption>
+                {photo.where && <strong>{photo.where}</strong>}
+                {photo.caption && <span data-gallery-caption>{photo.caption}</span>}
+                <span class="fine-print">
+                  {t("gallery.photoBy", { credit: photo.credit })}
+                  {photo.license && (
+                    <>
+                      {" · "}
+                      {photo.license_url ? (
+                        <a href={photo.license_url} target="_blank" rel="noopener license">
+                          {photo.license}
+                        </a>
+                      ) : (
+                        photo.license
+                      )}
+                    </>
+                  )}
+                  {photo.source_url && (
+                    <>
+                      {" · "}
+                      <a href={photo.source_url} target="_blank" rel="noopener">
+                        {t("common.source")}
+                      </a>
+                    </>
+                  )}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+
+      <dialog class="lightbox" data-gallery-lightbox>
+        <button type="button" class="lightbox__close" data-gallery-close>
+          <span class="visually-hidden">{t("common.close")}</span>
+          <Icon name="close" />
+        </button>
+        <img alt="" data-gallery-image />
+        <p data-gallery-text />
+      </dialog>
+    </Block>
+  )
+}
+
+<script>
+  const lightbox = document.querySelector<HTMLDialogElement>("[data-gallery-lightbox]");
+  const image = lightbox?.querySelector<HTMLImageElement>("[data-gallery-image]");
+  const text = lightbox?.querySelector<HTMLElement>("[data-gallery-text]");
+
+  if (lightbox && image && text) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-gallery-open]")) {
+      button.addEventListener("click", () => {
+        image.src = button.dataset.full ?? "";
+        image.alt = button.dataset.alt ?? "";
+        text.textContent = button.closest("figure")?.querySelector("figcaption")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+        lightbox.showModal();
+      });
+    }
+    lightbox.querySelector("[data-gallery-close]")?.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+  }
+</script>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem 1rem;
+  }
+
+  figure {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  button {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: var(--sand-deep);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  button :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  button:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 47.99rem) {
+    .gallery {
+      position: relative;
+      display: flex;
+      gap: 0.85rem;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .gallery li {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .gallery {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery__featured:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery__featured:first-child figure {
+      height: 100%;
+      grid-template-rows: 1fr auto;
+    }
+
+    .gallery__featured:first-child button {
+      height: 100%;
+    }
+
+    .gallery__featured:first-child button :global(img) {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 22rem;
+    }
+  }
+
+  .lightbox {
+    width: min(100vw - 1.5rem, 72rem);
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: #f4f1ea;
+    overflow: auto;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(8, 19, 30, 0.88);
+  }
+
+  .lightbox img {
+    width: 100%;
+    max-height: 78dvh;
+    object-fit: contain;
+    background: #000;
+  }
+
+  .lightbox p {
+    padding: 1rem 1.25rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: rgba(12, 27, 42, 0.8);
+    color: #fff;
+    cursor: pointer;
+  }
+</style>

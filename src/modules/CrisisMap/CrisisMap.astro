@@ -1,0 +1,530 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import ContactBadge from "@components/Place/ContactBadge.astro";
+import NeedList from "@components/Place/NeedList.astro";
+import PlaceFigures from "@components/Place/PlaceFigures.astro";
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getOfficialAlerts, getPlaces, getRows, officialSnapshot } from "@services/content";
+import { getPlaceHref } from "@services/links";
+import { officialSourceName } from "@services/official";
+import { openNeeds, placesWithSeverity } from "@services/places";
+import { formatDate, formatNumber } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"crisis-map">;
+  context: ModuleContext;
+}
+
+const VISIBLE_ALERTS = 6;
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+const allNeeds = await getRows("needs");
+const places = await Promise.all(
+  placesWithSeverity(await getPlaces(), module.severities).map(async (place) => ({
+    place,
+    href: await getPlaceHref(place.id, lang),
+    needs: openNeeds(allNeeds, place.id).slice(0, 3)
+  }))
+);
+const alerts = (module.alerts ? await getOfficialAlerts() : []).map((alert) => ({
+  ...alert,
+  summary: [
+    alert.people > 0 && t("map.alertPeople", { count: formatNumber(alert.people, lang) }),
+    alert.people === 0 && alert.estimated > 0 && t("map.alertEstimated", { count: formatNumber(alert.estimated, lang) }),
+    alert.deaths === 1 && t("map.alertDeath"),
+    alert.deaths > 1 && t("map.alertDeaths", { count: formatNumber(alert.deaths, lang) })
+  ]
+    .filter(Boolean)
+    .join(" · "),
+  latest: t("map.alertLatest", { date: formatDate(alert.date, lang, "short") })
+}));
+const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: { donate: "monthly" as const } };
+const mapData = {
+  attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
+  places: places.map(({ place }) => ({
+    id: place.id,
+    name: pick(place, "name", lang),
+    lat: place.lat,
+    lng: place.lng,
+    severity: place.severity
+  })),
+  alerts: alerts
+    .filter((alert) => alert.lat !== undefined && alert.lng !== undefined)
+    .map((alert) => ({
+      name: `${alert.canton}, ${alert.province}`,
+      lat: alert.lat,
+      lng: alert.lng,
+      summary: alert.summary,
+      latest: alert.latest
+    }))
+};
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+
+  <div class="crisis-map">
+    <div class="crisis-map__frame">
+      <div class="crisis-map__canvas" data-crisis-map role="region" aria-label={t("map.label")}>
+        <p class="crisis-map__status" data-map-status data-unavailable={t("map.unavailable")}>{t("map.loading")}</p>
+      </div>
+      <ul class="crisis-map__legend" role="list">
+        {
+          module.severities.map((severity) => (
+            <li>
+              <span class:list={["map-pin", `map-pin--${severity}`]} aria-hidden="true" />
+              {t(`severity.${severity}`)}
+            </li>
+          ))
+        }
+        {alerts.length > 0 && <li><span class="map-dot" aria-hidden="true"></span>{t("map.legendAlert")}</li>}
+      </ul>
+    </div>
+
+    <div class="crisis-map__side">
+      <ul class="crisis-map__places" role="list">
+        {
+          places.map(({ place }) => (
+            <li>
+              <button type="button" class="crisis-map__place" data-place-open={place.id}>
+                <span class:list={["map-pin", `map-pin--${place.severity}`]} aria-hidden="true" />
+                <span class="crisis-map__place-text">
+                  <strong>{pick(place, "name", lang)}</strong>
+                  <span>
+                    {pick(place, "region", lang)}
+                    {place.people_affected && ` · ${formatNumber(place.people_affected, lang)} ${t("place.people")}`}
+                  </span>
+                </span>
+                <Icon name="arrow" />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      {module.action && <ActionLink action={module.action} lang={lang} block />}
+    </div>
+  </div>
+
+  {
+    alerts.length > 0 && (
+      <section class="crisis-alerts">
+        <h3>{t("map.alertsHeading")}</h3>
+        <p class="fine-print">
+          {t("map.alertsLead", {
+            source: officialSourceName(officialSnapshot),
+            date: formatDate(officialSnapshot.report.publishedOn, lang)
+          })}{" "}
+          <a href={officialSnapshot.report.url} target="_blank" rel="noopener">
+            {t("map.openReport")}
+          </a>
+        </p>
+        <ul role="list" class="crisis-alerts__list">
+          {alerts.slice(0, VISIBLE_ALERTS).map((alert) => (
+            <li class="card">
+              <strong>{alert.canton}</strong>
+              <span class="fine-print">{alert.province}</span>
+              <span>{alert.summary}</span>
+              <span class="fine-print">
+                {alert.kinds.join(", ")} · {alert.latest}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {alerts.length > VISIBLE_ALERTS && (
+          <details class="crisis-alerts__more">
+            <summary>+{alerts.length - VISIBLE_ALERTS}</summary>
+            <ul role="list" class="crisis-alerts__list">
+              {alerts.slice(VISIBLE_ALERTS).map((alert) => (
+                <li class="card">
+                  <strong>{alert.canton}</strong>
+                  <span class="fine-print">{alert.province}</span>
+                  <span>{alert.summary}</span>
+                  <span class="fine-print">
+                    {alert.kinds.join(", ")} · {alert.latest}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </section>
+    )
+  }
+
+  <dialog class="place-drawer" data-place-drawer data-theme="paper">
+    <button type="button" class="place-drawer__close" data-place-close>
+      <span class="visually-hidden">{t("common.close")}</span>
+      <Icon name="close" />
+    </button>
+    {
+      places.map(({ place, href, needs }) => (
+        <article data-place-panel={place.id} hidden>
+          <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
+          <h3>{pick(place, "name", lang)}</h3>
+          <p class="place-drawer__region">
+            {pick(place, "region", lang)}
+            {place.event_date && ` · ${t("place.since", { date: formatDate(place.event_date, lang) })}`}
+          </p>
+          <p class="place-drawer__headline">{pick(place, "headline", lang)}</p>
+          <PlaceFigures place={place} lang={lang} compact />
+          <div class="place-drawer__needs">
+            <h4>{t("map.topNeeds")}</h4>
+            {needs.length > 0 ? <NeedList needs={needs} lang={lang} /> : <p class="fine-print">{t("place.noNeeds")}</p>}
+          </div>
+          <ContactBadge confirmed={place.field_contact} lang={lang} />
+          <div class="place-drawer__actions">
+            <a class="btn btn--solid btn--block" href={href}>
+              {t("common.learnMore")}
+              <Icon name="arrow" />
+            </a>
+            <ActionLink action={donate} lang={lang} block />
+          </div>
+        </article>
+      ))
+    }
+  </dialog>
+
+  <script type="application/json" data-map-data set:html={JSON.stringify(mapData)} />
+</Block>
+
+<script>
+  import { mountCrisisMap } from "./CrisisMap";
+
+  mountCrisisMap();
+</script>
+
+<style>
+  .crisis-map {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .crisis-map__canvas {
+    position: relative;
+    z-index: 0;
+    height: clamp(20rem, 60vh, 32rem);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--foam);
+    border: 1px solid var(--line);
+  }
+
+  .crisis-map__status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--ocean);
+  }
+
+  .crisis-map__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.75rem;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  .crisis-map__legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .crisis-map__side {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .crisis-map__places {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .crisis-map__place {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 3.75rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+
+  .crisis-map__place:hover {
+    border-color: var(--accent);
+  }
+
+  .crisis-map__place-text {
+    display: grid;
+    line-height: 1.3;
+  }
+
+  .crisis-map__place-text span {
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  .crisis-map__place :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--fg-muted);
+  }
+
+  .crisis-alerts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .crisis-alerts h3 {
+    font-size: var(--step-2);
+  }
+
+  .crisis-alerts > .fine-print {
+    max-width: 44rem;
+  }
+
+  .crisis-alerts__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .crisis-alerts__list li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 47.99rem) {
+    .crisis-alerts__list {
+      position: relative;
+      display: flex;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .crisis-alerts__list li {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+    }
+  }
+
+  .crisis-alerts__more summary {
+    width: fit-content;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .place-drawer {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    margin: 0;
+    padding: 1.5rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--bg);
+    color: var(--fg);
+    overflow-y: auto;
+  }
+
+  .place-drawer::backdrop {
+    background: rgba(8, 19, 30, 0.6);
+  }
+
+  .place-drawer article {
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+  }
+
+  .place-drawer article > :global(*) {
+    max-width: 100%;
+  }
+
+  .place-drawer h3 {
+    font-size: var(--step-3);
+    padding-right: 3rem;
+  }
+
+  .place-drawer__region {
+    margin-top: -0.6rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  .place-drawer__headline {
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+
+  .place-drawer__needs {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1rem;
+    border-radius: var(--radius-small);
+    background: var(--sand);
+  }
+
+  .place-drawer__needs h4 {
+    margin: 0;
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .place-drawer__actions {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .place-drawer__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    cursor: pointer;
+  }
+
+  @media (min-width: 62rem) {
+    .crisis-map {
+      grid-template-columns: 1.7fr 1fr;
+    }
+
+    .place-drawer {
+      inset: 0 0 0 auto;
+      width: 28rem;
+      height: 100dvh;
+      max-height: none;
+      padding: 2rem;
+      border-radius: 0;
+    }
+  }
+</style>
+
+<style is:global>
+  .map-pin {
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--tide);
+    box-shadow: 0 0 0 1px rgba(12, 27, 42, 0.35), 0 4px 10px rgba(12, 27, 42, 0.35);
+  }
+
+  .map-pin--critical {
+    background: var(--coral);
+  }
+
+  .map-pin--high {
+    background: #e08a00;
+  }
+
+  .map-pin--moderate {
+    background: var(--tide);
+  }
+
+  .map-dot {
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .leaflet-marker-icon.map-marker {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+  }
+
+  .leaflet-marker-icon.map-marker .map-pin {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .leaflet-marker-icon.map-marker--critical .map-pin {
+    animation: map-pulse 2.2s infinite;
+  }
+
+  @keyframes map-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(214, 59, 33, 0.55), 0 4px 10px rgba(12, 27, 42, 0.35);
+    }
+    70% {
+      box-shadow: 0 0 0 0.9rem rgba(214, 59, 33, 0), 0 4px 10px rgba(12, 27, 42, 0.35);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(214, 59, 33, 0), 0 4px 10px rgba(12, 27, 42, 0.35);
+    }
+  }
+
+  .leaflet-container {
+    font-family: var(--font-body);
+    background: var(--foam);
+  }
+
+  .map-area {
+    stroke: #fff;
+    stroke-width: 1;
+    fill-opacity: 1;
+  }
+
+  .map-area--province {
+    fill: var(--sand-deep);
+  }
+
+  .map-area--neighbour {
+    fill: var(--sand);
+    stroke: var(--sand-deep);
+  }
+</style>

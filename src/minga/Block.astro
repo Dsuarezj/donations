@@ -1,0 +1,17 @@
+---
+import type { Module } from "./schema";
+
+interface Props {
+  module: Module;
+  narrow?: boolean;
+  class?: string;
+}
+
+const { module, narrow = false, class: className } = Astro.props;
+---
+
+<section id={module.anchor} class:list={["block", className]} data-theme={module.theme} data-module={module.type}>
+  <div class:list={["wrap", narrow && "wrap--narrow"]}>
+    <slot />
+  </div>
+</section>

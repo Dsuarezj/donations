@@ -1,0 +1,163 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import Photo from "@components/Photo/Photo.astro";
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getRows } from "@services/content";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"collection-points">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+const points = (await getRows("collection_points"))
+  .filter((point) => point.active && point.verification !== "pending")
+  .sort((first, second) => Number(second.verification === "verified") - Number(first.verification === "verified"));
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+
+  {
+    points.length === 0 ? (
+      <p class="collection-empty">{localize(module.emptyText, lang)}</p>
+    ) : (
+      <ul class="collection" role="list">
+        {points.map((point) => (
+          <li class="card">
+            {point.image && <Photo src={point.image} alt={t("collection.poster", { name: point.name })} widths={[400, 700]} sizes="(min-width: 48rem) 24rem, 100vw" />}
+            <div class="collection__body">
+              <span class:list={["chip", point.verification === "verified" && "chip--ok"]}>
+                <Icon name={point.verification === "verified" ? "check" : "shield"} />
+                {t(`collection.${point.verification}`)}
+              </span>
+              <h3>{point.name}</h3>
+              <p class="collection__city">
+                <Icon name="pin" />
+                {point.city}, {point.province}
+              </p>
+              <dl>
+                {point.address && (
+                  <div>
+                    <dt>{t("collection.address")}</dt>
+                    <dd>{point.address}</dd>
+                  </div>
+                )}
+                {pick(point, "hours", lang) && (
+                  <div>
+                    <dt>{t("collection.hours")}</dt>
+                    <dd>{pick(point, "hours", lang)}</dd>
+                  </div>
+                )}
+                {pick(point, "accepts", lang) && (
+                  <div>
+                    <dt>{t("collection.accepts")}</dt>
+                    <dd>{pick(point, "accepts", lang)}</dd>
+                  </div>
+                )}
+              </dl>
+              {pick(point, "note", lang) && <p>{pick(point, "note", lang)}</p>}
+              <p class="fine-print">
+                {point.verified_on && t("collection.checkedOn", { date: formatDate(point.verified_on, lang) })}
+                {point.source_url && (
+                  <>
+                    {" · "}
+                    <a href={point.source_url} target="_blank" rel="noopener">
+                      {t("collection.announcement")}
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <p class="fine-print collection-disclaimer">{localize(module.disclaimer, lang)}</p>
+</Block>
+
+<style>
+  .collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .collection li {
+    overflow: hidden;
+  }
+
+  .collection li > :global(img) {
+    width: 100%;
+  }
+
+  .collection__body {
+    display: grid;
+    justify-items: start;
+    gap: 0.7rem;
+    padding: 1.4rem;
+  }
+
+  .chip :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  .collection__city {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: -0.4rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  .collection__city :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  dt {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  dd {
+    font-size: 0.97rem;
+  }
+
+  .collection-empty {
+    max-width: 40rem;
+    padding: 1.5rem;
+    border: 2px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--fg-muted);
+  }
+
+  .collection-disclaimer {
+    max-width: 46rem;
+    margin-top: 1.75rem;
+  }
+</style>

@@ -1,0 +1,48 @@
+path: { en: about, es: sobre-la-iniciativa }
+title: { es: "Sobre la iniciativa", en: "About the initiative" }
+description:
+  es: "Quiénes somos, cómo trabajamos, de dónde salen los datos y las fotos, y cómo tratamos tu privacidad."
+  en: "Who we are, how we work, where the data and photos come from, and how we treat your privacy."
+nav:
+  order: 4
+  label: { es: "Sobre la iniciativa", en: "About" }
+modules:
+  - type: page-header
+    eyebrow: { es: "Sobre la iniciativa", en: "About" }
+    title: { es: "Ayudamos a que tu dinero llegue a donde hace falta", en: "We help your money reach the places where it is needed" }
+    lead:
+      es: "Una iniciativa voluntaria e independiente para canalizar ayuda desde fuera de Ecuador durante la emergencia de El Niño."
+      en: "An independent volunteer initiative to channel aid from outside Ecuador during the El Niño emergency."
+  - type: prose
+    heading: { es: "Qué hacemos", en: "What we do" }
+    body:
+      es: "Contactamos con personas que ya están ayudando en los lugares afectados y les preguntamos qué falta. Con las donaciones compramos esos artículos concretos y ellas los reparten.\n\nNo sustituimos a las instituciones ni a las organizaciones humanitarias. Cubrimos huecos: lo que se usa a diario y llega poco, como los artículos de aseo y los pañales.\n\nSeguiremos mientras dure la emergencia."
+      en: "We contact people who are already helping in the affected places and ask them what is missing. With the donations we buy those specific items and they hand them out.\n\nWe do not replace public institutions or humanitarian organisations. We fill gaps: the things that are used every day and arrive least, such as hygiene items and nappies.\n\nWe will continue for as long as the emergency lasts."
+  - type: prose
+    theme: sand
+    heading: { es: "Nuestros criterios", en: "Our principles" }
+    body:
+      es: "Solo publicamos necesidades que nos confirma alguien en el lugar o que constan en una fuente pública, y decimos cuál.\n\nNo inventamos cifras. Si todavía no hay entregas, la página lo dice.\n\nNo publicamos fotos de niños identificables ni imágenes que quiten dignidad a nadie.\n\nNo compartimos datos personales de quienes ayudan en la zona sin su permiso."
+      en: "We only publish needs that someone on the ground confirms to us or that appear in a public source, and we say which.\n\nWe do not make up figures. If there are no deliveries yet, the site says so.\n\nWe do not publish photos of identifiable children or images that take away anyone's dignity.\n\nWe do not share personal details of the people helping in the area without their permission."
+  - type: prose
+    anchor: credits
+    heading: { es: "Datos y fotografías", en: "Data and photographs" }
+    body:
+      es: "Las cifras oficiales proceden de los informes de situación de la Secretaría Nacional de Gestión de Riesgos de Ecuador y de Naciones Unidas en Ecuador. Cada cifra enlaza a su fuente.\n\nLas fotografías de Esmeraldas son de UNICEF Ecuador (©UNICEF/ECU/2026/Arcos) y se usan con licencia Creative Commons Atribución 4.0. UNICEF no participa en esta campaña ni la respalda.\n\nEl mapa usa los contornos de Natural Earth, de dominio público, y se sirve desde esta misma página."
+      en: "Official figures come from the situation reports of Ecuador's National Secretariat for Risk Management and of the United Nations in Ecuador. Every figure links to its source.\n\nThe photographs of Esmeraldas are by UNICEF Ecuador (©UNICEF/ECU/2026/Arcos) and are used under the Creative Commons Attribution 4.0 licence. UNICEF is not involved in this campaign and does not endorse it.\n\nThe map uses public-domain outlines from Natural Earth and is served from this site."
+  - type: prose
+    anchor: privacy
+    theme: sand
+    heading: { es: "Privacidad", en: "Privacy" }
+    body:
+      es: "Esta página no usa analítica ni cookies, no carga contenido de terceros y no te pide ningún dato. El mapa, las fuentes tipográficas y las fotos se sirven desde esta misma página.\n\nEl servidor que aloja la página puede registrar tu dirección IP por motivos técnicos y de seguridad.\n\nLa persona responsable de la campaña está identificada en la página de la campaña en WhyDonate, donde se hace la donación y desde donde puedes contactarla. WhyDonate tiene su propia política de privacidad."
+      en: "This site uses no analytics and sets no cookies, loads no third-party content, and does not ask you for any data. The map, fonts and photos are served from this site.\n\nThe server that hosts the site may log your IP address for technical and security reasons.\n\nThe person responsible for the campaign is identified on the campaign's WhyDonate page, where donations are made and where you can contact them. WhyDonate has its own privacy policy."
+  - type: donate-band
+    theme: ocean
+    title: { es: "La mejor forma de conocernos es ver a dónde llega la ayuda", en: "The best way to get to know us is to see where the aid goes" }
+    action:
+      label: { es: "Donar cada mes", en: "Give monthly" }
+      to: { donate: monthly }
+    secondary:
+      label: { es: "Ver la transparencia", en: "See transparency" }
+      to: { page: transparency }

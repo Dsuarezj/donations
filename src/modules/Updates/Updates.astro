@@ -1,0 +1,91 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { localize, paragraphs, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getPlaces, getRows } from "@services/content";
+import { newestFirst } from "@services/ledger";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"updates">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang, place } = context;
+const t = useTranslations(lang);
+const places = await getPlaces();
+const updates = newestFirst((await getRows("updates")).filter((update) => !place || update.location_id === place.id)).slice(0, module.limit);
+const placeName = (id?: string) => {
+  const match = places.find((candidate) => candidate.id === id);
+  return match ? pick(match, "name", lang) : undefined;
+};
+---
+
+{
+  updates.length > 0 && (
+    <Block module={module}>
+      <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+      <ol class="updates" role="list">
+        {updates.map((update) => (
+          <li>
+            <p class="updates__meta">
+              <time datetime={update.date}>{formatDate(update.date, lang)}</time>
+              <span class="chip">{t(`updateKind.${update.kind}`)}</span>
+              {placeName(update.location_id) && <span class="chip">{placeName(update.location_id)}</span>}
+            </p>
+            <h3>{pick(update, "title", lang)}</h3>
+            {paragraphs(pick(update, "body", lang)).map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </Block>
+  )
+}
+
+<style>
+  .updates {
+    display: grid;
+    gap: 2rem;
+    max-width: 46rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--line);
+  }
+
+  .updates li {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .updates li::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: calc(-1.5rem - 7px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  .updates__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+</style>

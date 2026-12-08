@@ -1,0 +1,268 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import SectionHead from "@components/SectionHead.astro";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getPlaces, getRows } from "@services/content";
+import { newestFirst, summarizeLedger } from "@services/ledger";
+import { formatDate, formatMoney, formatNumber } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"ledger">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang, place } = context;
+const t = useTranslations(lang);
+const places = await getPlaces();
+const allPurchases = (await getRows("purchases")).filter((purchase) => !place || purchase.location_id === place.id);
+const purchases = newestFirst(allPurchases).slice(0, module.limit);
+const summary = summarizeLedger(allPurchases);
+const placeName = (id: string) => {
+  const match = places.find((candidate) => candidate.id === id);
+  return match ? pick(match, "name", lang) : id;
+};
+const columns = ["date", "item", "quantity", "amount", "place", "status", "receipt"].map((column) => t(`ledger.${column}`));
+---
+
+<Block module={module}>
+  <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+
+  {
+    purchases.length === 0 ? (
+      <div class="card ledger-empty">
+        <Icon name="receipt" />
+        <div>
+          <h3>{localize(module.emptyTitle, lang)}</h3>
+          <p>{localize(module.emptyText, lang)}</p>
+          <ul role="list">
+            {columns.map((column) => (
+              <li class="chip">{column}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ) : (
+      <>
+        <div class="ledger-summary">
+          <p class="ledger-summary__total">
+            <strong>{formatMoney(summary.spentEur, "EUR", lang)}</strong>
+            {t("ledger.total")}
+          </p>
+          <ul role="list" aria-label={t("ledger.byCategory")}>
+            {summary.byCategory.map((entry) => (
+              <li>
+                <span>
+                  {t(`categories.${entry.category}`)} · {formatMoney(entry.spentEur, "EUR", lang)}
+                </span>
+                <span class="ledger-summary__bar" style={`--share: ${Math.round(entry.share * 100)}%`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="ledger-table" role="region" aria-label={localize(module.heading, lang)} tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                {columns.map((column) => (
+                  <th scope="col">{column}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {purchases.map((purchase) => (
+                <tr>
+                  <td data-label={columns[0]}>{formatDate(purchase.date, lang, "short")}</td>
+                  <td data-label={columns[1]}>
+                    <strong>{pick(purchase, "item", lang)}</strong>
+                    {pick(purchase, "note", lang) && <span class="fine-print">{pick(purchase, "note", lang)}</span>}
+                  </td>
+                  <td data-label={columns[2]}>
+                    {formatNumber(purchase.quantity, lang)} {pick(purchase, "unit", lang)}
+                  </td>
+                  <td data-label={columns[3]}>{formatMoney(purchase.amount, purchase.currency, lang)}</td>
+                  <td data-label={columns[4]}>{placeName(purchase.location_id)}</td>
+                  <td data-label={columns[5]}>
+                    <span class:list={["chip", purchase.status === "delivered" && "chip--ok"]}>{t(`purchaseStatus.${purchase.status}`)}</span>
+                  </td>
+                  <td data-label={columns[6]}>
+                    {purchase.receipt_url ? (
+                      <a href={purchase.receipt_url} target="_blank" rel="noopener">
+                        {t("ledger.viewReceipt")}
+                      </a>
+                    ) : (
+                      t("ledger.noReceipt")
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )
+  }
+
+  {
+    module.action && (
+      <div class="actions ledger-action">
+        <ActionLink action={module.action} lang={lang} variant="text" />
+      </div>
+    )
+  }
+</Block>
+
+<style>
+  .ledger-empty {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.4rem, 4vw, 2.25rem);
+    border-style: dashed;
+    border-width: 2px;
+  }
+
+  .ledger-empty > :global(svg) {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--accent);
+  }
+
+  .ledger-empty div {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .ledger-empty h3 {
+    font-size: var(--step-2);
+  }
+
+  .ledger-empty p {
+    max-width: 40rem;
+    color: var(--fg-muted);
+  }
+
+  .ledger-empty ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .ledger-summary {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ledger-summary__total {
+    display: grid;
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  .ledger-summary__total strong {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1;
+    color: var(--number);
+  }
+
+  .ledger-summary ul {
+    display: grid;
+    gap: 0.6rem;
+    align-content: center;
+  }
+
+  .ledger-summary li {
+    display: grid;
+    gap: 0.25rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .ledger-summary__bar {
+    height: 0.6rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--tide) var(--share), var(--line) var(--share));
+  }
+
+  .ledger-table {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  th {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    border-bottom: 2px solid var(--line);
+  }
+
+  td {
+    padding: 0.8rem 0.75rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+
+  td .fine-print {
+    display: block;
+  }
+
+  .ledger-action {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      gap: 0.35rem;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-small);
+      background: var(--card);
+    }
+
+    td {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: 0.5rem;
+      padding: 0;
+      border: 0;
+    }
+
+    td::before {
+      content: attr(data-label);
+      font-size: var(--step--1);
+      font-weight: 700;
+      color: var(--fg-muted);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .ledger-summary {
+      grid-template-columns: 1fr 1.5fr;
+      align-items: center;
+    }
+
+    .ledger-empty {
+      grid-template-columns: auto 1fr;
+    }
+  }
+</style>

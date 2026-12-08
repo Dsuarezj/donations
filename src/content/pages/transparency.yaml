@@ -1,0 +1,51 @@
+path: { en: transparency, es: transparencia }
+title: { es: "Transparencia", en: "Transparency" }
+description:
+  es: "Cuánto se ha recaudado, qué se ha comprado, a dónde ha llegado y con qué recibo."
+  en: "How much has been raised, what has been bought, where it has gone and with which receipt."
+nav:
+  order: 2
+  label: { es: "Transparencia", en: "Transparency" }
+modules:
+  - type: page-header
+    eyebrow: { es: "Transparencia", en: "Transparency" }
+    title: { es: "Cada euro, a la vista", en: "Every euro, in plain sight" }
+    lead:
+      es: "Aquí publicamos lo que entra, lo que se compra y lo que se entrega. Si algo no está aquí, es que todavía no ha pasado."
+      en: "Here we publish what comes in, what is bought and what is delivered. If something is not here, it has not happened yet."
+  - type: impact
+    theme: ink
+    heading: { es: "La campaña en cifras", en: "The campaign in numbers" }
+    startingTitle: { es: "La campaña acaba de empezar", en: "The campaign has just started" }
+    startingText:
+      es: "Todavía no hay entregas que mostrar. Con las primeras donaciones haremos la primera compra para San Vicente, con esta lista de prioridades."
+      en: "There are no deliveries to show yet. With the first donations we will make the first purchase for San Vicente, with this list of priorities."
+  - type: ledger
+    anchor: ledger
+    eyebrow: { es: "Registro de compras", en: "Purchase log" }
+    heading: { es: "Todas las compras", en: "All purchases" }
+    lead:
+      es: "Una fila por compra, de la más reciente a la más antigua."
+      en: "One row per purchase, from the most recent to the oldest."
+    emptyTitle: { es: "La primera compra está en preparación", en: "The first purchase is being prepared" }
+    emptyText:
+      es: "En cuanto se haga, verás aquí estos datos de cada compra:"
+      en: "As soon as it is made, you will see these details for every purchase:"
+  - type: updates
+    theme: sand
+    eyebrow: { es: "Bitácora", en: "Field log" }
+    heading: { es: "Todo lo que ha pasado en la campaña", en: "Everything that has happened in the campaign" }
+  - type: prose
+    heading: { es: "Cómo llevamos las cuentas", en: "How we keep the accounts" }
+    body:
+      es: "Las donaciones se reciben en euros a través de WhyDonate. Las compras se hacen en Ecuador, en dólares, y las anotamos con el importe del recibo.\n\nNadie cobra por su trabajo en esta campaña. Los únicos costos son las comisiones de la plataforma de pago y de las transferencias a Ecuador, y también los publicaremos aquí.\n\nLas cifras de personas afectadas no son nuestras: vienen de los informes de situación de la Secretaría Nacional de Gestión de Riesgos de Ecuador."
+      en: "Donations are received in euros through WhyDonate. Purchases are made in Ecuador, in US dollars, and we record them with the amount on the receipt.\n\nNobody is paid for their work on this campaign. The only costs are the fees of the payment platform and of the transfers to Ecuador, and we will publish those here too.\n\nThe figures for people affected are not ours: they come from the situation reports of Ecuador's National Secretariat for Risk Management."
+  - type: donate-band
+    theme: ocean
+    title: { es: "Ayúdanos a llenar este registro", en: "Help us fill this log" }
+    action:
+      label: { es: "Donar cada mes", en: "Give monthly" }
+      to: { donate: monthly }
+    secondary:
+      label: { es: "Donar una vez", en: "Give once" }
+      to: { donate: once }

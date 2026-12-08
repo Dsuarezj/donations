@@ -1,0 +1,57 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import { localize } from "@i18n/localize";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+
+interface Props {
+  module: ModuleOf<"donate-band">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+---
+
+<section id={module.anchor} class="donate-band" data-theme={module.theme} data-module="donate-band">
+  <div class="wrap donate-band__inner">
+    <div>
+      <h2>{localize(module.title, lang)}</h2>
+      {module.text && <p>{localize(module.text, lang)}</p>}
+    </div>
+    <div class="actions">
+      <ActionLink action={module.action} lang={lang} large />
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+    </div>
+  </div>
+</section>
+
+<style>
+  .donate-band {
+    padding-block: clamp(2.25rem, 5vw, 3.5rem);
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .donate-band__inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  h2 {
+    font-size: var(--step-2);
+  }
+
+  p {
+    max-width: 38rem;
+    margin-top: 0.5rem;
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 56rem) {
+    .donate-band__inner {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

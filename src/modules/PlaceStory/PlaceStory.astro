@@ -1,0 +1,91 @@
+---
+import { localize, paragraphs, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getPlaceSources } from "@services/content";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"place-story">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang, place } = context;
+if (!place) {
+  throw new Error('The "place-story" module only works on pages with template "place".');
+}
+const t = useTranslations(lang);
+const story = paragraphs(pick(place, "story", lang) || pick(place, "summary", lang));
+const sources = await getPlaceSources(place);
+---
+
+<Block module={module} narrow>
+  <div class="prose place-story">
+    <h2>{localize(module.heading, lang).replace("{place}", pick(place, "name", lang))}</h2>
+    {story.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  {
+    sources.length > 0 && (
+      <aside class="place-sources">
+        <h3>{localize(module.sourcesHeading, lang)}</h3>
+        <ul role="list">
+          {sources.map((source) => (
+            <li>
+              <a href={source.url} target="_blank" rel="noopener">
+                {source.title}
+              </a>
+              <span class="fine-print">
+                {source.publisher}
+                {source.date && `, ${formatDate(source.date, lang)}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="fine-print">{t("common.updated", { date: formatDate(place.updated_on, lang) })}</p>
+      </aside>
+    )
+  }
+</Block>
+
+<style>
+  .place-story {
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  h2 {
+    font-size: var(--step-3);
+  }
+
+  .place-sources {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .place-sources ul {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .place-sources li {
+    display: grid;
+  }
+
+  .place-sources a {
+    font-weight: 600;
+  }
+</style>

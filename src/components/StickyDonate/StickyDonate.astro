@@ -1,0 +1,78 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import type { Lang } from "@i18n/config";
+import { useTranslations } from "@i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: { donate: "monthly" as const } };
+---
+
+<aside class="sticky-donate" data-sticky-donate hidden>
+  <p>{t("sticky.text")}</p>
+  <ActionLink action={donate} lang={lang} />
+</aside>
+
+<style>
+  .sticky-donate {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 248, 0.96);
+    border-top: 1px solid rgba(12, 27, 42, 0.14);
+    box-shadow: 0 -10px 30px -14px rgba(12, 27, 42, 0.35);
+    backdrop-filter: blur(10px);
+  }
+
+  .sticky-donate p {
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .sticky-donate :global(.btn) {
+    flex: none;
+    min-height: 2.9rem;
+    padding-block: 0.5rem;
+  }
+
+  @media (min-width: 62rem) {
+    .sticky-donate {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-sticky-donate]");
+  const primaryActions = [...document.querySelectorAll("[data-donate-primary]")];
+
+  if (bar) {
+    if (primaryActions.length === 0) {
+      bar.hidden = false;
+    } else {
+      const visible = new Set<Element>();
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visible.add(entry.target);
+          } else {
+            visible.delete(entry.target);
+          }
+        }
+        bar.hidden = visible.size > 0;
+      });
+      primaryActions.forEach((action) => observer.observe(action));
+    }
+  }
+</script>

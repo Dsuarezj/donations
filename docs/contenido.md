@@ -1,0 +1,99 @@
+# Actualizar el contenido
+
+Cómo registrar lo que va pasando en la campaña: lugares, historias, necesidades, compras, entregas, testimonios, fotos y puntos de acopio.
+
+Todo lo que sigue se hace editando `src/data/*.json`, o la pestaña equivalente si los datos están en Google Sheets.
+
+## Un lugar nuevo
+
+1. Añade una fila en `locations` con `id` (será la URL), `published: true`, `lat`, `lng`, `severity`, `event_date`, `name_*`, `region_*`, `headline_*`, `summary_*` y `updated_on`.
+2. Enlázalo con el informe oficial para que sus cifras se actualicen solas: `official_province`, `official_cantons` y `official_figures` (`canton` si el informe tiene un evento propio de ese cantón; `province` si no).
+3. Deja `field_contact: false` hasta tener a alguien de confianza allí.
+4. Añade sus fuentes en `sources` con el mismo `location_id`.
+
+No hay que tocar código: aparecen el marcador en el mapa, la tarjeta en la lista y su página en los dos idiomas. El cantón deja de salir como «nuevo punto» automático.
+
+**Criterio para añadir un lugar:** desastres grandes (cientos de familias, albergues abiertos, declaratoria de emergencia), no inundaciones de barrio. La lista automática de nuevos puntos es el primer sitio donde mirar.
+
+## La historia de un lugar
+
+Campos `story_es` y `story_en` de `locations`. Párrafos separados por una línea en blanco. Tres párrafos bastan: qué pasó, cómo está la gente ahora, qué estamos haciendo allí. Actualiza `updated_on`.
+
+## Necesidades
+
+Tabla `needs`: una fila por artículo, con `location_id`, `category`, `urgency`, `status` y `reported_by_*`.
+
+- `reported_by` es obligatorio en la práctica: di si lo cuenta un contacto propio o una fuente pública.
+- Cuando algo se cubre, cambia `status` a `partial` o `covered` en lugar de borrar la fila. Las `covered` dejan de mostrarse.
+- Actualiza `updated_on` cada vez que confirmes que sigue vigente.
+
+## Compras y entregas
+
+Tabla `purchases`: una fila por compra.
+
+1. Al comprar: `date`, `location_id`, `category`, `item_*`, `quantity`, `unit_*`, `amount`, `currency`, `status: purchased` y `receipt_url`.
+2. Si la moneda no es el euro, rellena `amount_eur` para que entre en los totales.
+3. Al entregar: `status: delivered`, `delivered_on` y `families_reached`.
+
+Los totales, las barras por categoría y las cifras de impacto se calculan solos (`src/services/ledger.ts`). Sube el recibo a un lugar público y pon su dirección en `receipt_url`. Tacha datos personales del recibo antes de subirlo.
+
+Cuando haya dinero recaudado, actualiza en `campaign`: `status: active`, `raised`, `donors`, `monthly_donors` y `updated_on`.
+
+## Bitácora
+
+Tabla `updates`: entradas cortas con fecha, `kind` (`campaign`, `purchase`, `delivery`, `field`) y, si aplica, `location_id`. Una entrada por hecho relevante. Es lo que demuestra que la campaña está viva.
+
+## Testimonios
+
+Tabla `testimonials`. El módulo no aparece mientras no haya ninguno publicado.
+
+- Solo testimonios reales y con permiso de la persona.
+- `author` puede quedar vacío y se muestra «Testimonio anónimo».
+- Usa `role_*` para dar contexto sin identificar: «Madre de dos niños, albergue del mercado».
+- Cita textual o muy fiel. No embellezcas.
+
+## Publicaciones de Instagram de un lugar
+
+Tabla `stream`: `location_id`, `url` de la publicación y `published: true`. Tras cada dos publicaciones se intercala la tarjeta para donar. Las etiquetas del lugar salen de `locations.hashtags`.
+
+Se añaden a mano. Criterio para elegirlas:
+
+- La publicación lleva una etiqueta del tema (`#FenomenoDelNiño`, `#Aluvion`, `#Inundacion`, `#Inundaciones`, `#ElNiño`, `#ElNiño2026`) **y** una del lugar (`locations.hashtags`).
+- Se publicó en los días siguientes al último evento del lugar.
+
+Las etiquetas del lugar tienen que ser inequívocas: `#SantaCruz` se quitó porque también es Bolivia. Bajo las publicaciones se muestran las etiquetas del lugar y `#ElNiño2026`.
+
+La fecha del último evento sale del informe oficial (el evento más reciente en los cantones del lugar). Si el informe no lo recoge, como en Galápagos, se pone a mano en `locations.latest_event_on`.
+
+## Puntos de acopio
+
+Tabla `collection_points`. Se añaden y se quitan a menudo:
+
+- Para retirar uno sin perder el registro: `active: false`.
+- `verification: verified` solo si un contacto propio lo confirmó; `official` si lo anunció una institución y hay enlace en `source_url`.
+- El cartel del punto va en `image` (archivo en `src/assets/photos/` o dirección `https://`).
+- No publiques teléfonos personales.
+
+## Cifras nacionales
+
+Tabla `figures`. Para una cifra nueva, añade la fila y pon su `id` en la lista `figures` del módulo `hero` o `situation` en `src/content/pages/home.yaml`. Si existe en el informe oficial, rellena `official_key` y se actualizará sola.
+
+## Estimaciones de «lo que tu donación podría lograr»
+
+Tabla `estimates`. Son aproximaciones y el sitio lo dice. Cuando haya recibos reales, ajústalas a los precios pagados.
+
+## Fotos
+
+Las reglas de uso, los créditos y los pasos para añadir una foto están en [imagenes.md](imagenes.md).
+
+## Criterios editoriales
+
+- **No inventar.** Ni cifras, ni entregas, ni testimonios. Si no hay nada que mostrar, se dice.
+- **Toda cifra lleva fuente y fecha**, enlazada.
+- **Distinguir lo propio de lo ajeno:** qué confirmó un contacto de la campaña y qué viene de una fuente pública.
+- **Dignidad:** sin niños identificables, sin imágenes que humillen, sin dramatizar más de lo que cuentan los hechos.
+- **Privacidad:** no publicar nombres, teléfonos ni capturas de conversaciones de quienes ayudan en la zona sin su permiso.
+- **Tono:** directo y concreto. Frases cortas. Nombrar cosas (pañales, jabón, colchones) en lugar de abstracciones.
+- **Un solo objetivo por pantalla:** donar. El botón de donar está en la cabecera, en la barra inferior en móvil y al final de cada bloque importante.
+- **No mencionar deducciones fiscales** salvo que cambie la situación legal descrita arriba.
+- **Anonimato:** no se nombra a quienes organizan la campaña.

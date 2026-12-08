@@ -1,0 +1,120 @@
+---
+import SectionHead from "@components/SectionHead.astro";
+import { localize, paragraphs } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import Block from "@minga/Block.astro";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getFigures } from "@services/content";
+import { formatDate, formatNumber } from "@utils/format";
+
+interface Props {
+  module: ModuleOf<"situation">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+const figures = await getFigures(module.figures);
+---
+
+<Block module={module}>
+  <div class="situation">
+    <div>
+      <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} />
+      <div class="prose">
+        {paragraphs(localize(module.body, lang)).map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      {
+        module.outlook && (
+          <aside class="situation__outlook">
+            <h3>{localize(module.outlook.title, lang)}</h3>
+            <p>{localize(module.outlook.text, lang)}</p>
+            <p class="fine-print">
+              {t("common.source")}:{" "}
+              <a href={module.outlook.sourceUrl} target="_blank" rel="noopener">
+                {module.outlook.sourceName}
+              </a>
+            </p>
+          </aside>
+        )
+      }
+    </div>
+    <dl class="situation__figures">
+      {
+        figures.map((figure) => (
+          <div class="card">
+            <dt>{formatNumber(figure.value, lang)}</dt>
+            <dd>
+              {figure[`label_${lang}`] ?? figure.label_en}
+              <a class="fine-print" href={figure.source_url} target="_blank" rel="noopener">
+                {figure.source_name}, {t("common.asOf", { date: formatDate(figure.as_of, lang, "short") })}
+                <span class="visually-hidden">{t("a11y.newTab")}</span>
+              </a>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Block>
+
+<style>
+  .situation {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .situation__outlook {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    padding: 1.25rem 1.4rem;
+    border-left: 4px solid var(--coral);
+    border-radius: 0 var(--radius-small) var(--radius-small) 0;
+    background: rgba(214, 59, 33, 0.07);
+  }
+
+  .situation__outlook h3 {
+    font-size: var(--step-1);
+  }
+
+  .situation__figures {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .situation__figures .card {
+    padding: 1rem;
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--number);
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  dd a {
+    font-weight: 400;
+  }
+
+  @media (min-width: 62rem) {
+    .situation {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

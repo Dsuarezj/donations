@@ -1,0 +1,245 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Photo from "@components/Photo/Photo.astro";
+import { localize } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import type { ModuleContext } from "@minga/context";
+import type { ModuleOf } from "@minga/schema";
+import { getFigures } from "@services/content";
+import { formatDate, formatNumber } from "@utils/format";
+import { emphasize } from "@utils/text";
+
+interface Props {
+  module: ModuleOf<"hero">;
+  context: ModuleContext;
+}
+
+const { module, context } = Astro.props;
+const { lang } = context;
+const t = useTranslations(lang);
+const figures = await getFigures(module.figures);
+const sources = [...new Map(figures.map((figure) => [figure.source_url, { name: figure.source_name, url: figure.source_url, date: figure.as_of }])).values()];
+---
+
+<section id={module.anchor} class="hero" data-theme="ink" data-module="hero">
+  {
+    module.image && (
+      <div class="hero__media">
+        <Photo src={module.image} alt={localize(module.imageAlt, lang)} widths={[640, 960, 1440, 1920, 2400]} sizes="100vw" eager />
+      </div>
+    )
+  }
+  <div class="wrap hero__content">
+    <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span>{localize(module.eyebrow, lang)}</p>
+    <h1 set:html={emphasize(localize(module.title, lang))} />
+    <p class="hero__lead">{localize(module.lead, lang)}</p>
+    <div class="actions">
+      <ActionLink action={module.primary} lang={lang} large primary />
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+    </div>
+    {module.note && <p class="hero__note">{localize(module.note, lang)}</p>}
+  </div>
+
+  {
+    (figures.length > 0 || module.credit) && (
+      <div class="hero__figures">
+        <div class="wrap">
+          {figures.length > 0 && (
+            <dl>
+              {figures.map((figure) => (
+                <div>
+                  <dt>{formatNumber(figure.value, lang)}</dt>
+                  <dd>{figure[`label_${lang}`] ?? figure.label_en}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p class="hero__sources">
+            {sources.map((source) => (
+              <a href={source.url} target="_blank" rel="noopener">
+                {source.name}, {t("common.asOf", { date: formatDate(source.date, lang, "short") })}
+                <span class="visually-hidden">{t("a11y.newTab")}</span>
+              </a>
+            ))}
+            {module.credit && <span>{module.credit}</span>}
+          </p>
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: min(100svh - var(--header-height), 58rem);
+    color: #fff;
+    background: linear-gradient(160deg, var(--ocean), var(--ink) 70%);
+    isolation: isolate;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8, 19, 30, 0.55) 0%, rgba(8, 19, 30, 0.35) 30%, rgba(8, 19, 30, 0.82) 72%, rgba(8, 19, 30, 0.96) 100%),
+      linear-gradient(90deg, rgba(8, 19, 30, 0.6), transparent 70%);
+  }
+
+  .hero__content {
+    display: grid;
+    align-content: end;
+    gap: 1.15rem;
+    padding-block: clamp(3rem, 9vw, 6rem) clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sun);
+  }
+
+  .hero__pulse {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #ff5a3c;
+    box-shadow: 0 0 0 0 rgba(255, 90, 60, 0.7);
+    animation: hero-pulse 2s infinite;
+  }
+
+  @keyframes hero-pulse {
+    70% {
+      box-shadow: 0 0 0 0.7rem rgba(255, 90, 60, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 90, 60, 0);
+    }
+  }
+
+  h1 {
+    max-width: 17ch;
+    font-size: var(--step-4);
+    line-height: 1.02;
+  }
+
+  h1 :global(em) {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--sun);
+  }
+
+  .hero__lead {
+    max-width: 38rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: #e9eef2;
+  }
+
+  .hero .actions {
+    margin-top: 0.4rem;
+  }
+
+  .hero__note {
+    max-width: 36rem;
+    font-size: var(--step--1);
+    color: #c9d4dc;
+  }
+
+  .hero__figures {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(8, 19, 30, 0.6);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero__figures .wrap {
+    display: grid;
+    gap: 0.9rem;
+    padding-block: 1.1rem 1rem;
+  }
+
+  .hero__figures dl {
+    display: grid;
+    gap: 0.7rem 2rem;
+  }
+
+  .hero__figures dl div {
+    display: grid;
+    grid-template-columns: 7.2rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero__figures dt {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sun);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__figures dd {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .hero__sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1rem;
+    font-size: 0.72rem;
+    color: #aebbc5;
+  }
+
+  .hero__sources a {
+    color: inherit;
+  }
+
+  @media (min-width: 48rem) {
+    .hero__figures dl {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero__figures dl div {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+
+    .hero__figures dt {
+      font-size: var(--step-3);
+    }
+
+    .hero__sources span {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .hero__media :global(img) {
+      object-position: 30% 60%;
+    }
+  }
+</style>

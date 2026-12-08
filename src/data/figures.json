@@ -1,0 +1,74 @@
+[
+  {
+    "id": "people_affected",
+    "order": 1,
+    "value": 180026,
+    "approximate": false,
+    "as_of": "2026-12-07",
+    "source_name": "SNGR, vía EFE",
+    "source_url": "https://efe.com/medio-ambiente/2026-12-08/fenomeno-el-nino-ecuador-fallecidos-afectados/",
+    "label_es": "personas afectadas desde el 29 de agosto",
+    "label_en": "people affected since 29 August",
+    "official_key": "impacted"
+  },
+  {
+    "id": "displaced",
+    "order": 2,
+    "value": 74983,
+    "approximate": false,
+    "as_of": "2026-12-07",
+    "source_name": "SNGR, vía EFE",
+    "source_url": "https://efe.com/medio-ambiente/2026-12-08/fenomeno-el-nino-ecuador-fallecidos-afectados/",
+    "label_es": "personas damnificadas: perdieron su vivienda o sus bienes",
+    "label_en": "people left with severe losses to their home or belongings",
+    "official_key": "displaced"
+  },
+  {
+    "id": "homes_damaged",
+    "order": 3,
+    "value": 51456,
+    "approximate": false,
+    "as_of": "2026-12-07",
+    "source_name": "SNGR, vía EFE",
+    "source_url": "https://efe.com/medio-ambiente/2026-12-08/fenomeno-el-nino-ecuador-fallecidos-afectados/",
+    "label_es": "viviendas dañadas por las lluvias",
+    "label_en": "homes damaged by the rains",
+    "official_key": "homes_affected"
+  },
+  {
+    "id": "deaths",
+    "order": 4,
+    "value": 47,
+    "approximate": false,
+    "as_of": "2026-12-07",
+    "source_name": "SNGR, vía EFE",
+    "source_url": "https://efe.com/medio-ambiente/2026-12-08/fenomeno-el-nino-ecuador-fallecidos-afectados/",
+    "label_es": "personas fallecidas",
+    "label_en": "people killed",
+    "official_key": "deaths"
+  },
+  {
+    "id": "cantons",
+    "order": 5,
+    "value": 185,
+    "approximate": false,
+    "as_of": "2026-12-06",
+    "source_name": "SNGR, Informe de Situación n.º 129",
+    "source_url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_129_Lluvias_29082026_al_06122026_19h00.pdf",
+    "label_es": "cantones afectados, en las 24 provincias del país",
+    "label_en": "cantons affected, across all 24 provinces",
+    "official_key": "cantons"
+  },
+  {
+    "id": "sheltered",
+    "order": 6,
+    "value": 1493,
+    "approximate": false,
+    "as_of": "2026-12-06",
+    "source_name": "SNGR, Informe de Situación n.º 129",
+    "source_url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_129_Lluvias_29082026_al_06122026_19h00.pdf",
+    "label_es": "personas viviendo en albergues temporales",
+    "label_en": "people living in temporary shelters",
+    "official_key": "sheltered_people"
+  }
+]

@@ -1,0 +1,25 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import type { Lang } from "@i18n/config";
+import { useTranslations } from "@i18n/ui";
+
+interface Props {
+  confirmed: boolean;
+  lang: Lang;
+}
+
+const { confirmed, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<span class:list={["chip", confirmed && "chip--ok"]}>
+  <Icon name={confirmed ? "check" : "clock"} />
+  {t(confirmed ? "place.contactYes" : "place.contactNo")}
+</span>
+
+<style>
+  .chip :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+</style>
