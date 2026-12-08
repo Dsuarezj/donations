@@ -10,15 +10,15 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<aside class="consent" aria-label={t("consent.title")} data-consent-banner hidden>
+<aside class="consent" aria-label={t("consent.title")} data-consent-banner data-theme="paper" hidden>
   <div class="consent__inner">
     <div class="consent__text">
       <strong>{t("consent.title")}</strong>
       <p>{t("consent.text")}</p>
     </div>
     <div class="consent__actions">
-      <button type="button" class="button button--primary" data-consent-accept>{t("consent.accept")}</button>
-      <button type="button" class="button button--ghost" data-consent-deny>{t("consent.deny")}</button>
+      <button type="button" class="btn btn--solid" data-consent-accept>{t("consent.accept")}</button>
+      <button type="button" class="btn btn--ghost" data-consent-deny>{t("consent.deny")}</button>
     </div>
   </div>
 </aside>
@@ -40,9 +40,9 @@ const t = useTranslations(lang);
     padding: 1.15rem 1.35rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--card);
     color: var(--fg);
-    box-shadow: var(--shadow-lg, 0 18px 40px rgba(8, 19, 30, 0.18));
+    box-shadow: var(--shadow);
   }
 
   .consent__inner {

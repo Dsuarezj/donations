@@ -8,5 +8,6 @@ export const impactSchema = moduleBase.extend({
   lead: localized.optional(),
   startingTitle: localized,
   startingText: localized,
-  action: action.optional()
+  action: action.optional(),
+  secondary: action.optional()
 });

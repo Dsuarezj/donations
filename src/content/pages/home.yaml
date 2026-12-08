@@ -115,25 +115,12 @@ modules:
     heading: { es: "A dónde ha llegado tu ayuda", en: "Where your help has arrived" }
     startingTitle: { es: "La campaña acaba de empezar", en: "The campaign has just started" }
     startingText:
-      es: "Todavía no hay entregas que mostrar, y preferimos decirlo así. Con las primeras donaciones haremos la primera compra para San Vicente. Aquí verás cuánto se recaudó, qué se compró y a cuántas familias llegó."
-      en: "There are no deliveries to show yet, and we would rather say so. With the first donations we will make the first purchase for San Vicente. Here you will see how much was raised, what was bought and how many families it reached."
+      es: "Todavía no hay entregas que mostrar, y preferimos decirlo así. Con las primeras donaciones haremos la primera compra para San Vicente. Aquí verás cuánto se recaudó, qué se compró, a cuántas familias llegó y el recibo de cada compra."
+      en: "There are no deliveries to show yet, and we would rather say so. With the first donations we will make the first purchase for San Vicente. Here you will see how much was raised, what was bought, how many families it reached and the receipt for every purchase."
     action:
       label: { es: "Hacer posible la primera compra", en: "Make the first purchase possible" }
       to: { donate: monthly }
-
-  - type: ledger
-    anchor: ledger
-    eyebrow: { es: "Transparencia", en: "Transparency" }
-    heading: { es: "En qué se usa cada euro", en: "Where every euro goes" }
-    lead:
-      es: "Cada compra aparecerá aquí con su fecha, su importe, su destino y su recibo."
-      en: "Every purchase will appear here with its date, amount, destination and receipt."
-    emptyTitle: { es: "La primera compra está en preparación", en: "The first purchase is being prepared" }
-    emptyText:
-      es: "En cuanto se haga, verás aquí estos datos de cada compra:"
-      en: "As soon as it is made, you will see these details for every purchase:"
-    limit: 5
-    action:
+    secondary:
       label: { es: "Ver toda la transparencia", en: "See full transparency" }
       to: { page: transparency }
 

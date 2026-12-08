@@ -47,7 +47,12 @@ const stats = [
         <div class="impact-start__statement">
           <h3>{localize(module.startingTitle, lang)}</h3>
           <p>{localize(module.startingText, lang)}</p>
-          {module.action && <ActionLink action={module.action} lang={lang} />}
+          {(module.action || module.secondary) && (
+            <div class="actions">
+              {module.action && <ActionLink action={module.action} lang={lang} />}
+              {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+            </div>
+          )}
         </div>
         {firstPlace && firstNeeds.length > 0 && (
           <div class="card impact-start__list">
@@ -74,9 +79,10 @@ const stats = [
           ))}
         </dl>
         {campaign.goal && <p class="impact-goal">{t("impact.goal", { amount: formatMoney(campaign.goal, campaign.currency, lang) })}</p>}
-        {module.action && (
+        {(module.action || module.secondary) && (
           <div class="actions">
-            <ActionLink action={module.action} lang={lang} />
+            {module.action && <ActionLink action={module.action} lang={lang} />}
+            {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
           </div>
         )}
       </>

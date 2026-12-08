@@ -38,8 +38,8 @@ modules:
   - type: prose
     heading: { es: "Cómo llevamos las cuentas", en: "How we keep the accounts" }
     body:
-      es: "Las donaciones se reciben en euros a través de WhyDonate. Las compras se hacen en Ecuador, en dólares, y las anotamos con el importe del recibo.\n\nNadie cobra por su trabajo en esta campaña. Los únicos costos son las comisiones de la plataforma de pago y de las transferencias a Ecuador, y también los publicaremos aquí.\n\nLas cifras de personas afectadas no son nuestras: vienen de los informes de situación de la Secretaría Nacional de Gestión de Riesgos de Ecuador."
-      en: "Donations are received in euros through WhyDonate. Purchases are made in Ecuador, in US dollars, and we record them with the amount on the receipt.\n\nNobody is paid for their work on this campaign. The only costs are the fees of the payment platform and of the transfers to Ecuador, and we will publish those here too.\n\nThe figures for people affected are not ours: they come from the situation reports of Ecuador's National Secretariat for Risk Management."
+      es: "Las donaciones se reciben en euros a través de WhyDonate. Las compras se hacen en Ecuador, en dólares, y las anotamos con el importe del recibo.\n\nNadie cobra por su trabajo en esta campaña. Los únicos costos son las comisiones de la plataforma de pago y de las transferencias a Ecuador, y también los publicaremos aquí."
+      en: "Donations are received in euros through WhyDonate. Purchases are made in Ecuador, in US dollars, and we record them with the amount on the receipt.\n\nNobody is paid for their work on this campaign. The only costs are the fees of the payment platform and of the transfers to Ecuador, and we will publish those here too."
   - type: donate-band
     theme: ocean
     title: { es: "Ayúdanos a llenar este registro", en: "Help us fill this log" }
