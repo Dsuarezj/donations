@@ -100,5 +100,18 @@
     "alt_en": "Stagnant water and mud beside a path in the neighbourhood.",
     "caption_es": "El barrio Pianguapí, en Esmeraldas, cubierto de agua tras las lluvias y las crecidas del río. El agua queda estancada durante semanas.",
     "caption_en": "The Pianguapí neighbourhood in Esmeraldas, covered in water after the rains and the river floods. The water stays stagnant for weeks."
+  },
+  {
+    "id": "commons-heavy-rainfall-triggers-floods-across-western-ecuador-copernicus-2026-11-19",
+    "published": false,
+    "featured": false,
+    "kind": "context",
+    "image": "commons-heavy-rainfall-triggers-floods-across-western-ecuador-copernicus-2026-11-19.jpg",
+    "credit": "European Union, Copernicus Sentinel-2 imagery",
+    "license": "Attribution",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heavy_rainfall_triggers_floods_across_western_Ecuador_(Copernicus_2026-11-19).webp",
+    "location_id": "babahoyo",
+    "date": "2026-11-14",
+    "alt_en": "Heavy rainfall triggers floods across western Ecuador (Copernicus 2026-11-19)"
   }
 ]
