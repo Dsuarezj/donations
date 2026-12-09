@@ -124,6 +124,7 @@
     "lng": -79.534,
     "severity": "high",
     "event_date": "2026-11-23",
+    "latest_event_on": "2026-11-30",
     "people_affected": 35062,
     "families_affected": 19336,
     "homes_affected": 10327,
@@ -151,8 +152,7 @@
     "story_en": "Babahoyo, the capital of Los Ríos, is surrounded by rivers. Since mid-November they have overflowed again and again. Between 23 and 26 November, water covered whole sectors of the city and rural parishes such as Pimocha and El Salto, where soldiers had to evacuate residents. The canton declared a 90-day emergency.\n\nLos Ríos is the province with the most people left with severe losses in the country: more than 21,600. In Babahoyo one shelter and several refuges remain open, and some communities receive drinking water by tanker.\n\nWe are looking for a verified contact in the area so that we can send specific aid.",
     "story_es": "Babahoyo, capital de Los Ríos, está rodeada de ríos. Desde mediados de noviembre se han desbordado una y otra vez. Entre el 23 y el 26 de noviembre el agua cubrió sectores enteros de la ciudad y de parroquias rurales como Pimocha y El Salto, donde los militares tuvieron que evacuar a los vecinos. El cantón declaró la emergencia por 90 días.\n\nLos Ríos es la provincia con más personas damnificadas del país: más de 21.600. En Babahoyo siguen abiertos un albergue y varios refugios, y hay comunidades a las que el agua potable llega en tanquero.\n\nEstamos buscando un contacto verificado en la zona para hacer llegar ayuda específica.",
     "figures_note_en": "Figures for the whole of Los Ríos province.",
-    "figures_note_es": "Cifras de toda la provincia de Los Ríos.",
-    "latest_event_on": "2026-11-30"
+    "figures_note_es": "Cifras de toda la provincia de Los Ríos."
   },
   {
     "id": "milagro",
@@ -162,6 +162,7 @@
     "lng": -79.594,
     "severity": "high",
     "event_date": "2026-11-13",
+    "latest_event_on": "2026-11-27",
     "people_affected": 51377,
     "families_affected": 18059,
     "homes_affected": 8474,
@@ -188,8 +189,7 @@
     "story_en": "Guayas is the province with the most people affected by El Niño: more than 50,000. In Milagro, rivers and creeks overflowed on 13 and 14 November and again at the end of the month. Dozens of families had to take refuge in schools and the canton declared an emergency on 16 November.\n\nThe floods also reached other cantons in the province, such as Daule and Balzar.\n\nWe are looking for a verified contact in the area so that we can send specific aid.",
     "story_es": "Guayas es la provincia con más personas afectadas por El Niño: más de 50.000. En Milagro, los ríos y esteros se desbordaron el 13 y 14 de noviembre y volvieron a hacerlo a finales de mes. Decenas de familias tuvieron que refugiarse en escuelas y el cantón declaró la emergencia el 16 de noviembre.\n\nLas inundaciones también alcanzaron otros cantones de la provincia, como Daule y Balzar.\n\nEstamos buscando un contacto verificado en la zona para hacer llegar ayuda específica.",
     "figures_note_en": "Figures for the whole of Guayas province.",
-    "figures_note_es": "Cifras de toda la provincia de Guayas.",
-    "latest_event_on": "2026-11-27"
+    "figures_note_es": "Cifras de toda la provincia de Guayas."
   },
   {
     "id": "chone",
@@ -233,6 +233,7 @@
     "lng": -79.955,
     "severity": "moderate",
     "event_date": "2026-10-24",
+    "latest_event_on": "2026-12-07",
     "people_affected": 18189,
     "families_affected": 11671,
     "homes_affected": 6966,
@@ -259,8 +260,7 @@
     "story_en": "Between 24 and 27 October 2026, three days of heavy rain flooded much of Machala. The first shelter filled up and a second one had to be opened.\n\nThose shelters have since closed, but El Oro remains one of the provinces hit hardest by El Niño: more than 18,000 people affected, of whom more than 12,000 have suffered severe losses.\n\nWe are looking for a verified contact in the area so that we can send specific aid.",
     "story_es": "Entre el 24 y el 27 de octubre de 2026, tres días de lluvia intensa inundaron buena parte de Machala. El primer albergue se llenó y hubo que abrir un segundo.\n\nEsos albergues ya cerraron, pero El Oro sigue siendo una de las provincias más golpeadas por El Niño: más de 18.000 personas afectadas, de las cuales más de 12.000 han quedado damnificadas.\n\nEstamos buscando un contacto verificado en la zona para hacer llegar ayuda específica.",
     "figures_note_en": "Figures for the whole of El Oro province.",
-    "figures_note_es": "Cifras de toda la provincia de El Oro.",
-    "latest_event_on": "2026-12-07"
+    "figures_note_es": "Cifras de toda la provincia de El Oro."
   },
   {
     "id": "sucre",
@@ -276,32 +276,24 @@
     "homes_affected": 632,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Sucre",
-      "Manabi"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Sucre",
-    "name_en": "Sucre",
-    "region_es": "Manabí",
-    "region_en": "Manabí province",
-    "headline_es": "Emergencia por lluvias en Sucre: 1.888 personas afectadas según el informe oficial.",
-    "headline_en": "Rain emergency in Sucre: 1,888 people affected according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación, lluvias intensas en Sucre (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Sucre (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Manabí",
     "official_cantons": [
       "Sucre"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Sucre",
+      "Manabi"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Sucre",
+    "name_es": "Sucre",
+    "region_en": "Manabí province",
+    "region_es": "Manabí",
+    "headline_en": "Rain emergency in Sucre: 1,888 people affected according to the official report.",
+    "headline_es": "Emergencia por lluvias en Sucre: 1.888 personas afectadas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Sucre (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación, lluvias intensas en Sucre (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "tosagua",
@@ -317,32 +309,24 @@
     "homes_affected": 411,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Tosagua",
-      "Manabi"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Tosagua",
-    "name_en": "Tosagua",
-    "region_es": "Manabí",
-    "region_en": "Manabí province",
-    "headline_es": "Emergencia por lluvias en Tosagua: 1.110 personas afectadas según el informe oficial.",
-    "headline_en": "Rain emergency in Tosagua: 1,110 people affected according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Tosagua (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Tosagua (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Manabí",
     "official_cantons": [
       "Tosagua"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Tosagua",
+      "Manabi"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Tosagua",
+    "name_es": "Tosagua",
+    "region_en": "Manabí province",
+    "region_es": "Manabí",
+    "headline_en": "Rain emergency in Tosagua: 1,110 people affected according to the official report.",
+    "headline_es": "Emergencia por lluvias en Tosagua: 1.110 personas afectadas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Tosagua (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Tosagua (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "manta",
@@ -359,32 +343,24 @@
     "deaths": 1,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Manta",
-      "Manabi"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Manta",
-    "name_en": "Manta",
-    "region_es": "Manabí",
-    "region_en": "Manabí province",
-    "headline_es": "Emergencia por lluvias en Manta: 806 personas afectadas y 1 persona fallecida según el informe oficial.",
-    "headline_en": "Rain emergency in Manta: 806 people affected and 1 death according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra lluvias intensas, inundación en Manta (Manabí) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Manta (Manabí), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Manabí",
     "official_cantons": [
       "Manta"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Manta",
+      "Manabi"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Manta",
+    "name_es": "Manta",
+    "region_en": "Manabí province",
+    "region_es": "Manabí",
+    "headline_en": "Rain emergency in Manta: 806 people affected and 1 death according to the official report.",
+    "headline_es": "Emergencia por lluvias en Manta: 806 personas afectadas y 1 persona fallecida según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Manta (Manabí), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra lluvias intensas, inundación en Manta (Manabí) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "pedro-carbo",
@@ -400,32 +376,24 @@
     "homes_affected": 178,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "PedroCarbo",
-      "Guayas"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Pedro Carbo",
-    "name_en": "Pedro Carbo",
-    "region_es": "Guayas",
-    "region_en": "Guayas province",
-    "headline_es": "Emergencia por lluvias en Pedro Carbo: 671 personas afectadas según el informe oficial.",
-    "headline_en": "Rain emergency in Pedro Carbo: 671 people affected according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Pedro Carbo (Guayas) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Pedro Carbo (Guayas), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Guayas",
     "official_cantons": [
       "Pedro Carbo"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "PedroCarbo",
+      "Guayas"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Pedro Carbo",
+    "name_es": "Pedro Carbo",
+    "region_en": "Guayas province",
+    "region_es": "Guayas",
+    "headline_en": "Rain emergency in Pedro Carbo: 671 people affected according to the official report.",
+    "headline_es": "Emergencia por lluvias en Pedro Carbo: 671 personas afectadas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Pedro Carbo (Guayas), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Pedro Carbo (Guayas) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "rocafuerte",
@@ -442,32 +410,24 @@
     "deaths": 1,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Rocafuerte",
-      "Manabi"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Rocafuerte",
-    "name_en": "Rocafuerte",
-    "region_es": "Manabí",
-    "region_en": "Manabí province",
-    "headline_es": "Emergencia por lluvias en Rocafuerte: 610 personas afectadas y 1 persona fallecida según el informe oficial.",
-    "headline_en": "Rain emergency in Rocafuerte: 610 people affected and 1 death according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Rocafuerte (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Rocafuerte (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Manabí",
     "official_cantons": [
       "Rocafuerte"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Rocafuerte",
+      "Manabi"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Rocafuerte",
+    "name_es": "Rocafuerte",
+    "region_en": "Manabí province",
+    "region_es": "Manabí",
+    "headline_en": "Rain emergency in Rocafuerte: 610 people affected and 1 death according to the official report.",
+    "headline_es": "Emergencia por lluvias en Rocafuerte: 610 personas afectadas y 1 persona fallecida según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Rocafuerte (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Rocafuerte (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "montalvo",
@@ -483,32 +443,24 @@
     "homes_affected": 260,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Montalvo",
-      "LosRios"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Montalvo",
-    "name_en": "Montalvo",
-    "region_es": "Los Ríos",
-    "region_en": "Los Ríos province",
-    "headline_es": "Emergencia por lluvias en Montalvo: 563 personas afectadas según el informe oficial.",
-    "headline_en": "Rain emergency in Montalvo: 563 people affected according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Montalvo (Los Ríos) con último evento el 2026-11-24. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Montalvo (Los Ríos), most recently on 2026-11-24. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Los Ríos",
     "official_cantons": [
       "Montalvo"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Montalvo",
+      "LosRios"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Montalvo",
+    "name_es": "Montalvo",
+    "region_en": "Los Ríos province",
+    "region_es": "Los Ríos",
+    "headline_en": "Rain emergency in Montalvo: 563 people affected according to the official report.",
+    "headline_es": "Emergencia por lluvias en Montalvo: 563 personas afectadas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Montalvo (Los Ríos), most recently on 2026-11-24. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Montalvo (Los Ríos) con último evento el 2026-11-24. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "puyango",
@@ -525,32 +477,24 @@
     "sheltered": 11,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Puyango",
-      "Loja"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Puyango",
-    "name_en": "Puyango",
-    "region_es": "Loja",
-    "region_en": "Loja province",
-    "headline_es": "Emergencia por lluvias en Puyango: 355 personas afectadas según el informe oficial.",
-    "headline_en": "Rain emergency in Puyango: 355 people affected according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, lluvias intensas en Puyango (Loja) con último evento el 2026-11-27. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Puyango (Loja), most recently on 2026-11-27. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Loja",
     "official_cantons": [
       "Puyango"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Puyango",
+      "Loja"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Puyango",
+    "name_es": "Puyango",
+    "region_en": "Loja province",
+    "region_es": "Loja",
+    "headline_en": "Rain emergency in Puyango: 355 people affected according to the official report.",
+    "headline_es": "Emergencia por lluvias en Puyango: 355 personas afectadas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Puyango (Loja), most recently on 2026-11-27. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, lluvias intensas en Puyango (Loja) con último evento el 2026-11-27. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "pedernales",
@@ -566,32 +510,24 @@
     "homes_affected": 104,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Pedernales",
-      "Manabi"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Pedernales",
-    "name_en": "Pedernales",
-    "region_es": "Manabí",
-    "region_en": "Manabí province",
-    "headline_es": "Emergencia por lluvias en Pedernales: 328 personas afectadas según el informe oficial.",
-    "headline_en": "Rain emergency in Pedernales: 328 people affected according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Pedernales (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Pedernales (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Manabí",
     "official_cantons": [
       "Pedernales"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Pedernales",
+      "Manabi"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Pedernales",
+    "name_es": "Pedernales",
+    "region_en": "Manabí province",
+    "region_es": "Manabí",
+    "headline_en": "Rain emergency in Pedernales: 328 people affected according to the official report.",
+    "headline_es": "Emergencia por lluvias en Pedernales: 328 personas afectadas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Pedernales (Manabí), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Pedernales (Manabí) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "caluma",
@@ -608,32 +544,24 @@
     "deaths": 2,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Caluma",
-      "Bolivar"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Caluma",
-    "name_en": "Caluma",
-    "region_es": "Bolívar",
-    "region_en": "Bolívar province",
-    "headline_es": "Emergencia por lluvias en Caluma: 274 personas afectadas y 2 personas fallecidas según el informe oficial.",
-    "headline_en": "Rain emergency in Caluma: 274 people affected and 2 deaths according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Caluma (Bolívar) con último evento el 2026-11-23. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Caluma (Bolívar), most recently on 2026-11-23. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Bolívar",
     "official_cantons": [
       "Caluma"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Caluma",
+      "Bolivar"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Caluma",
+    "name_es": "Caluma",
+    "region_en": "Bolívar province",
+    "region_es": "Bolívar",
+    "headline_en": "Rain emergency in Caluma: 274 people affected and 2 deaths according to the official report.",
+    "headline_es": "Emergencia por lluvias en Caluma: 274 personas afectadas y 2 personas fallecidas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Caluma (Bolívar), most recently on 2026-11-23. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Caluma (Bolívar) con último evento el 2026-11-23. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "mocache",
@@ -651,32 +579,24 @@
     "deaths": 3,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Mocache",
-      "LosRios"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Mocache",
-    "name_en": "Mocache",
-    "region_es": "Los Ríos",
-    "region_en": "Los Ríos province",
-    "headline_es": "Emergencia por lluvias en Mocache: 260 personas afectadas y 3 personas fallecidas según el informe oficial.",
-    "headline_en": "Rain emergency in Mocache: 260 people affected and 3 deaths according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, inundación en Mocache (Los Ríos) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Mocache (Los Ríos), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Los Ríos",
     "official_cantons": [
       "Mocache"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Mocache",
+      "LosRios"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Mocache",
+    "name_es": "Mocache",
+    "region_en": "Los Ríos province",
+    "region_es": "Los Ríos",
+    "headline_en": "Rain emergency in Mocache: 260 people affected and 3 deaths according to the official report.",
+    "headline_es": "Emergencia por lluvias en Mocache: 260 personas afectadas y 3 personas fallecidas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Mocache (Los Ríos), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, inundación en Mocache (Los Ríos) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "santa-elena",
@@ -693,31 +613,23 @@
     "deaths": 4,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "SantaElena"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Santa Elena",
-    "name_en": "Santa Elena",
-    "region_es": "Santa Elena",
-    "region_en": "Santa Elena province",
-    "headline_es": "Emergencia por lluvias en Santa Elena: 198 personas afectadas y 4 personas fallecidas según el informe oficial.",
-    "headline_en": "Rain emergency in Santa Elena: 198 people affected and 4 deaths according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Santa Elena (Santa Elena) con último evento el 2026-12-08. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Santa Elena (Santa Elena), most recently on 2026-12-08. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Santa Elena",
     "official_cantons": [
       "Santa Elena"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "SantaElena"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Santa Elena",
+    "name_es": "Santa Elena",
+    "region_en": "Santa Elena province",
+    "region_es": "Santa Elena",
+    "headline_en": "Rain emergency in Santa Elena: 198 people affected and 4 deaths according to the official report.",
+    "headline_es": "Emergencia por lluvias en Santa Elena: 198 personas afectadas y 4 personas fallecidas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Santa Elena (Santa Elena), most recently on 2026-12-08. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Santa Elena (Santa Elena) con último evento el 2026-12-08. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "santo-domingo",
@@ -734,32 +646,24 @@
     "deaths": 5,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "SantoDomingo",
-      "SantoDomingoDeLosTsachilas"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Santo Domingo",
-    "name_en": "Santo Domingo",
-    "region_es": "Santo Domingo de los Tsáchilas",
-    "region_en": "Santo Domingo de los Tsáchilas province",
-    "headline_es": "Emergencia por lluvias en Santo Domingo: 173 personas afectadas y 5 personas fallecidas según el informe oficial.",
-    "headline_en": "Rain emergency in Santo Domingo: 173 people affected and 5 deaths according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, inundación en Santo Domingo (Santo Domingo de los Tsáchilas) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Santo Domingo (Santo Domingo de los Tsáchilas), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Santo Domingo de los Tsáchilas",
     "official_cantons": [
       "Santo Domingo"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "SantoDomingo",
+      "SantoDomingoDeLosTsachilas"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Santo Domingo",
+    "name_es": "Santo Domingo",
+    "region_en": "Santo Domingo de los Tsáchilas province",
+    "region_es": "Santo Domingo de los Tsáchilas",
+    "headline_en": "Rain emergency in Santo Domingo: 173 people affected and 5 deaths according to the official report.",
+    "headline_es": "Emergencia por lluvias en Santo Domingo: 173 personas afectadas y 5 personas fallecidas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Santo Domingo (Santo Domingo de los Tsáchilas), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, inundación en Santo Domingo (Santo Domingo de los Tsáchilas) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "riobamba",
@@ -776,32 +680,24 @@
     "deaths": 1,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Riobamba",
-      "Chimborazo"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Riobamba",
-    "name_en": "Riobamba",
-    "region_es": "Chimborazo",
-    "region_en": "Chimborazo province",
-    "headline_es": "Emergencia por lluvias en Riobamba: 84 personas afectadas y 1 persona fallecida según el informe oficial.",
-    "headline_en": "Rain emergency in Riobamba: 84 people affected and 1 death according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra aluvión (flujos) en Riobamba (Chimborazo) con último evento el 2026-11-22. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Riobamba (Chimborazo), most recently on 2026-11-22. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Chimborazo",
     "official_cantons": [
       "Riobamba"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Riobamba",
+      "Chimborazo"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Riobamba",
+    "name_es": "Riobamba",
+    "region_en": "Chimborazo province",
+    "region_es": "Chimborazo",
+    "headline_en": "Rain emergency in Riobamba: 84 people affected and 1 death according to the official report.",
+    "headline_es": "Emergencia por lluvias en Riobamba: 84 personas afectadas y 1 persona fallecida según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Riobamba (Chimborazo), most recently on 2026-11-22. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra aluvión (flujos) en Riobamba (Chimborazo) con último evento el 2026-11-22. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "quevedo",
@@ -818,32 +714,24 @@
     "deaths": 2,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Quevedo",
-      "LosRios"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Quevedo",
-    "name_en": "Quevedo",
-    "region_es": "Los Ríos",
-    "region_en": "Los Ríos province",
-    "headline_es": "Emergencia por lluvias en Quevedo: 24 personas afectadas y 2 personas fallecidas según el informe oficial.",
-    "headline_en": "Rain emergency in Quevedo: 24 people affected and 2 deaths according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento en Quevedo (Los Ríos) con último evento el 2026-11-23. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Quevedo (Los Ríos), most recently on 2026-11-23. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Los Ríos",
     "official_cantons": [
       "Quevedo"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Quevedo",
+      "LosRios"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Quevedo",
+    "name_es": "Quevedo",
+    "region_en": "Los Ríos province",
+    "region_es": "Los Ríos",
+    "headline_en": "Rain emergency in Quevedo: 24 people affected and 2 deaths according to the official report.",
+    "headline_es": "Emergencia por lluvias en Quevedo: 24 personas afectadas y 2 personas fallecidas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Quevedo (Los Ríos), most recently on 2026-11-23. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento en Quevedo (Los Ríos) con último evento el 2026-11-23. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "nobol",
@@ -857,32 +745,24 @@
     "deaths": 1,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Nobol",
-      "Guayas"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Nobol",
-    "name_en": "Nobol",
-    "region_es": "Guayas",
-    "region_en": "Guayas province",
-    "headline_es": "Emergencia por lluvias en Nobol: 1 persona fallecida según el informe oficial.",
-    "headline_en": "Rain emergency in Nobol: 1 death according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra lluvias intensas en Nobol (Guayas) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Nobol (Guayas), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Guayas",
     "official_cantons": [
       "Nobol"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Nobol",
+      "Guayas"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Nobol",
+    "name_es": "Nobol",
+    "region_en": "Guayas province",
+    "region_es": "Guayas",
+    "headline_en": "Rain emergency in Nobol: 1 death according to the official report.",
+    "headline_es": "Emergencia por lluvias en Nobol: 1 persona fallecida según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Nobol (Guayas), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra lluvias intensas en Nobol (Guayas) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "jipijapa",
@@ -896,31 +776,23 @@
     "deaths": 1,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Jipijapa",
-      "Manabi"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Jipijapa",
-    "name_en": "Jipijapa",
-    "region_es": "Manabí",
-    "region_en": "Manabí province",
-    "headline_es": "Emergencia por lluvias en Jipijapa: 1 persona fallecida según el informe oficial.",
-    "headline_en": "Rain emergency in Jipijapa: 1 death according to the official report.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Jipijapa (Manabí) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Jipijapa (Manabí), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Manabí",
     "official_cantons": [
       "Jipijapa"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Jipijapa",
+      "Manabi"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Jipijapa",
+    "name_es": "Jipijapa",
+    "region_en": "Manabí province",
+    "region_es": "Manabí",
+    "headline_en": "Rain emergency in Jipijapa: 1 death according to the official report.",
+    "headline_es": "Emergencia por lluvias en Jipijapa: 1 persona fallecida según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 134 records rain-related events in Jipijapa (Manabí), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Jipijapa (Manabí) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   }
 ]

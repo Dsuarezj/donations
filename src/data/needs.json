@@ -214,12 +214,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "milagro-hygiene",
@@ -228,12 +226,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "milagro-baby",
@@ -242,12 +238,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "milagro-food",
@@ -256,12 +250,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "chone-water",
@@ -270,12 +262,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "chone-hygiene",
@@ -284,12 +274,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "chone-baby",
@@ -298,12 +286,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "chone-food",
@@ -312,12 +298,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "machala-water",
@@ -326,12 +310,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "machala-hygiene",
@@ -340,12 +322,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "machala-baby",
@@ -354,12 +334,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "machala-food",
@@ -368,12 +346,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "sucre-water",
@@ -382,12 +358,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "sucre-hygiene",
@@ -396,12 +370,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "sucre-baby",
@@ -410,12 +382,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "sucre-food",
@@ -424,12 +394,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "tosagua-water",
@@ -438,12 +406,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "tosagua-hygiene",
@@ -452,12 +418,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "tosagua-baby",
@@ -466,12 +430,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "tosagua-food",
@@ -480,12 +442,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "manta-water",
@@ -494,12 +454,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "manta-hygiene",
@@ -508,12 +466,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "manta-baby",
@@ -522,12 +478,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "manta-food",
@@ -536,12 +490,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedro-carbo-water",
@@ -550,12 +502,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedro-carbo-hygiene",
@@ -564,12 +514,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedro-carbo-baby",
@@ -578,12 +526,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedro-carbo-food",
@@ -592,12 +538,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "rocafuerte-water",
@@ -606,12 +550,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "rocafuerte-hygiene",
@@ -620,12 +562,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "rocafuerte-baby",
@@ -634,12 +574,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "rocafuerte-food",
@@ -648,12 +586,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "montalvo-water",
@@ -662,12 +598,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "montalvo-hygiene",
@@ -676,12 +610,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "montalvo-baby",
@@ -690,12 +622,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "montalvo-food",
@@ -704,12 +634,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "puyango-water",
@@ -718,12 +646,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "puyango-hygiene",
@@ -732,12 +658,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "puyango-baby",
@@ -746,12 +670,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "puyango-food",
@@ -760,12 +682,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedernales-water",
@@ -774,12 +694,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedernales-hygiene",
@@ -788,12 +706,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedernales-baby",
@@ -802,12 +718,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "pedernales-food",
@@ -816,12 +730,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "caluma-water",
@@ -830,12 +742,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "caluma-hygiene",
@@ -844,12 +754,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "caluma-baby",
@@ -858,12 +766,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "caluma-food",
@@ -872,12 +778,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "mocache-water",
@@ -886,12 +790,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "mocache-hygiene",
@@ -900,12 +802,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "mocache-baby",
@@ -914,12 +814,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "mocache-food",
@@ -928,12 +826,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santa-elena-water",
@@ -942,12 +838,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santa-elena-hygiene",
@@ -956,12 +850,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santa-elena-baby",
@@ -970,12 +862,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santa-elena-food",
@@ -984,12 +874,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santo-domingo-water",
@@ -998,12 +886,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santo-domingo-hygiene",
@@ -1012,12 +898,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santo-domingo-baby",
@@ -1026,12 +910,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "santo-domingo-food",
@@ -1040,12 +922,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "riobamba-water",
@@ -1054,12 +934,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "riobamba-hygiene",
@@ -1068,12 +946,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "riobamba-baby",
@@ -1082,12 +958,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "riobamba-food",
@@ -1096,12 +970,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "quevedo-water",
@@ -1110,12 +982,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "quevedo-hygiene",
@@ -1124,12 +994,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "quevedo-baby",
@@ -1138,12 +1006,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "quevedo-food",
@@ -1152,12 +1018,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "nobol-water",
@@ -1166,12 +1030,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "nobol-hygiene",
@@ -1180,12 +1042,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "nobol-baby",
@@ -1194,12 +1054,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "nobol-food",
@@ -1208,12 +1066,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "jipijapa-water",
@@ -1222,12 +1078,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "jipijapa-hygiene",
@@ -1236,12 +1090,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "jipijapa-baby",
@@ -1250,12 +1102,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "jipijapa-food",
@@ -1264,11 +1114,9 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-09",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   }
 ]
