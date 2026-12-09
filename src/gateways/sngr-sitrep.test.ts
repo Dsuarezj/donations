@@ -73,6 +73,18 @@ describe("parseSitrep", () => {
     expect(snapshot.shelters.reduce((people, shelter) => people + shelter.people, 0)).toBe(1493);
   });
 
+  it("should parse scope totals when the report uses han afectado a", () => {
+    const revisedText = text.replace(
+      /afectando a 24 provincias, 185 cantones y 661\s+parroquias/,
+      "que han afectado a 24 provincias, 189 cantones y 681 parroquias"
+    );
+    expect(parseSitrep(revisedText, "https://example.org/sitrep-134.pdf").national).toMatchObject({
+      provinces: 24,
+      cantons: 189,
+      parishes: 681
+    });
+  });
+
   it("passes validation", () => {
     expect(findSnapshotProblems(snapshot)).toEqual([]);
   });
@@ -93,5 +105,23 @@ describe("rankReportCandidates", () => {
       { title: "SitRep_No_130_Lluvias_29082026_al_07122026_19h00", url: "national-130" }
     ]);
     expect(ranked.map((candidate) => candidate.url)).toEqual(["national-130", "national-129", "unnamed-province"]);
+  });
+
+  it("should accept national reports with revision suffixes and ignore infographics", () => {
+    const ranked = rankReportCandidates([
+      { title: "Infografia_SitRep_No_134_Lluvias_29082026_al_09122026_13h00 rv", url: "infografia-134" },
+      { title: "SitRep_No_134_Lluvias_29082026_al_09122026_13h00 rv", url: "national-134-rv" },
+      { title: "SitRep_No_132_Lluvias_29082026_al_08122026_14h00", url: "national-132" },
+      { title: "SitRep_No_132_Lluvias_29082026_al_08122026_14h00 rv", url: "national-132-rv" },
+      { title: "SitRep_No_130_Lluvias_29082026_al_07122026_11h00 rv (1)", url: "national-130-rv-1" },
+      { title: "SitRep_No_119_Lluvias_29082026_al_01122026_15h00f", url: "national-119-f" }
+    ]);
+    expect(ranked.map((candidate) => candidate.url)).toEqual([
+      "national-134-rv",
+      "national-132-rv",
+      "national-132",
+      "national-130-rv-1",
+      "national-119-f"
+    ]);
   });
 });

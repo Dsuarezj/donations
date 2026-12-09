@@ -251,7 +251,7 @@ export function parseSitrep(rawText: string, url: string): SitrepSnapshot {
   const published = flat.match(/Fecha y hora de publicación: [^,]+, (\d{1,2}) de (\p{L}+) de (\d{4})\s*- (\d{2}):(\d{2})/u);
   const month = published ? MONTHS.indexOf(published[2].toLowerCase()) + 1 : 0;
   const publishedOn = published && month > 0 ? `${published[3]}-${String(month).padStart(2, "0")}-${published[1].padStart(2, "0")}` : "";
-  const scope = flat.match(/afectando a (\d+) provincias, ([\d.]+) cantones y ([\d.]+) parroquias/);
+  const scope = flat.match(/afect(?:ando|ado) a (\d+) provincias, ([\d.]+) cantones y ([\d.]+) parroquias/i);
   const shelterCount = flat.match(/se han activado (\d+) alojamientos temporales/);
   const shelterStart = lines.findIndex((line) => line.includes("Alojamientos Temporales Abiertos"));
   const shelterTotals = shelterStart < 0 ? undefined : lines.slice(shelterStart).find((line) => SHELTER_TOTALS.test(line))?.match(SHELTER_TOTALS);
@@ -316,7 +316,7 @@ export function findSnapshotProblems(snapshot: SitrepSnapshot): string[] {
   return problems;
 }
 
-const NATIONAL_REPORT_NAME = /^SitRep_No_(\d+)_Lluvias_\d{8}_al_(\d{2})(\d{2})(\d{4})_(\d{2})h(\d{2})$/;
+const NATIONAL_REPORT_NAME = /^SitRep_No_(\d+)_Lluvias_\d{8}_al_(\d{2})(\d{2})(\d{4})_(\d{2})h(\d{2})(?:[\s._-].*|[a-z]+)?$/i;
 
 export interface ReportCandidate {
   number: number;
@@ -327,8 +327,11 @@ export interface ReportCandidate {
 export function rankReportCandidates(media: { title: string; url: string }[]): ReportCandidate[] {
   return media
     .flatMap(({ title, url }) => {
-      const name = title.match(NATIONAL_REPORT_NAME);
-      return name ? [{ number: Number(name[1]), stamp: `${name[4]}${name[3]}${name[2]}${name[5]}${name[6]}`, url }] : [];
+      const name = title.trim().match(NATIONAL_REPORT_NAME);
+      return name
+        ? [{ number: Number(name[1]), stamp: `${name[4]}${name[3]}${name[2]}${name[5]}${name[6]}`, revised: /\brv\b/i.test(title), url }]
+        : [];
     })
-    .sort((first, second) => second.number - first.number || second.stamp.localeCompare(first.stamp));
+    .sort((first, second) => second.number - first.number || second.stamp.localeCompare(first.stamp) || Number(second.revised) - Number(first.revised))
+    .map(({ number, stamp, url }) => ({ number, stamp, url }));
 }

@@ -1,12 +1,16 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { extractText, getDocumentProxy } from "unpdf";
+import { tables } from "../src/content/tables.ts";
 import { findSnapshotProblems, parseSitrep, placeKey, rankReportCandidates, type SitrepSnapshot } from "../src/gateways/sngr-sitrep.ts";
+import { createDefaultNeeds, mergeSnapshots, syncPlacesFromSnapshot, type CantonCoordinates } from "../src/services/official.ts";
 
 const MEDIA_API = "https://www.gestionderiesgos.gob.ec/wp-json/wp/v2/media?search=SitRep_No&per_page=100&orderby=date&order=desc&_fields=title,source_url";
 const GEOCODER = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ec&q=";
 const USER_AGENT = "ayuda-que-llega/0.1 (volunteer relief website; official figures sync)";
 const SNAPSHOT_FILE = new URL("../src/data/official/sitrep.json", import.meta.url);
 const CANTONS_FILE = new URL("../src/data/official/cantons.json", import.meta.url);
+const LOCATIONS_FILE = new URL("../src/data/locations.json", import.meta.url);
+const NEEDS_FILE = new URL("../src/data/needs.json", import.meta.url);
 const MAX_ATTEMPTS = 4;
 const GEOCODER_PAUSE_MS = 1100;
 
@@ -48,8 +52,8 @@ async function findLatestSnapshot(): Promise<SitrepSnapshot> {
   throw new Error("No valid national report found among the latest SNGR documents.");
 }
 
-async function locateCantons(snapshot: SitrepSnapshot) {
-  const coordinates = await readJson<Record<string, { lat: number; lng: number }>>(CANTONS_FILE, {});
+async function locateCantons(snapshot: SitrepSnapshot): Promise<CantonCoordinates> {
+  const coordinates = await readJson<CantonCoordinates>(CANTONS_FILE, {});
   const missing = new Map<string, string>();
   for (const event of snapshot.events) {
     const key = `${placeKey(event.province)}/${placeKey(event.canton)}`;
@@ -72,6 +76,23 @@ async function locateCantons(snapshot: SitrepSnapshot) {
   }
   const sorted = Object.fromEntries(Object.entries(coordinates).sort(([first], [second]) => first.localeCompare(second)));
   await writeFile(CANTONS_FILE, `${JSON.stringify(sorted, null, 2)}\n`);
+  return sorted;
+}
+
+async function syncCampaignTables(snapshot: SitrepSnapshot, coordinates: CantonCoordinates) {
+  const rawPlaces = await readJson<unknown[]>(LOCATIONS_FILE, []);
+  const rawNeeds = await readJson<unknown[]>(NEEDS_FILE, []);
+  const places = rawPlaces.map((row) => tables.locations.parse(row));
+  const needs = rawNeeds.map((row) => tables.needs.parse(row));
+
+  const { places: syncedPlaces, created } = syncPlacesFromSnapshot(snapshot, places, coordinates);
+  const syncedNeeds = createDefaultNeeds(needs, syncedPlaces);
+
+  await writeFile(LOCATIONS_FILE, `${JSON.stringify(syncedPlaces, null, 2)}\n`);
+  await writeFile(NEEDS_FILE, `${JSON.stringify(syncedNeeds, null, 2)}\n`);
+  if (created.length > 0) {
+    console.log(`Created ${created.length} new places: ${created.map((place) => place.id).join(", ")}.`);
+  }
 }
 
 try {
@@ -80,9 +101,11 @@ try {
   if (current && latest.report.publishedAt < current.report.publishedAt) {
     console.log(`Keeping report ${current.report.number}: the latest one found (${latest.report.number}) is older.`);
   } else {
-    await writeFile(SNAPSHOT_FILE, `${JSON.stringify(latest, null, 2)}\n`);
-    await locateCantons(latest);
-    console.log(`Official figures updated from report ${latest.report.number} (${latest.report.publishedAt}).`);
+    const merged = mergeSnapshots(current, latest);
+    await writeFile(SNAPSHOT_FILE, `${JSON.stringify(merged, null, 2)}\n`);
+    const coordinates = await locateCantons(merged);
+    await syncCampaignTables(merged, coordinates);
+    console.log(`Official figures updated from report ${merged.report.number} (${merged.report.publishedAt}).`);
   }
 } catch (error) {
   console.error(`Official figures were not updated: ${error}`);

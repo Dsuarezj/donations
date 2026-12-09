@@ -15,6 +15,10 @@
     "lat": -1.6717,
     "lng": -78.6607
   },
+  "el oro/machala": {
+    "lat": -3.3149,
+    "lng": -79.9513
+  },
   "el oro/pasaje": {
     "lat": -3.3235,
     "lng": -79.7626
@@ -23,6 +27,10 @@
     "lat": -3.4146,
     "lng": -80.1549
   },
+  "esmeraldas/atacames": {
+    "lat": 0.7971,
+    "lng": -79.8791
+  },
   "esmeraldas/esmeraldas": {
     "lat": 0.9668,
     "lng": -79.6524
@@ -30,6 +38,14 @@
   "esmeraldas/muisne": {
     "lat": 0.5387,
     "lng": -79.8817
+  },
+  "esmeraldas/quininde": {
+    "lat": 0.3287,
+    "lng": -79.4726
+  },
+  "guayas/guayaquil": {
+    "lat": -2.1901,
+    "lng": -79.8869
   },
   "guayas/milagro": {
     "lat": -2.118,
@@ -79,6 +95,10 @@
     "lat": -0.3828,
     "lng": -80.0722
   },
+  "manabi/el carmen": {
+    "lat": -0.481,
+    "lng": -79.5742
+  },
   "manabi/jipijapa": {
     "lat": -1.5158,
     "lng": -80.6125
@@ -87,13 +107,33 @@
     "lat": -1.032,
     "lng": -80.8169
   },
+  "manabi/pedernales": {
+    "lat": 0.0693,
+    "lng": -79.8452
+  },
   "manabi/portoviejo": {
     "lat": -1.0528,
     "lng": -80.4534
   },
+  "manabi/rocafuerte": {
+    "lat": -0.9032,
+    "lng": -80.4012
+  },
   "manabi/san vicente": {
     "lat": -0.4374,
     "lng": -80.3761
+  },
+  "manabi/sucre": {
+    "lat": -0.7327,
+    "lng": -80.4199
+  },
+  "manabi/tosagua": {
+    "lat": -0.7755,
+    "lng": -80.2577
+  },
+  "santa elena/santa elena": {
+    "lat": -2.2167,
+    "lng": -80.7324
   },
   "santo domingo de los tsachilas/santo domingo": {
     "lat": -0.2546,

@@ -2,7 +2,16 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Row } from "@content/tables";
 import { parseSitrep } from "@gateways/sngr-sitrep";
-import { findOfficialAlerts, latestEventDate, rankProvinces, withOfficialFigure, withOfficialPlaceFigures } from "./official";
+import {
+  createDefaultNeeds,
+  findOfficialAlerts,
+  latestEventDate,
+  mergeSnapshots,
+  rankProvinces,
+  syncPlacesFromSnapshot,
+  withOfficialFigure,
+  withOfficialPlaceFigures
+} from "./official";
 
 const snapshot = parseSitrep(readFileSync("tests/fixtures/sngr-sitrep-129.txt", "utf8"), "https://example.org/sitrep-129.pdf");
 
@@ -141,5 +150,113 @@ describe("rankProvinces", () => {
 
   it("should leave out provinces without people impacted", () => {
     expect(rankProvinces(snapshot).every((province) => province.impacted > 0)).toBe(true);
+  });
+});
+
+describe("mergeSnapshots", () => {
+  it("should keep previous events when they are no longer in the incoming report and update matching ones", () => {
+    const olderEvent = snapshot.events.find((event) => event.canton === "Manta");
+    const sharedEvent = snapshot.events.find((event) => event.canton === "San Vicente");
+    expect(olderEvent).toBeDefined();
+    expect(sharedEvent).toBeDefined();
+
+    const incoming = {
+      ...snapshot,
+      report: { ...snapshot.report, number: 134, publishedOn: "2026-12-09", publishedAt: "2026-12-09T12:50" },
+      national: { ...snapshot.national, provinces: 0, cantons: 0, parishes: 0 },
+      events: [{ ...sharedEvent!, affected: sharedEvent!.affected + 100 }]
+    };
+
+    const merged = mergeSnapshots(snapshot, incoming);
+
+    expect(merged.report.number).toBe(134);
+    expect(merged.national).toMatchObject({ provinces: 24, cantons: 185, parishes: 661 });
+    expect(merged.events.some((event) => event.canton === "Manta")).toBe(true);
+    expect(merged.events.find((event) => event.canton === "San Vicente")?.affected).toBe(sharedEvent!.affected + 100);
+  });
+});
+
+describe("syncPlacesFromSnapshot", () => {
+  it("should create published places for new official alerts with coordinates and preserve existing places", () => {
+    const existing = [
+      place({
+        id: "san-vicente",
+        name_es: "San Vicente",
+        name_en: "San Vicente",
+        headline_es: "Titular manual",
+        headline_en: "Manual headline",
+        summary_es: "Resumen manual",
+        summary_en: "Manual summary",
+        official_province: "Manabí",
+        official_cantons: ["San Vicente"],
+        official_figures: "canton"
+      })
+    ];
+    const coordinates = {
+      "manabi/manta": { lat: -1.03, lng: -80.82 },
+      "santo domingo de los tsachilas/santo domingo": { lat: -0.25, lng: -79.17 }
+    };
+
+    const result = syncPlacesFromSnapshot(snapshot, existing, coordinates);
+
+    const sanVicente = result.places.find((item) => item.id === "san-vicente");
+    expect(sanVicente?.headline_es).toBe("Titular manual");
+    expect(sanVicente?.people_affected).toBe(9302);
+
+    const manta = result.places.find((item) => item.id === "manta");
+    expect(manta).toMatchObject({
+      published: true,
+      field_contact: false,
+      lat: -1.03,
+      lng: -80.82,
+      severity: "high",
+      official_province: "Manabí",
+      official_cantons: ["Manta"],
+      official_figures: "canton",
+      name_es: "Manta",
+      name_en: "Manta"
+    });
+    expect(manta?.headline_es).toBeTruthy();
+    expect(manta?.headline_en).toBeTruthy();
+    expect(manta?.summary_es).toBeTruthy();
+    expect(manta?.summary_en).toBeTruthy();
+
+    const santoDomingo = result.places.find((item) => item.id === "santo-domingo");
+    expect(santoDomingo?.severity).toBe("critical");
+    expect(result.created.map((item) => item.id)).toEqual(["manta", "santo-domingo"]);
+  });
+
+  it("should skip creating a place when the official alert has no coordinates", () => {
+    const result = syncPlacesFromSnapshot(snapshot, [], {});
+    expect(result.created).toEqual([]);
+    expect(result.places).toEqual([]);
+  });
+});
+
+describe("createDefaultNeeds", () => {
+  it("should add default bilingual needs for a new place and leave existing needs untouched", () => {
+    const existingNeed = {
+      id: "sv-soap",
+      location_id: "san-vicente",
+      category: "hygiene" as const,
+      urgency: "critical" as const,
+      status: "needed" as const,
+      updated_on: "2026-12-07",
+      item_es: "Jabón",
+      item_en: "Soap",
+      note_es: "",
+      note_en: "",
+      reported_by_es: "Contacto",
+      reported_by_en: "Contact"
+    };
+    const newPlace = place({ id: "manta", updated_on: "2026-12-06" });
+    const existingPlace = place({ id: "san-vicente", updated_on: "2026-12-06" });
+
+    const needs = createDefaultNeeds([existingNeed], [existingPlace, newPlace]);
+
+    expect(needs.filter((need) => need.location_id === "san-vicente")).toEqual([existingNeed]);
+    const mantaNeeds = needs.filter((need) => need.location_id === "manta");
+    expect(mantaNeeds.length).toBeGreaterThanOrEqual(3);
+    expect(mantaNeeds.every((need) => Boolean(need.item_es && need.item_en && need.reported_by_es && need.reported_by_en))).toBe(true);
   });
 });

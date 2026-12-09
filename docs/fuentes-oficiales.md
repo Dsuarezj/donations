@@ -5,7 +5,8 @@
 - **Qué es:** el «SitRep» nacional de lluvias de la Secretaría Nacional de Gestión de Riesgos de Ecuador. Se publica casi a diario en PDF.
 - **Por qué PDF:** se comprobó que la SNGR no publica estos datos en CSV, Excel, API ni geoportal. Tampoco están en el portal de datos abiertos del Estado, en HDX ni en ArcGIS. El PDF es la única fuente oficial con detalle por provincia y por cantón.
 - **Cómo se obtiene:** `scripts/sync-official.ts` consulta la API de WordPress de la SNGR (`/wp-json/wp/v2/media?search=SitRep_No`), elige el informe nacional más reciente, extrae el texto con `unpdf` y lo interpreta con `src/gateways/sngr-sitrep.ts`.
-- **Qué se guarda:** `src/data/official/sitrep.json` con totales nacionales, una fila por provincia, los eventos por cantón y los albergues abiertos.
+- **Qué se guarda:** `src/data/official/sitrep.json` con totales nacionales, una fila por provincia, los eventos por cantón (fusionados con el historial anterior para no borrar eventos previos) y los albergues abiertos.
+- **Lugares y necesidades automáticas:** cuando aparece un cantón nuevo con al menos 300 personas afectadas o algún fallecido en los últimos 21 días y coordenadas en `cantons.json`, el script lo crea publicado en `src/data/locations.json` (con `field_contact: false`) y añade necesidades iniciales por defecto en `src/data/needs.json`. Los lugares y necesidades existentes no se borran ni se sobrescriben sus textos manuales; solo se actualizan sus cifras oficiales.
 - **Validación:** se rechaza un documento si faltan el número o la fecha, si hay menos de 15 provincias o si las provincias no suman el total nacional con un margen del 2 %. Los informes provinciales tienen nombres parecidos y se descartan así.
 - **Si falla:** el script no modifica nada y el sitio sigue con la última instantánea buena. Nunca rompe el build.
 - **Frecuencia:** el workflow lo ejecuta cada seis horas y guarda la instantánea en el repositorio, así queda historial.
@@ -28,7 +29,7 @@ La página «Situación» (`situation.yaml`) muestra todo lo de la instantánea:
 
 ## Fotos (automático, después del informe)
 
-En cada despliegue, después de `sync:official`, el workflow ejecuta `npm run sync:media`, que busca fotos en Wikimedia Commons (`src/gateways/wikimedia-commons.ts`, API pública sin clave) para cada lugar crítico o alto. Se guardan sin publicar; ver `docs/imagenes.md`.
+En cada despliegue, después de `sync:official`, el workflow ejecuta `npm run sync:media`, que busca fotos en Wikimedia Commons (`src/gateways/wikimedia-commons.ts`, API pública sin clave) para cada lugar publicado (incluidos los creados automáticamente). Se guardan sin publicar; ver `docs/imagenes.md`.
 
 Si una búsqueda falla, el script lo avisa y sigue; nunca rompe el despliegue. El test de Commons usa una respuesta real guardada en `tests/fixtures/commons-babahoyo.json`.
 

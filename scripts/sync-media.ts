@@ -4,14 +4,14 @@ import { tables, type Row } from "../src/content/tables.ts";
 import type { SitrepSnapshot } from "../src/gateways/sngr-sitrep.ts";
 import { searchCommonsImages } from "../src/gateways/wikimedia-commons.ts";
 import { latestEventDate } from "../src/services/official.ts";
-import { placesWithSeverity } from "../src/services/places.ts";
-import { HIGHLIGHT_SEVERITIES, selectEventImages } from "../src/services/social.ts";
+import { selectEventImages } from "../src/services/social.ts";
 
 const DATA_DIRECTORY = new URL("../src/data/", import.meta.url);
 const PHOTOS_DIRECTORY = new URL("../src/assets/photos/", import.meta.url);
 const SNAPSHOT_FILE = new URL("../src/data/official/sitrep.json", import.meta.url);
 const USER_AGENT = "ayuda-que-llega/0.1 (volunteer relief website; licensed photos sync)";
 const PHOTO_WIDTH = 2000;
+const MEDIA_PAUSE_MS = 1000;
 
 type GalleryRow = Partial<Row<"gallery">>;
 
@@ -77,7 +77,7 @@ const snapshot: SitrepSnapshot = JSON.parse(await readFile(SNAPSHOT_FILE, "utf8"
 const places = (await readTable<unknown>("locations")).map((row) => tables.locations.parse(row)).filter((place) => place.published);
 const gallery = await readTable<GalleryRow>("gallery");
 
-for (const place of placesWithSeverity(places, HIGHLIGHT_SEVERITIES)) {
+for (const place of places) {
   const eventDate = latestEventDate(place, snapshot);
   if (!eventDate) {
     continue;
@@ -87,6 +87,7 @@ for (const place of placesWithSeverity(places, HIGHLIGHT_SEVERITIES)) {
   } catch (error) {
     console.warn(`${place.id}: photo search failed: ${error}`);
   }
+  await new Promise((resolve) => setTimeout(resolve, MEDIA_PAUSE_MS));
 }
 
 await writeTable("gallery", gallery);
