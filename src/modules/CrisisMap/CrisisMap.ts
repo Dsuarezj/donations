@@ -5,6 +5,9 @@ interface MapData {
   attribution: string;
   places: { id: string; name: string; lat: number; lng: number; severity: string }[];
   alerts: { name: string; lat: number; lng: number; summary: string; latest: string }[];
+  /** Extra room around the places when the map first fits them, in pixels: [top-left, bottom-right]. */
+  /** South-west and north-east corners the view must also include, e.g. the whole country. */
+  frame?: [[number, number], [number, number]];
 }
 
 const MIN_ZOOM = 5;
@@ -54,10 +57,21 @@ async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: 
   }
   status?.remove();
 
-  const map = leaflet.map(canvas, { scrollWheelZoom: false, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM });
+  const framed = Boolean(data.frame && window.matchMedia("(min-width: 62rem)").matches);
+  // A framed map uses quarter zoom steps, so the country fills the frame as closely as it can.
+  const map = leaflet.map(canvas, {
+    scrollWheelZoom: false,
+    minZoom: MIN_ZOOM,
+    maxZoom: MAX_ZOOM,
+    zoomSnap: framed ? 0.25 : 1
+  });
+  // The legend takes the top left of a framed map, so the zoom buttons move to the bottom right.
+  if (framed) map.zoomControl.setPosition("bottomright");
+  const bounds = leaflet.latLngBounds(data.places.map((place) => [place.lat, place.lng] as [number, number]));
+  if (framed && data.frame) bounds.extend(data.frame);
   map.fitBounds(
-    leaflet.latLngBounds(data.places.map((place) => [place.lat, place.lng] as [number, number])),
-    { padding: [36, 36], maxZoom: INITIAL_MAX_ZOOM }
+    bounds,
+    { padding: framed ? [8, 8] : [36, 36], maxZoom: INITIAL_MAX_ZOOM }
   );
   map.attributionControl.addAttribution(data.attribution);
   leaflet
@@ -73,9 +87,15 @@ async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: 
     title.textContent = alert.name;
     popup.append(title, document.createElement("br"), alert.summary, document.createElement("br"), alert.latest);
     leaflet
-      .circleMarker([alert.lat, alert.lng], { radius: 6, color: "#0c1b2a", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
+      .circleMarker([alert.lat, alert.lng], { radius: 6, color: "#06121f", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
       .bindPopup(popup)
       .addTo(map);
+  }
+
+  // Hovering a place in the list lights up its pin, and the other way round.
+  const rows = new Map<string, HTMLElement[]>();
+  for (const row of document.querySelectorAll<HTMLElement>(".place-row[data-place-open]")) {
+    rows.set(row.dataset.placeOpen ?? "", [...(rows.get(row.dataset.placeOpen ?? "") ?? []), row]);
   }
 
   for (const place of data.places) {
@@ -84,10 +104,22 @@ async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: 
       html: `<span class="map-pin map-pin--${place.severity}"></span>`,
       iconSize: [36, 36]
     });
-    leaflet
+    const marker = leaflet
       .marker([place.lat, place.lng], { icon, title: place.name, alt: place.name, zIndexOffset: MARKER_PRIORITY[place.severity] ?? 500 })
       .on("click", () => openPlace(place.id))
       .addTo(map);
+    const pin = marker.getElement();
+    const linked = rows.get(place.id) ?? [];
+    const highlight = (on: boolean) => {
+      pin?.classList.toggle("is-active", on);
+      for (const row of linked) row.classList.toggle("is-active", on);
+    };
+    for (const target of [...linked, ...(pin ? [pin] : [])]) {
+      target.addEventListener("mouseenter", () => highlight(true));
+      target.addEventListener("mouseleave", () => highlight(false));
+      target.addEventListener("focus", () => highlight(true));
+      target.addEventListener("blur", () => highlight(false));
+    }
   }
 }
 

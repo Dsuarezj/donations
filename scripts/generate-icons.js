@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const ICONS_DIRECTORY = new URL("../public/icons/", import.meta.url);
-const BACKGROUND = "#0c1b2a";
+const BACKGROUND = "#06121f";
 const MASKABLE_SAFE_ZONE = 0.8;
 
 const source = await readFile(new URL("icon.svg", ICONS_DIRECTORY));

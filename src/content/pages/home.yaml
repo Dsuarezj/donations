@@ -14,67 +14,87 @@ modules:
       es: "El agua se lo llevó todo. *Tu ayuda sí puede llegar.*"
       en: "The water took everything. *Your help can get there.*"
     lead:
-      es: "Las lluvias de El Niño han dejado a decenas de miles de familias sin casa o sin sus cosas en Ecuador. Preguntamos a quienes ayudan en cada lugar qué falta, lo compramos y te mostramos dónde se entrega."
-      en: "El Niño rains have left tens of thousands of families in Ecuador without a home or their belongings. We ask the people helping in each place what is missing, we buy it, and we show you where it is delivered."
+      es: "Las lluvias de El Niño han dejado a miles de familias en Ecuador sin nada. Preguntamos a los equipos de ayuda locales qué hace falta, lo compramos y te mostramos exactamente adónde llega tu ayuda."
+      en: "El Niño rains have left thousands of families in Ecuador with nothing. We ask local aid teams what’s needed, buy it, and show you exactly where your help goes."
     image: esmeraldas-pianguapi-calle.jpg
+    mobileImage: esmeraldas-pianguapi-calle-movil.jpg
     imageAlt:
       es: "Una calle entera del barrio Pianguapí, en Esmeraldas, cubierta de agua; al fondo, una persona camina por ella."
       en: "A whole street in the Pianguapí neighbourhood of Esmeraldas under water; in the distance, a person walks through it."
     credit: "Pianguapí, Esmeraldas, 14.10.2026 · ©UNICEF/ECU/2026/Arcos · CC BY 4.0"
-    figures: [people_affected, displaced, homes_damaged]
+    pill: people_affected
+    pillLabel: { es: "personas afectadas", en: "people affected" }
     primary:
-      label: { es: "Donar cada mes", en: "Give monthly" }
-      to: { donate: monthly }
+      label: { es: "Donar", en: "Donate" }
+      to: { donate: once }
     secondary:
       label: { es: "Ver cómo llega", en: "See how it arrives" }
       to: { anchor: how }
-    note:
-      es: "La donación se hace en WhyDonate. Puedes dar una sola vez, o cada mes y cambiarlo cuando quieras."
-      en: "Donations are made on WhyDonate. You can give once, or monthly and change it whenever you like."
 
   - type: situation
     anchor: situation
-    theme: sand
+    theme: paper
     eyebrow: { es: "Qué está pasando", en: "What is happening" }
     heading:
-      es: "No es una inundación. Son cientos, y siguen llegando."
-      en: "It is not one flood. It is hundreds, and they keep coming."
-    body:
-      es: "El 29 de agosto de 2026, Ecuador declaró la alerta roja por el fenómeno de El Niño. Desde entonces, ríos y quebradas se han desbordado una y otra vez en la Costa y en Galápagos: en Esmeraldas, Los Ríos, Guayas, Manabí, El Oro y el archipiélago.\n\nCada lugar necesita algo distinto. En unos faltan pañales y artículos de aseo. En otros, atención médica, colchones o agua segura. Hay familias que lo han perdido todo.\n\nLas instituciones reparten kits y abren albergues, pero la emergencia es larga y lo que se usa cada día se acaba. Ahí es donde una ayuda pequeña y constante cambia las cosas."
-      en: "On 29 August 2026, Ecuador declared a red alert for El Niño. Since then, rivers and ravines have overflowed again and again on the coast and in the Galápagos: in Esmeraldas, Los Ríos, Guayas, Manabí, El Oro and the islands.\n\nEach place needs something different. In some, nappies and hygiene items are missing. In others, medical care, mattresses or safe water. Some families have lost everything.\n\nPublic institutions hand out kits and open shelters, but the emergency is long and the things people use every day run out. That is where small, steady help makes a difference."
-    figures: [people_affected, displaced, homes_damaged, deaths, cantons, sheltered]
+      es: "No es una inundación. Son *cientos*, y siguen llegando."
+      en: "It is not one flood. It is *hundreds*, and they keep coming."
+    points:
+      - icon: pin
+        title: { es: "La Costa y Galápagos", en: "The coast and the Galápagos" }
+        text:
+          es: "El 29 de agosto de 2026, Ecuador declaró la alerta roja por el fenómeno de El Niño. Desde entonces, ríos y quebradas se han desbordado una y otra vez en la Costa y en Galápagos: en Esmeraldas, Los Ríos, Guayas, Manabí, El Oro y el archipiélago."
+          en: "On 29 August 2026, Ecuador declared a red alert for El Niño. Since then, rivers and ravines have overflowed again and again on the coast and in the Galápagos: in Esmeraldas, Los Ríos, Guayas, Manabí, El Oro and the islands."
+      - icon: hygiene
+        title: { es: "Qué falta", en: "What is missing" }
+        text:
+          es: "Cada lugar necesita algo distinto. En unos faltan pañales y artículos de aseo. En otros, atención médica, colchones o agua segura. Hay familias que lo han perdido todo."
+          en: "Each place needs something different. In some, nappies and hygiene items are missing. In others, medical care, mattresses or safe water. Some families have lost everything."
+      - icon: heart
+        title: { es: "Por qué una ayuda constante", en: "Why steady help" }
+        text:
+          es: "Las instituciones reparten kits y abren albergues, pero la emergencia es larga y lo que se usa cada día se acaba. Ahí es donde una ayuda pequeña y constante cambia las cosas."
+          en: "Public institutions hand out kits and open shelters, but the emergency is long and the things people use every day run out. That is where small, steady help makes a difference."
+    figures:
+      - id: people_affected
+      - id: displaced
+      - id: homes_damaged
+      - id: deaths
+        highlight: true
+      - id: cantons
+      - id: sheltered
     outlook:
       title: { es: "Y no ha terminado", en: "And it is not over" }
       text:
         es: "Según Naciones Unidas, El Niño sigue fortaleciéndose y podría alcanzar una intensidad fuerte o muy fuerte entre finales de 2026 e inicios de 2027. Se esperan más lluvias intensas, inundaciones y crecidas de ríos en la Costa."
         en: "According to the United Nations, El Niño is still strengthening and could reach strong or very strong intensity between late 2026 and early 2027. More heavy rain, flooding and river surges are expected on the coast."
-      sourceName: "Naciones Unidas en Ecuador, Flash Update n.º 02"
+      sourceName: { es: "Naciones Unidas en Ecuador, Flash Update n.º 02", en: "Naciones Unidas en Ecuador, Flash Update n.º 02" }
       sourceUrl: "https://reliefweb.int/report/ecuador/ecuador-enos-lluvia-e-inundaciones-flash-update-no-02-al-17-de-noviembre-2026"
 
   - type: steps
     anchor: how
+    theme: ink
     eyebrow: { es: "Cómo funciona", en: "How it works" }
     heading: { es: "Así llega tu ayuda", en: "How your help arrives" }
     lead:
       es: "No enviamos cajas desde lejos. Convertimos tu dinero en lo que hace falta, cerca de donde hace falta."
       en: "We do not ship boxes from far away. We turn your money into what is needed, close to where it is needed."
     steps:
-      - icon: message
+      - icon: ask
         title: { es: "Preguntamos", en: "We ask" }
         text:
           es: "Hablamos con personas que están ayudando en cada lugar. Nos dicen qué falta y qué está llegando de sobra."
           en: "We talk to people who are helping in each place. They tell us what is missing and what there is already plenty of."
-      - icon: cart
+      - icon: bag
         title: { es: "Compramos", en: "We buy" }
         text:
           es: "Con las donaciones compramos esos artículos concretos en Ecuador, lo más cerca posible del lugar."
           en: "With the donations we buy those specific items in Ecuador, as close to the place as possible."
-      - icon: truck
+      - icon: handover
         title: { es: "Entregamos", en: "We deliver" }
         text:
           es: "Quienes ayudan en la zona reciben la compra y la reparten entre las familias."
           en: "The people helping in the area receive the purchase and hand it out to families."
-      - icon: camera
+      - icon: proof
         title: { es: "Lo mostramos", en: "We show it" }
         text:
           es: "Publicamos cada compra con su recibo, las fotos y el lugar de entrega."
@@ -85,7 +105,8 @@ modules:
 
   - type: crisis-map
     anchor: map
-    theme: sand
+    theme: paper
+    layout: split
     eyebrow: { es: "Dónde", en: "Where" }
     heading: { es: "Los lugares más golpeados", en: "The hardest-hit places" }
     lead:
@@ -240,6 +261,10 @@ modules:
         answer:
           es: "Sí. En WhyDonate puedes elegir una donación única o mensual. La mensual ayuda más porque la emergencia va a durar meses, pero cualquier aporte suma."
           en: "Yes. On WhyDonate you can choose a one-off or a monthly donation. Monthly helps more because the emergency will last for months, but every gift counts."
+      - question: { es: "¿Cómo funcionan los pagos?", en: "How do payments work?" }
+        answer:
+          es: "La donación se hace en WhyDonate, nuestra plataforma de pago. Puedes dar una sola vez, o cada mes y cambiarlo o detenerlo cuando quieras desde tu cuenta de WhyDonate."
+          en: "Donations are made on WhyDonate, our payment platform. You can give once, or monthly and change or stop it whenever you like from your WhyDonate account."
       - question: { es: "¿De dónde salen las cifras?", en: "Where do the figures come from?" }
         answer:
           es: "Las cifras nacionales y de cada lugar vienen de los informes de situación de la Secretaría Nacional de Gestión de Riesgos de Ecuador y se actualizan automáticamente con cada informe.\n\nLas necesidades de cada lugar nos las cuentan personas que ayudan en la zona o vienen de fuentes públicas. En cada caso indicamos quién lo reporta."

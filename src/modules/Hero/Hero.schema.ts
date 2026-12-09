@@ -7,10 +7,11 @@ export const heroSchema = moduleBase.extend({
   title: localized,
   lead: localized,
   image: z.string().optional(),
+  mobileImage: z.string().optional(),
   imageAlt: localized.optional(),
   credit: z.string().optional(),
-  figures: z.array(z.string()).default([]),
+  pill: z.string().optional(),
+  pillLabel: localized.optional(),
   primary: action,
-  secondary: action.optional(),
-  note: localized.optional()
+  secondary: action.optional()
 });

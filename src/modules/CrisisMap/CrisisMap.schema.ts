@@ -9,5 +9,7 @@ export const crisisMapSchema = moduleBase.extend({
   lead: localized.optional(),
   severities: z.array(z.enum(severities)).default([...severities]),
   alerts: z.boolean().default(true),
+  /** "split" puts the map on the right half of the section, full height, on wide screens. */
+  layout: z.enum(["stacked", "split"]).default("stacked"),
   action: action.optional()
 });

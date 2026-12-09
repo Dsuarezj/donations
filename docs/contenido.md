@@ -76,7 +76,7 @@ Tabla `collection_points`. Se añaden y se quitan a menudo:
 
 ## Cifras nacionales
 
-Tabla `figures`. Para una cifra nueva, añade la fila y pon su `id` en la lista `figures` del módulo `hero` o `situation` en `src/content/pages/home.yaml`. Si existe en el informe oficial, rellena `official_key` y se actualizará sola.
+Tabla `figures`. Para una cifra nueva, añade la fila y úsala en `src/content/pages/home.yaml`: en el módulo `situation`, en la lista `figures` (cada una con `id`, si hace falta una etiqueta más corta en `label` y, para destacarla en naranja, `highlight: true`); en el `hero`, como `pill`. La línea de fuentes de la sección se genera sola a partir de las cifras que muestra. Bajo las cifras, el módulo `situation` explica la situación en `points` (cada uno con `icon`, `title` y `text`) y cierra con `outlook`, el aviso de lo que viene, con su fuente. En el título de una sección (`heading`), una palabra entre asteriscos, como `Son *cientos*`, sale subrayada en coral; márcala igual en los dos idiomas. Si la cifra existe en el informe oficial, rellena `official_key` y se actualizará sola.
 
 ## Estimaciones de «lo que tu donación podría lograr»
 

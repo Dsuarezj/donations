@@ -11,7 +11,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Contacto en sitio que organiza ayuda",
-    "reported_by_en": "On-site contact organising aid"
+    "reported_by_en": "On-site contact organising aid",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-diapers",
@@ -25,7 +26,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Contacto en sitio que organiza ayuda",
-    "reported_by_en": "On-site contact organising aid"
+    "reported_by_en": "On-site contact organising aid",
+    "estimate_id": "e10"
   },
   {
     "id": "sv-pads",
@@ -39,7 +41,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Contacto en sitio que organiza ayuda",
-    "reported_by_en": "On-site contact organising aid"
+    "reported_by_en": "On-site contact organising aid",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-repellent",
@@ -53,7 +56,8 @@
     "note_es": "El agua estancada aumenta el riesgo de enfermedades transmitidas por mosquitos.",
     "note_en": "Standing water raises the risk of mosquito-borne disease.",
     "reported_by_es": "Contacto en sitio que organiza ayuda",
-    "reported_by_en": "On-site contact organising aid"
+    "reported_by_en": "On-site contact organising aid",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-deodorant",
@@ -67,7 +71,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Contacto en sitio que organiza ayuda",
-    "reported_by_en": "On-site contact organising aid"
+    "reported_by_en": "On-site contact organising aid",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-medical",
@@ -81,7 +86,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Llamados de ayuda recogidos por El Comercio",
-    "reported_by_en": "Appeals reported by El Comercio"
+    "reported_by_en": "Appeals reported by El Comercio",
+    "estimate_id": ""
   },
   {
     "id": "sv-bedding",
@@ -95,7 +101,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Llamados de ayuda recogidos por El Comercio",
-    "reported_by_en": "Appeals reported by El Comercio"
+    "reported_by_en": "Appeals reported by El Comercio",
+    "estimate_id": ""
   },
   {
     "id": "sv-baby-clothes",
@@ -109,7 +116,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Llamados de ayuda recogidos por El Comercio",
-    "reported_by_en": "Appeals reported by El Comercio"
+    "reported_by_en": "Appeals reported by El Comercio",
+    "estimate_id": ""
   },
   {
     "id": "sc-bedding",
@@ -123,7 +131,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Llamados de ayuda locales",
-    "reported_by_en": "Local appeals"
+    "reported_by_en": "Local appeals",
+    "estimate_id": ""
   },
   {
     "id": "sc-clothing",
@@ -137,7 +146,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Llamados de ayuda locales",
-    "reported_by_en": "Local appeals"
+    "reported_by_en": "Local appeals",
+    "estimate_id": ""
   },
   {
     "id": "sc-medicine",
@@ -151,7 +161,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Llamados de ayuda locales",
-    "reported_by_en": "Local appeals"
+    "reported_by_en": "Local appeals",
+    "estimate_id": ""
   },
   {
     "id": "sc-hygiene",
@@ -165,7 +176,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Llamados de ayuda locales",
-    "reported_by_en": "Local appeals"
+    "reported_by_en": "Local appeals",
+    "estimate_id": ""
   },
   {
     "id": "es-water",
@@ -179,7 +191,8 @@
     "note_es": "Naciones Unidas alerta del riesgo de enfermedades por agua contaminada.",
     "note_en": "The UN warns of the risk of disease from contaminated water.",
     "reported_by_es": "Naciones Unidas en Ecuador",
-    "reported_by_en": "United Nations in Ecuador"
+    "reported_by_en": "United Nations in Ecuador",
+    "estimate_id": ""
   },
   {
     "id": "es-hygiene",
@@ -193,7 +206,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Naciones Unidas en Ecuador",
-    "reported_by_en": "United Nations in Ecuador"
+    "reported_by_en": "United Nations in Ecuador",
+    "estimate_id": ""
   },
   {
     "id": "es-food",
@@ -207,7 +221,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Naciones Unidas en Ecuador",
-    "reported_by_en": "United Nations in Ecuador"
+    "reported_by_en": "United Nations in Ecuador",
+    "estimate_id": ""
   },
   {
     "id": "ba-bedding",
@@ -221,7 +236,8 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Municipio de Babahoyo, vía La Hora",
-    "reported_by_en": "Babahoyo municipality, via La Hora"
+    "reported_by_en": "Babahoyo municipality, via La Hora",
+    "estimate_id": ""
   },
   {
     "id": "ba-water",
@@ -235,6 +251,7 @@
     "note_es": "",
     "note_en": "",
     "reported_by_es": "Municipio de Babahoyo, vía La Hora",
-    "reported_by_en": "Babahoyo municipality, via La Hora"
+    "reported_by_en": "Babahoyo municipality, via La Hora",
+    "estimate_id": ""
   }
 ]

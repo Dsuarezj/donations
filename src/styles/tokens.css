@@ -1,5 +1,5 @@
 :root {
-  --ink: #0c1b2a;
+  --ink: #06121f;
   --ink-soft: #14293d;
   --ocean: #0f3d57;
   --tide: #1c6e8c;
@@ -30,7 +30,7 @@
   --radius: 18px;
   --radius-small: 10px;
   --header-height: 4rem;
-  --shadow: 0 1px 2px rgba(12, 27, 42, 0.06), 0 12px 32px -12px rgba(12, 27, 42, 0.22);
+  --shadow: 0 1px 2px rgba(6, 18, 31, 0.06), 0 12px 32px -12px rgba(6, 18, 31, 0.22);
 }
 
 [data-theme="paper"] {
@@ -38,7 +38,7 @@
   --fg: #17222d;
   --fg-muted: #505c68;
   --card: #ffffff;
-  --line: rgba(12, 27, 42, 0.13);
+  --line: rgba(6, 18, 31, 0.13);
   --accent: var(--tide);
   --number: var(--ocean);
 }
@@ -48,7 +48,7 @@
   --fg: #17222d;
   --fg-muted: #4f5a63;
   --card: #fffdf8;
-  --line: rgba(12, 27, 42, 0.14);
+  --line: rgba(6, 18, 31, 0.14);
   --accent: var(--tide);
   --number: var(--ocean);
 }

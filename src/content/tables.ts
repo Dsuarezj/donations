@@ -58,11 +58,13 @@ export const tables = {
     status: z.enum(["starting", "active", "paused", "closed"]),
     donate_url: text,
     donate_monthly_url: optionalText,
+    donate_amount_param: optionalText,
     currency: text,
     raised: optionalNumber,
     donors: optionalNumber,
     monthly_donors: optionalNumber,
     goal: optionalNumber,
+    ...translated("goal_title", false),
     started_on: date,
     updated_on: date,
     instagram_url: optionalText,
@@ -131,7 +133,8 @@ export const tables = {
     updated_on: date,
     ...translated("item"),
     ...translated("note", false),
-    ...translated("reported_by", false)
+    ...translated("reported_by", false),
+    estimate_id: optionalText
   }),
 
   estimates: z.object({
