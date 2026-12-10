@@ -1,25 +1,25 @@
 ---
 import ActionLink from "@components/ActionLink.astro";
 import Icon from "@components/Icon/Icon.astro";
-import ContactBadge from "@components/Place/ContactBadge.astro";
-import PlaceFigures from "@components/Place/PlaceFigures.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
-import { getOfficialAlerts, getPlaces, getRows, officialSnapshot } from "@services/content";
-import { officialSourceName } from "@services/official";
-import { mostSevere, needIcon, openNeeds, placesWithSeverity } from "@services/places";
+import { getOfficialAlerts, getPlaces, getRows } from "@services/content";
+import { mostSevere, openNeeds, placesWithSeverity } from "@services/places";
 import { formatDate, formatNumber } from "@utils/format";
+import CrisisAlerts from "./CrisisAlerts.astro";
+import type { MapAlert, PlaceWithNeeds } from "./CrisisMap.types";
+import PlaceDrawer from "./PlaceDrawer.astro";
+import PlaceRow from "./PlaceRow.astro";
+import "./CrisisMap.global.css";
 
 interface Props {
   module: ModuleOf<"crisis-map">;
   context: ModuleContext;
 }
-
-const VISIBLE_ALERTS = 6;
 
 const { module, context } = Astro.props;
 const { lang } = context;
@@ -27,12 +27,14 @@ const translate = useTranslations(lang);
 const allNeeds = await getRows("needs");
 const severePlaces = placesWithSeverity(await getPlaces(), module.severities);
 const listedPlaces = module.limit ? mostSevere(severePlaces, module.limit) : severePlaces;
-const places = severePlaces.map((place) => ({ place, needs: openNeeds(allNeeds, place.id).slice(0, 3) }));
-const alerts = (module.alerts ? await getOfficialAlerts() : []).map((alert) => ({
+const places: PlaceWithNeeds[] = severePlaces.map((place) => ({ place, needs: openNeeds(allNeeds, place.id).slice(0, 3) }));
+const alerts: MapAlert[] = (module.alerts ? await getOfficialAlerts() : []).map((alert) => ({
   ...alert,
   summary: [
     alert.people > 0 && translate("map.alertPeople", { count: formatNumber(alert.people, lang) }),
-    alert.people === 0 && alert.estimated > 0 && translate("map.alertEstimated", { count: formatNumber(alert.estimated, lang) }),
+    alert.people === 0 &&
+      alert.estimated > 0 &&
+      translate("map.alertEstimated", { count: formatNumber(alert.estimated, lang) }),
     alert.deaths === 1 && translate("map.alertDeath"),
     alert.deaths > 1 && translate("map.alertDeaths", { count: formatNumber(alert.deaths, lang) })
   ]
@@ -43,16 +45,16 @@ const alerts = (module.alerts ? await getOfficialAlerts() : []).map((alert) => (
 const split = module.layout === "split";
 // Split layout: the places ranked by severity, then by people affected, with a count per severity.
 const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, moderate: 2 };
-const ranked = [...places].sort(
-  (first, second) =>
-    (SEVERITY_RANK[first.place.severity] ?? 9) - (SEVERITY_RANK[second.place.severity] ?? 9) ||
-    (second.place.people_affected ?? 0) - (first.place.people_affected ?? 0)
-).slice(0, module.limit);
+const ranked = [...places]
+  .sort(
+    (first, second) =>
+      (SEVERITY_RANK[first.place.severity] ?? 9) - (SEVERITY_RANK[second.place.severity] ?? 9) ||
+      (second.place.people_affected ?? 0) - (first.place.people_affected ?? 0)
+  )
+  .slice(0, module.limit);
 const severityCounts = module.severities
   .map((severity) => ({ severity, count: places.filter(({ place }) => place.severity === severity).length }))
   .filter(({ count }) => count > 0);
-const donate = { label: { en: translate("common.donate"), es: translate("common.donate") }, to: { donate: "monthly" as const } };
-const learnMoreLabel = { en: translate("common.learnMore"), es: translate("common.learnMore") };
 const mapData = {
   attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
   // On desktop the split layout frames the affected coast, from Esmeraldas down to Milagro and inland to Riobamba; the Galápagos
@@ -83,25 +85,25 @@ const mapData = {
   <div class:list={["crisis-map", split && "crisis-map--split"]}>
     <div class="crisis-map__frame">
       <div class="crisis-map__stage">
-      <section class="crisis-map__canvas" data-crisis-map aria-label={translate("map.label")}>
-        <p class="crisis-map__status" data-map-status data-unavailable={translate("map.unavailable")}>{translate("map.loading")}</p>
-      </section>
-      <ul class="crisis-map__legend" role="list">
-        {
-          module.severities.map((severity) => (
-            <li>
-              <span class:list={["map-pin", `map-pin--${severity}`]} aria-hidden="true" />
-              {split && (
-                <strong class:list={["crisis-map__legend-count", `crisis-map__legend-count--${severity}`]}>
-                  {places.filter(({ place }) => place.severity === severity).length}
-                </strong>
-              )}
-              {translate(`severity.${severity}`)}
-            </li>
-          ))
-        }
-        {alerts.length > 0 && <li><span class="map-dot" aria-hidden="true"></span>{translate("map.legendAlert")}</li>}
-      </ul>
+        <section class="crisis-map__canvas" data-crisis-map aria-label={translate("map.label")}>
+          <p class="crisis-map__status" data-map-status data-unavailable={translate("map.unavailable")}>{translate("map.loading")}</p>
+        </section>
+        <ul class="crisis-map__legend" role="list">
+          {
+            module.severities.map((severity) => (
+              <li>
+                <span class:list={["map-pin", `map-pin--${severity}`]} aria-hidden="true" />
+                {split && (
+                  <strong class:list={["crisis-map__legend-count", `crisis-map__legend-count--${severity}`]}>
+                    {places.filter(({ place }) => place.severity === severity).length}
+                  </strong>
+                )}
+                {translate(`severity.${severity}`)}
+              </li>
+            ))
+          }
+          {alerts.length > 0 && <li><span class="map-dot" aria-hidden="true"></span>{translate("map.legendAlert")}</li>}
+        </ul>
       </div>
     </div>
 
@@ -111,7 +113,7 @@ const mapData = {
           <ul class="crisis-map__counts" role="list">
             {severityCounts.map(({ severity, count }) => (
               <li class:list={["crisis-map__count", `crisis-map__count--${severity}`]}>
-                <span class="crisis-map__count-dot" aria-hidden="true"></span>
+                <span class:list={["severity-dot", `severity-dot--${severity}`]} aria-hidden="true" />
                 <strong>{count}</strong>
                 <span>{translate(`severity.${severity}`)}</span>
               </li>
@@ -124,180 +126,46 @@ const mapData = {
           <ol class="crisis-map__ranked" role="list">
             {ranked.map(({ place, needs }) => (
               <li>
-                <button
-                  type="button"
-                  class:list={["place-row", `place-row--${place.severity}`]}
-                  data-place-open={place.id}
-                >
-                  <span class="place-row__name">
-                    <span class="place-row__name-text">{pick(place, "name", lang)}</span>
-                    {place.field_contact && (
-                      <span class="place-row__contact" title={translate("place.contactYes")}>
-                        <Icon name="check" />
-                        <span class="visually-hidden">{translate("place.contactYes")}</span>
-                      </span>
-                    )}
-                  </span>
-                  <span class="place-row__meta">
-                    {pick(place, "region", lang)}
-                    {place.event_date && ` · ${translate("place.since", { date: formatDate(place.event_date, lang, "short") })}`}
-                  </span>
-                  {place.people_affected && (
-                    <>
-                      <strong class="place-row__figure">{formatNumber(place.people_affected, lang)}</strong>
-                      <span class="place-row__label">{translate("place.people")}</span>
-                    </>
-                  )}
-                  <Icon name="arrow" class="place-row__arrow" />
-                  {needs.length > 0 && (
-                    <span class="place-row__needs">
-                      {needs.slice(0, 2).map((need) => (
-                        <span class="place-row__need">
-                          <Icon name={need.category} />
-                          {pick(need, "item", lang)}
-                        </span>
-                      ))}
-                    </span>
-                  )}
-                </button>
+                <PlaceRow place={place} needs={needs} lang={lang} />
               </li>
             ))}
           </ol>
         ) : (
-      <ul class="crisis-map__places" role="list">
-        {
-          listedPlaces.map((place) => (
-            <li>
-              <button type="button" class="crisis-map__place" data-place-open={place.id}>
-                <span class:list={["map-pin", `map-pin--${place.severity}`]} aria-hidden="true" />
-                <span class="crisis-map__place-text">
-                  <strong>{pick(place, "name", lang)}</strong>
-                  <span>
-                    {pick(place, "region", lang)}
-                    {place.people_affected && ` · ${formatNumber(place.people_affected, lang)} ${translate("place.people")}`}
+          <ul class="crisis-map__places" role="list">
+            {listedPlaces.map((place) => (
+              <li>
+                <button type="button" class="crisis-map__place" data-place-open={place.id}>
+                  <span class:list={["map-pin", `map-pin--${place.severity}`]} aria-hidden="true" />
+                  <span class="crisis-map__place-text">
+                    <strong>{pick(place, "name", lang)}</strong>
+                    <span>
+                      {pick(place, "region", lang)}
+                      {place.people_affected && ` · ${formatNumber(place.people_affected, lang)} ${translate("place.people")}`}
+                    </span>
                   </span>
-                </span>
-                <Icon name="arrow" />
-              </button>
-            </li>
-          ))
-        }
-      </ul>
+                  <Icon name="arrow" />
+                </button>
+              </li>
+            ))}
+          </ul>
         )
       }
-      {module.action && (split ? <p class="crisis-map__more"><ActionLink action={module.action} lang={lang} variant="text-contrast" /></p> : <ActionLink action={module.action} lang={lang} block />)}
+      {
+        module.action &&
+          (split ? (
+            <p class="crisis-map__more">
+              <ActionLink action={module.action} lang={lang} variant="text-contrast" />
+            </p>
+          ) : (
+            <ActionLink action={module.action} lang={lang} block />
+          ))
+      }
     </div>
   </div>
 
-  {
-    alerts.length > 0 && (
-      <section class="crisis-alerts">
-        <h3>{translate("map.alertsHeading")}</h3>
-        <p class="fine-print">
-          {translate("map.alertsLead", {
-            source: officialSourceName(officialSnapshot),
-            date: formatDate(officialSnapshot.report.publishedOn, lang)
-          })}{" "}
-          <a href={officialSnapshot.report.url} target="_blank" rel="noopener">
-            {translate("map.openReport")}
-          </a>
-        </p>
-        <ul role="list" class="crisis-alerts__list">
-          {alerts.slice(0, VISIBLE_ALERTS).map((alert) => (
-            <li class="card">
-              <strong>{alert.canton}</strong>
-              <span class="fine-print">{alert.province}</span>
-              <span>{alert.summary}</span>
-              <span class="fine-print">
-                {alert.kinds.join(", ")} · {alert.latest}
-              </span>
-            </li>
-          ))}
-        </ul>
-        {alerts.length > VISIBLE_ALERTS && (
-          <details class="crisis-alerts__more">
-            <summary>+{alerts.length - VISIBLE_ALERTS}</summary>
-            <ul role="list" class="crisis-alerts__list">
-              {alerts.slice(VISIBLE_ALERTS).map((alert) => (
-                <li class="card">
-                  <strong>{alert.canton}</strong>
-                  <span class="fine-print">{alert.province}</span>
-                  <span>{alert.summary}</span>
-                  <span class="fine-print">
-                    {alert.kinds.join(", ")} · {alert.latest}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </section>
-    )
-  }
+  {alerts.length > 0 && <CrisisAlerts alerts={alerts} lang={lang} />}
 
-  <dialog class="place-drawer" data-place-drawer data-theme="paper">
-    {
-      places.map(({ place, needs }) => (
-        <article data-place-panel={place.id} hidden>
-          <header class="place-drawer__head" data-theme="ink">
-            <span class:list={["place-drawer__severity", `place-drawer__severity--${place.severity}`]}>
-              {translate(`severity.${place.severity}`)}
-            </span>
-            <h3>{pick(place, "name", lang)}</h3>
-            <p class="place-drawer__meta">
-              <span>
-                <Icon name="pin" />
-                {pick(place, "region", lang)}
-              </span>
-              {place.event_date && (
-                <span>
-                  <Icon name="clock" />
-                  {translate("place.since", { date: formatDate(place.event_date, lang) })}
-                </span>
-              )}
-            </p>
-          </header>
-
-          <div class="place-drawer__body">
-            <p class="place-drawer__headline">{pick(place, "headline", lang)}</p>
-            <PlaceFigures place={place} lang={lang} compact cards />
-
-            <section class="place-drawer__needs">
-              <h4>{translate("map.topNeeds")}</h4>
-              {needs.length > 0 ? (
-                <ul role="list">
-                  {needs.map((need) => (
-                    <li>
-                      <span class="place-drawer__need-icon" aria-hidden="true">
-                        <Icon name={needIcon(need)} />
-                      </span>
-                      <span class="place-drawer__need-name">{pick(need, "item", lang)}</span>
-                      <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
-                        {need.status === "partial" ? translate("needStatus.partial") : translate(`urgency.${need.urgency}`)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p class="fine-print">{translate("place.noNeeds")}</p>
-              )}
-            </section>
-
-            <ContactBadge confirmed={place.field_contact} lang={lang} />
-          </div>
-
-          <footer class="place-drawer__actions">
-            <ActionLink action={donate} lang={lang} block large />
-            <ActionLink action={{ label: learnMoreLabel, to: { place: place.id } }} lang={lang} variant="text-contrast" />
-          </footer>
-        </article>
-      ))
-    }
-    <button type="button" class="place-drawer__close" data-place-close>
-      <span class="visually-hidden">{translate("common.close")}</span>
-      <Icon name="close" />
-    </button>
-  </dialog>
+  <PlaceDrawer places={places} lang={lang} />
 
   <script type="application/json" data-map-data set:html={JSON.stringify(mapData)} />
 </Block>
@@ -404,267 +272,6 @@ const mapData = {
     color: var(--fg-muted);
   }
 
-  .crisis-alerts {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-    margin-top: 2.5rem;
-  }
-
-  .crisis-alerts h3 {
-    font-size: var(--step-2);
-  }
-
-  .crisis-alerts > .fine-print {
-    max-width: 44rem;
-  }
-
-  .crisis-alerts__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-  }
-
-  .crisis-alerts__list li {
-    display: grid;
-    gap: 0.15rem;
-    padding: 0.9rem 1rem;
-    font-size: 0.95rem;
-    line-height: 1.35;
-  }
-
-  @media (max-width: 47.99rem) {
-    .crisis-alerts__list {
-      position: relative;
-      display: flex;
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--gutter);
-      scrollbar-width: none;
-    }
-
-    .crisis-alerts__list li {
-      flex: 0 0 72%;
-      scroll-snap-align: start;
-    }
-  }
-
-  .crisis-alerts__more summary {
-    width: fit-content;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .place-drawer {
-    position: fixed;
-    inset: auto 0 0 0;
-    width: 100%;
-    max-width: none;
-    max-height: 90dvh;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 22px 22px 0 0;
-    background: var(--bg);
-    color: var(--fg);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .place-drawer::backdrop {
-    background: color-mix(in srgb, var(--ink) 60%, transparent);
-    backdrop-filter: blur(2px);
-  }
-
-  .place-drawer article {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-  }
-
-  /* Navy header, like the dark sections of the page. */
-  .place-drawer__head {
-    display: grid;
-    justify-items: start;
-    gap: 0.6rem;
-    padding: 1.6rem var(--gutter) 1.5rem;
-    background: var(--bg);
-    color: var(--fg);
-  }
-
-  .place-drawer__severity {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.3rem 0.75rem 0.3rem 0.6rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--white) 10%, transparent);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--white);
-  }
-
-  .place-drawer__severity::before {
-    content: "";
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: var(--severity-critical);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-critical) 25%, transparent);
-  }
-
-  .place-drawer__severity--high::before {
-    background: var(--severity-high);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-high) 25%, transparent);
-  }
-
-  .place-drawer h3 {
-    padding-right: 3rem;
-    font-size: var(--step-3);
-    line-height: 1.05;
-    color: var(--white);
-  }
-
-  .place-drawer__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1rem;
-    font-size: var(--step--1);
-    font-weight: 600;
-    color: var(--fg-muted);
-  }
-
-  .place-drawer__meta span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .place-drawer__meta :global(svg) {
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .place-drawer__body {
-    display: grid;
-    justify-items: start;
-    gap: 1.25rem;
-    padding: 1.5rem var(--gutter);
-  }
-
-  .place-drawer__body > :global(*) {
-    max-width: 100%;
-  }
-
-  .place-drawer__body > :global(.place-figures) {
-    width: 100%;
-  }
-
-  .place-drawer__headline {
-    font-size: var(--step-1);
-    line-height: 1.45;
-  }
-
-  .place-drawer__needs {
-    display: grid;
-    gap: 0.75rem;
-    width: 100%;
-  }
-
-  .place-drawer__needs h4 {
-    margin: 0;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
-  }
-
-  .place-drawer__needs ul {
-    display: grid;
-    gap: 0.5rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .place-drawer__needs li {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 0.75rem 0.6rem 0.6rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-small);
-  }
-
-  /* The same coral icon circle as the needs grid on the home page. */
-  .place-drawer__need-icon {
-    display: grid;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 50%;
-    color: var(--coral);
-    background: color-mix(in srgb, var(--coral) 10%, transparent);
-  }
-
-  .place-drawer__need-icon :global(svg) {
-    width: 1.2rem;
-    height: 1.2rem;
-  }
-
-  .place-drawer__need-name {
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .place-drawer__needs .chip {
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  .place-drawer__actions {
-    position: sticky;
-    bottom: 0;
-    display: grid;
-    justify-items: center;
-    gap: 0.85rem;
-    margin-top: auto;
-    padding: 1rem var(--gutter) calc(1.1rem + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    background: var(--bg);
-  }
-
-  .place-drawer__close {
-    position: absolute;
-    top: 1.25rem;
-    right: 1.25rem;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid color-mix(in srgb, var(--white) 25%, transparent);
-    border-radius: 999px;
-    color: var(--white);
-    background: color-mix(in srgb, var(--white) 8%, transparent);
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .place-drawer__close:hover {
-    background: color-mix(in srgb, var(--white) 18%, transparent);
-  }
-
-  /*
-   * Split layout, all sizes: severity counts, a ranked list of places and a
-   * vivid map (deep blue sea, light land, bright pins).
-   */
   /* Severity counts: a coloured dot, the number and the label, in one line. */
   .crisis-map__counts {
     display: flex;
@@ -689,22 +296,11 @@ const mapData = {
     color: var(--tone-text);
   }
 
-  .crisis-map__count-dot {
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 50%;
-    background: var(--tone);
-  }
-
-  .crisis-map__count--critical,
-  .place-row--critical {
-    --tone: var(--severity-critical);
+  .crisis-map__count--critical {
     --tone-text: var(--severity-critical-text);
   }
 
-  .crisis-map__count--high,
-  .place-row--high {
-    --tone: var(--severity-high);
+  .crisis-map__count--high {
     --tone-text: var(--severity-high-text);
   }
 
@@ -714,145 +310,6 @@ const mapData = {
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  /*
-   * A place card in three short lines:
-   *   name ............ number
-   *   region · since .. people affected
-   *   needs
-   */
-  .place-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "name figure"
-      "meta label"
-      "needs arrow";
-    column-gap: 1rem;
-    align-items: baseline;
-    width: 100%;
-    padding: 0.6rem 1rem 0.65rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-small);
-    background: var(--card);
-    color: var(--fg);
-    text-align: left;
-    cursor: pointer;
-    overflow: hidden;
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  /* The severity bar down the left edge. */
-  .place-row::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 4px;
-    background: var(--tone);
-  }
-
-  .place-row:hover,
-  .place-row:focus-visible,
-  .place-row.is-active {
-    border-color: var(--tone);
-    transform: translateX(4px);
-  }
-
-  .place-row__name {
-    grid-area: name;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-width: 0;
-    font-size: var(--step-0);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .place-row__contact {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    width: 1.1rem;
-    height: 1.1rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--leaf) 14%, transparent);
-    color: var(--leaf);
-  }
-
-  .place-row__contact :global(svg) {
-    width: 0.75rem;
-    height: 0.75rem;
-    stroke-width: 3;
-  }
-
-  .place-row__meta {
-    grid-area: meta;
-    min-width: 0;
-    font-size: 0.8rem;
-    color: var(--fg-muted);
-  }
-
-  .place-row__figure {
-    grid-area: figure;
-    justify-self: end;
-    font-size: var(--step-1);
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--tone-text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .place-row__label {
-    grid-area: label;
-    justify-self: end;
-    font-size: 0.75rem;
-    color: var(--fg-muted);
-  }
-
-  .place-row :global(.place-row__arrow) {
-    grid-area: arrow;
-    align-self: end;
-    justify-self: end;
-    width: 1.15rem;
-    height: 1.15rem;
-    color: var(--tone-text);
-    transition: transform 0.2s ease;
-  }
-
-  .place-row:hover :global(.place-row__arrow),
-  .place-row:focus-visible :global(.place-row__arrow),
-  .place-row.is-active :global(.place-row__arrow) {
-    transform: translateX(3px);
-  }
-
-  .place-row__needs {
-    grid-area: needs;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-top: 0.45rem;
-  }
-
-  .place-row__need {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.1rem 0.5rem 0.1rem 0.4rem;
-    border-radius: 999px;
-    background: var(--sand);
-    font-size: 0.75rem;
-    line-height: 1.35;
-  }
-
-  .place-row__need :global(svg) {
-    width: 0.8rem;
-    height: 0.8rem;
-    color: var(--ocean);
   }
 
   :global(.crisis-block--split .section-head p:not(.eyebrow)) {
@@ -877,7 +334,7 @@ const mapData = {
     }
   }
 
-  /* The map in the split layout. */
+  /* The map in the split layout: deep blue sea, light land, bright pins. */
   .crisis-map--split .crisis-map__canvas,
   .crisis-map--split .crisis-map__canvas :global(.leaflet-container) {
     background: var(--map-sea);
@@ -898,20 +355,13 @@ const mapData = {
     fill: var(--white);
   }
 
-  .crisis-map--split .crisis-map__canvas :global(.map-pin--critical) {
+  .crisis-map--split .crisis-map__canvas :global(.map-pin--critical),
+  .crisis-map--split .crisis-map__legend :global(.map-pin--critical) {
     background: var(--severity-critical);
-  }
-
-  .crisis-map--split .crisis-map__canvas :global(.map-pin--high) {
-    background: var(--severity-high);
   }
 
   .crisis-map--split .crisis-map__canvas :global(.map-marker--critical .map-pin) {
     color: var(--severity-critical);
-  }
-
-  .crisis-map--split .crisis-map__canvas :global(.map-marker--high .map-pin) {
-    color: var(--severity-high);
   }
 
   .crisis-map--split .crisis-map__canvas :global(.map-marker .map-pin) {
@@ -920,14 +370,6 @@ const mapData = {
 
   .crisis-map--split .crisis-map__canvas :global(.map-marker.is-active .map-pin) {
     transform: scale(1.6);
-  }
-
-  .crisis-map--split .crisis-map__legend :global(.map-pin--critical) {
-    background: var(--severity-critical);
-  }
-
-  .crisis-map--split .crisis-map__legend :global(.map-pin--high) {
-    background: var(--severity-high);
   }
 
   @media (min-width: 62rem) {
@@ -960,65 +402,6 @@ const mapData = {
 
     .crisis-map--split .crisis-map__ranked > li {
       display: grid;
-    }
-
-    /*
-     * Desktop card, compact:
-     *   name (one line)
-     *   number people affected
-     *   region · since ................ arrow
-     */
-    .crisis-map--split .place-row {
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      grid-template-rows: auto auto 1fr;
-      grid-template-areas:
-        "name name name"
-        "figure label label"
-        "meta meta arrow";
-      column-gap: 0.4rem;
-      padding: 0.75rem 1rem 0.7rem 1.2rem;
-    }
-
-    .crisis-map--split .place-row__name {
-      font-size: calc(var(--step-0) * 1.1);
-    }
-
-    .crisis-map--split .place-row__name-text {
-      min-width: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    .crisis-map--split .place-row__figure {
-      justify-self: start;
-      margin-top: 0.15rem;
-      font-size: var(--step-0);
-    }
-
-    .crisis-map--split .place-row__label {
-      justify-self: start;
-      font-size: var(--step--1);
-    }
-
-    .crisis-map--split .place-row__needs {
-      display: none;
-    }
-
-    .crisis-map--split .place-row__meta {
-      align-self: end;
-      margin-top: 0.5rem;
-    }
-
-    .crisis-map--split .place-row :global(.place-row__arrow) {
-      align-self: end;
-      margin-top: 0.5rem;
-    }
-
-    .crisis-map--split .place-row:hover,
-    .crisis-map--split .place-row:focus-visible,
-    .crisis-map--split .place-row.is-active {
-      transform: translateY(-3px);
     }
 
     /* On desktop the legend over the map carries the counts instead. */
@@ -1059,7 +442,6 @@ const mapData = {
       color: var(--fg);
     }
 
-
     /* The map runs the full width of the screen and down to the end of the section. */
     :global(.block.crisis-block--split) {
       padding-bottom: 0;
@@ -1075,195 +457,5 @@ const mapData = {
       border: 0;
       border-radius: 0;
     }
-
-    .place-drawer {
-      inset: 0 0 0 auto;
-      width: 30rem;
-      height: 100dvh;
-      max-height: none;
-      border-radius: 0;
-    }
-
-    .place-drawer__head {
-      padding: 2rem 2rem 1.75rem;
-    }
-
-    .place-drawer__body {
-      padding: 1.75rem 2rem;
-    }
-
-    .place-drawer__actions {
-      padding: 1.1rem 2rem 1.4rem;
-    }
-  }
-</style>
-
-<style is:global>
-  /* The small Galápagos map in the corner of the crisis map. */
-  .map-inset {
-    position: absolute;
-    bottom: 0.75rem;
-    left: 0.75rem;
-    z-index: 800;
-    width: 8rem;
-    height: 6rem;
-    overflow: hidden;
-    border: 2px solid color-mix(in srgb, var(--white) 85%, transparent);
-    border-radius: 10px;
-    box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--ink) 45%, transparent);
-    cursor: default;
-  }
-
-  .map-inset__canvas {
-    width: 100%;
-    height: 100%;
-  }
-
-  .map-inset__label {
-    position: absolute;
-    top: 0.35rem;
-    left: 0.45rem;
-    z-index: 800;
-    padding: 0.05rem 0.4rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--ink) 78%, transparent);
-    color: var(--white);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    pointer-events: none;
-  }
-
-  @media (min-width: 62rem) {
-    .map-inset {
-      bottom: 1.25rem;
-      left: max(1.25rem, calc((100vw - var(--wrap)) / 2));
-      width: 14rem;
-      height: 10rem;
-    }
-
-    .map-inset__label {
-      font-size: 0.78rem;
-    }
-  }
-  .map-pin {
-    display: block;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: var(--tide);
-  }
-
-  .map-pin--critical {
-    background: var(--coral);
-  }
-
-  .map-pin--high {
-    background: var(--severity-high-strong);
-  }
-
-  .map-pin--moderate {
-    background: var(--tide);
-  }
-
-  .map-dot {
-    display: block;
-    width: 0.7rem;
-    height: 0.7rem;
-    border: 2px solid var(--ink);
-    border-radius: 50%;
-    background: var(--white);
-  }
-
-  .leaflet-marker-icon.map-marker {
-    display: grid;
-    place-items: center;
-    background: transparent;
-    border: 0;
-  }
-
-  .leaflet-marker-icon.map-marker .map-pin {
-    position: relative;
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .leaflet-marker-icon.map-marker--moderate .map-pin {
-    color: var(--tide);
-  }
-
-  /*
-   * Ripples: soft rings that grow out of the pin and fade. Critical places
-   * send two rings, one after the other; high-impact places one slower,
-   * fainter ring.
-   */
-  .leaflet-marker-icon.map-marker--critical .map-pin::before,
-  .leaflet-marker-icon.map-marker--critical .map-pin::after,
-  .leaflet-marker-icon.map-marker--high .map-pin::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    z-index: -1;
-    background: currentColor;
-    pointer-events: none;
-    animation: map-ripple 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
-  }
-
-  .leaflet-marker-icon.map-marker--critical .map-pin {
-    color: var(--coral);
-  }
-
-  .leaflet-marker-icon.map-marker--critical .map-pin::after {
-    animation-delay: 1.4s;
-  }
-
-  .leaflet-marker-icon.map-marker--high .map-pin {
-    color: var(--severity-high-strong);
-  }
-
-  .leaflet-marker-icon.map-marker--high .map-pin::before {
-    animation-duration: 3.6s;
-    --ripple-opacity: 0.3;
-    --ripple-scale: 2.6;
-  }
-
-  @keyframes map-ripple {
-    0% {
-      opacity: var(--ripple-opacity, 0.45);
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(var(--ripple-scale, 3.4));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .leaflet-marker-icon.map-marker .map-pin::before,
-    .leaflet-marker-icon.map-marker .map-pin::after {
-      animation: none;
-      opacity: 0;
-    }
-  }
-
-  .leaflet-container {
-    font-family: var(--font-body);
-    background: var(--foam);
-  }
-
-  .map-area {
-    stroke: var(--white);
-    stroke-width: 1;
-    fill-opacity: 1;
-  }
-
-  .map-area--province {
-    fill: var(--sand-deep);
-  }
-
-  .map-area--neighbour {
-    fill: var(--sand);
-    stroke: var(--sand-deep);
   }
 </style>

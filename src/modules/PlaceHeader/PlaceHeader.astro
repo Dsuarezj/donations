@@ -40,7 +40,8 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
       {translate("place.all")}
     </a>
     <div class="place-header__chips">
-      <span class:list={["place-header__severity", `place-header__severity--${place.severity}`]}>
+      <span class="place-header__severity">
+        <span class:list={["severity-dot", `severity-dot--${place.severity}`]} aria-hidden="true" />
         {translate(`severity.${place.severity}`)}
       </span>
       <ContactBadge confirmed={place.field_contact} lang={lang} />
@@ -152,25 +153,6 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     font-size: var(--step--1);
     font-weight: 700;
     color: var(--white);
-  }
-
-  .place-header__severity::before {
-    content: "";
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: var(--severity-critical);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-critical) 25%, transparent);
-  }
-
-  .place-header__severity--high::before {
-    background: var(--severity-high);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-high) 25%, transparent);
-  }
-
-  .place-header__severity--moderate::before {
-    background: var(--severity-moderate);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-moderate) 25%, transparent);
   }
 
   .place-header__chips :global(.chip:not(.chip--ok)) {

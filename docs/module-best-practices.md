@@ -10,7 +10,9 @@ Each module lives in its own PascalCase folder in `src/modules/`, and every file
 src/modules/<ModuleName>/
 ├── <ModuleName>.astro       Markup and scoped styles
 ├── <ModuleName>.schema.ts   Zod schema: the fields the YAML may use
-└── <ModuleName>.ts          Client-side script, only if needed
+├── <ModuleName>.ts          Client-side script, only if needed
+├── <ModuleName>.types.ts    Types shared by the module's components, only if needed
+└── <ModuleName>.global.css  Styles for markup rendered by a library, only if needed
 ```
 
 - Shared UI pieces go in `src/components/<ComponentName>/<ComponentName>.astro`.
@@ -60,7 +62,7 @@ Rules:
 - Prefer the theme variables, which change with `data-theme` (`paper`, `sand`, `ink`, `ocean`):
   `--bg`, `--fg`, `--fg-muted`, `--card`, `--line`, `--accent`, `--number`.
 - Use palette tokens (`--ink`, `--coral`, `--sun`, `--white`...) only when the colour must not follow the theme.
-- Severity always uses `--severity-critical`, `--severity-high`, `--severity-moderate` (plus their `-text` and `-strong` versions). Map colours use the `--map-*` tokens.
+- Severity always uses `--severity-critical`, `--severity-high`, `--severity-moderate` (plus their `-text` versions for text on light backgrounds). There is one colour per severity: derive tints with `color-mix()` instead of adding a new shade. Map colours use the `--map-*` tokens.
 - Transparency is a mix of a token, never a new value:
   `color-mix(in srgb, var(--white) 10%, transparent)`.
 - An element outside its section's theme (a `<dialog>`, a floating panel) sets its own `data-theme` so the theme variables resolve.
@@ -74,15 +76,15 @@ Rules:
 
 ### Global classes first
 
-Before writing CSS, use what `src/styles/global.css` already offers: `.wrap`, `.block`, `.eyebrow`, `.section-head` (via `SectionHead`), `.prose`, `.btn`, `.text-link`, `.actions`, `.card`, `.chip`, `.fine-print`, `.visually-hidden`. Wrap modules in `<Block>` to inherit theme, anchor and width.
+Before writing CSS, use what `src/styles/global.css` already offers: `.wrap`, `.block`, `.eyebrow`, `.section-head` (via `SectionHead`), `.prose`, `.btn`, `.text-link`, `.actions`, `.card`, `.chip`, `.severity-dot` (with `--critical`, `--high` or `--moderate`), `.fine-print`, `.visually-hidden`. Wrap modules in `<Block>` to inherit theme, anchor and width.
 
 ### Scoped CSS
 
 - Keep custom CSS small and inside the module's `<style>`. Use BEM-like names prefixed with the module: `.hero__lead`, `.place-row--critical`.
-- Use `<style is:global>` only for markup that the module does not render itself (Leaflet markers).
+- Global styles are only for markup that the module does not render itself (Leaflet markers). Put them in `<ModuleName>.global.css` and import it from the module's frontmatter.
 - Mobile first where possible; the main breakpoint is `47.99rem` / `48rem`.
 - Every animation has a `prefers-reduced-motion: reduce` fallback.
-- Split a module into components when its file grows past ~400 lines or repeats markup (e.g. the same list rendered twice).
+- Split a module into components when its file grows past ~400 lines or repeats markup (e.g. the same list rendered twice). Components used only by one module live in its folder, with the types they share in `<ModuleName>.types.ts`; see `src/modules/CrisisMap/` (`PlaceRow`, `PlaceDrawer`, `CrisisAlerts`, `CrisisAlertList`).
 
 ## 5. Client-side scripts
 
@@ -121,7 +123,7 @@ The base rules live in `dev-tools/biome-linter.style.jsonc` (same as the Journey
 | `explicit-names.grit`    | JS, TS, Astro               | Single-letter names other than `i` (imports such as zod's `z` are allowed) |
 | `no-dynamic-import.grit` | JS, TS, Astro               | `await import()`                                                           |
 
-The formatter skips `.astro` (like the Journey Builder), `.yaml` and `.md` (hand-written content) and `src/data/` (written by `sync:official` and Google Sheets with `JSON.stringify`, which would otherwise fail the build after every automatic sync).
+The formatter skips `.astro` (like the Journey Builder) and `.yaml` and `.md` (hand-written content). `src/data/` is formatted: `sync:official` runs `biome format --write src/data` after writing the JSON, so the automatic sync in CI does not fail the build. After pasting data by hand, run `npm run lint:write`.
 
 The plugins are GritQL files in `dev-tools/biome-plugins/`. Named colours (`red`, `white`) are not detected: use tokens anyway.
 

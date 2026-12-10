@@ -325,6 +325,24 @@ button {
   color: var(--chip-ok-fg);
 }
 
+.severity-dot {
+  --severity-color: var(--severity-moderate);
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--severity-color);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-color) 25%, transparent);
+}
+
+.severity-dot--critical {
+  --severity-color: var(--severity-critical);
+}
+
+.severity-dot--high {
+  --severity-color: var(--severity-high);
+}
+
 .fine-print {
   font-size: var(--step--1);
   color: var(--fg-muted);

@@ -11,7 +11,6 @@
   --coral: #d63b21;
   --coral-deep: #b9321a;
   --leaf: #23704f;
-  --amber: #9a5b00;
   --white: #ffffff;
   --black: #000000;
   --text: #17222d;
@@ -19,8 +18,8 @@
 
   --chip-critical-bg: #fde3dc;
   --chip-critical-fg: #8f2410;
-  --chip-high-bg: #ffedc2;
-  --chip-high-fg: #6b4300;
+  --chip-high-bg: color-mix(in srgb, var(--severity-high) 25%, var(--white));
+  --chip-high-fg: var(--severity-high-text);
   --chip-medium-bg: #e1eef2;
   --chip-medium-fg: #0f4960;
   --chip-ok-bg: #dcf1e6;
@@ -29,7 +28,6 @@
   --severity-critical: #ff5a3c;
   --severity-critical-text: #c2341b;
   --severity-high: #f5a524;
-  --severity-high-strong: #e08a00;
   --severity-high-text: #8f5400;
   --severity-moderate: #7cc4dc;
 

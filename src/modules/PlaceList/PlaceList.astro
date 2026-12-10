@@ -34,7 +34,7 @@ const places = await Promise.all(
         {places.map(({ place, href }) => (
           <li>
             <a class="place-link" href={href}>
-              <span class:list={["place-link__dot", `place-link__dot--${place.severity}`]} aria-hidden="true" />
+              <span class:list={["severity-dot", `severity-dot--${place.severity}`]} aria-hidden="true" />
               <span class="place-link__text">
                 <strong>{pick(place, "name", lang)}</strong>
                 <span>
@@ -113,25 +113,6 @@ const places = await Promise.all(
 
   .place-link:hover {
     border-color: color-mix(in srgb, var(--white) 35%, transparent);
-  }
-
-  .place-link__dot {
-    flex: none;
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 50%;
-    background: var(--severity-moderate);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-moderate) 20%, transparent);
-  }
-
-  .place-link__dot--critical {
-    background: var(--severity-critical);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-critical) 22%, transparent);
-  }
-
-  .place-link__dot--high {
-    background: var(--severity-high);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-high) 22%, transparent);
   }
 
   .place-link__text {

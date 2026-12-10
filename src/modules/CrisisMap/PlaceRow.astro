@@ -1,0 +1,266 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import type { Lang } from "@i18n/config";
+import { pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import { formatDate, formatNumber } from "@utils/format";
+import type { PlaceWithNeeds } from "./CrisisMap.types";
+
+interface Props extends PlaceWithNeeds {
+  lang: Lang;
+}
+
+const { place, needs, lang } = Astro.props;
+const translate = useTranslations(lang);
+---
+
+<button type="button" class:list={["place-row", `place-row--${place.severity}`]} data-place-open={place.id}>
+  <span class="place-row__name">
+    <span class="place-row__name-text">{pick(place, "name", lang)}</span>
+    {
+      place.field_contact && (
+        <span class="place-row__contact" title={translate("place.contactYes")}>
+          <Icon name="check" />
+          <span class="visually-hidden">{translate("place.contactYes")}</span>
+        </span>
+      )
+    }
+  </span>
+  <span class="place-row__meta">
+    {pick(place, "region", lang)}
+    {place.event_date && ` · ${translate("place.since", { date: formatDate(place.event_date, lang, "short") })}`}
+  </span>
+  {
+    place.people_affected && (
+      <>
+        <strong class="place-row__figure">{formatNumber(place.people_affected, lang)}</strong>
+        <span class="place-row__label">{translate("place.people")}</span>
+      </>
+    )
+  }
+  <Icon name="arrow" class="place-row__arrow" />
+  {
+    needs.length > 0 && (
+      <span class="place-row__needs">
+        {needs.slice(0, 2).map((need) => (
+          <span class="place-row__need">
+            <Icon name={need.category} />
+            {pick(need, "item", lang)}
+          </span>
+        ))}
+      </span>
+    )
+  }
+</button>
+
+<style>
+  .place-row--critical {
+    --tone: var(--severity-critical);
+    --tone-text: var(--severity-critical-text);
+  }
+
+  .place-row--high {
+    --tone: var(--severity-high);
+    --tone-text: var(--severity-high-text);
+  }
+
+  /*
+   * A place card in three short lines:
+   *   name ............ number
+   *   region · since .. people affected
+   *   needs
+   */
+  .place-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name figure"
+      "meta label"
+      "needs arrow";
+    column-gap: 1rem;
+    align-items: baseline;
+    width: 100%;
+    padding: 0.6rem 1rem 0.65rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  /* The severity bar down the left edge. */
+  .place-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--tone);
+  }
+
+  .place-row:hover,
+  .place-row:focus-visible,
+  .place-row.is-active {
+    border-color: var(--tone);
+    transform: translateX(4px);
+  }
+
+  .place-row__name {
+    grid-area: name;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    font-size: var(--step-0);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .place-row__contact {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--leaf) 14%, transparent);
+    color: var(--leaf);
+  }
+
+  .place-row__contact :global(svg) {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 3;
+  }
+
+  .place-row__meta {
+    grid-area: meta;
+    min-width: 0;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+
+  .place-row__figure {
+    grid-area: figure;
+    justify-self: end;
+    font-size: var(--step-1);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--tone-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .place-row__label {
+    grid-area: label;
+    justify-self: end;
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .place-row :global(.place-row__arrow) {
+    grid-area: arrow;
+    align-self: end;
+    justify-self: end;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--tone-text);
+    transition: transform 0.2s ease;
+  }
+
+  .place-row:hover :global(.place-row__arrow),
+  .place-row:focus-visible :global(.place-row__arrow),
+  .place-row.is-active :global(.place-row__arrow) {
+    transform: translateX(3px);
+  }
+
+  .place-row__needs {
+    grid-area: needs;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.45rem;
+  }
+
+  .place-row__need {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: var(--sand);
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .place-row__need :global(svg) {
+    width: 0.8rem;
+    height: 0.8rem;
+    color: var(--ocean);
+  }
+
+  /*
+   * Desktop card, compact:
+   *   name (one line)
+   *   number people affected
+   *   region · since ................ arrow
+   */
+  @media (min-width: 62rem) {
+    .place-row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        "name name name"
+        "figure label label"
+        "meta meta arrow";
+      column-gap: 0.4rem;
+      padding: 0.75rem 1rem 0.7rem 1.2rem;
+    }
+
+    .place-row__name {
+      font-size: calc(var(--step-0) * 1.1);
+    }
+
+    .place-row__name-text {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .place-row__figure {
+      justify-self: start;
+      margin-top: 0.15rem;
+      font-size: var(--step-0);
+    }
+
+    .place-row__label {
+      justify-self: start;
+      font-size: var(--step--1);
+    }
+
+    .place-row__needs {
+      display: none;
+    }
+
+    .place-row__meta {
+      align-self: end;
+      margin-top: 0.5rem;
+    }
+
+    .place-row :global(.place-row__arrow) {
+      align-self: end;
+      margin-top: 0.5rem;
+    }
+
+    .place-row:hover,
+    .place-row:focus-visible,
+    .place-row.is-active {
+      transform: translateY(-3px);
+    }
+  }
+</style>

@@ -18,7 +18,7 @@
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 120,
-    "includes": ["**", "!**/package-lock.json", "!**/*.astro", "!**/*.yaml", "!**/*.md", "!src/data/**"]
+    "includes": ["**", "!**/package-lock.json", "!**/*.astro", "!**/*.yaml", "!**/*.md"]
   },
   "javascript": {
     "formatter": {

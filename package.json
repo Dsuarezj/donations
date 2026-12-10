@@ -16,7 +16,7 @@
     "test": "vitest run",
     "build": "biome check . && astro check && astro build",
     "preview": "astro preview",
-    "sync:official": "node scripts/sync-official.ts",
+    "sync:official": "node scripts/sync-official.ts && biome format --write src/data",
     "export:sheets": "node scripts/export-sheets-csv.ts",
     "icons": "node scripts/generate-icons.js"
   },
