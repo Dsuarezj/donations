@@ -5,10 +5,12 @@
     "source": "Source",
     "sources": "Sources",
     "asOf": "as of {date}",
+    "step": "Step {n}",
     "updated": "Updated {date}",
     "close": "Close",
     "home": "Home",
-    "back": "Back"
+    "back": "Back",
+    "giveMonthly": "Give monthly"
   },
   "nav": {
     "menu": "Menu",
@@ -24,6 +26,7 @@
     "native": "Share",
     "copy": "Copy link",
     "copied": "Link copied",
+    "floating": "Share this situation",
     "text": "El Niño has left thousands of families in Ecuador with nothing. See what is needed and where the aid arrives:"
   },
   "categories": {
@@ -65,6 +68,7 @@
     "contactNo": "Looking for an on-site contact",
     "since": "Emergency since {date}",
     "view": "See what is happening in {name}",
+    "viewShort": "See what is happening",
     "all": "All places",
     "needsHeading": "What is needed here",
     "noNeeds": "We are confirming needs with people helping in the area.",
@@ -86,7 +90,8 @@
     "alertEvents": "{count} events since {date}",
     "alertLatest": "Latest event: {date}",
     "openReport": "Open the official report",
-    "alertDeath": "1 person killed"
+    "alertDeath": "1 person killed",
+    "noNeedsYet": "Needs not confirmed yet"
   },
   "ledger": {
     "date": "Date",
@@ -109,11 +114,26 @@
     "items": "items delivered",
     "families": "families have received aid",
     "places": "places with deliveries",
-    "goal": "Current goal: {amount}"
+    "goal": "Current goal: {amount}",
+    "goalProgress": "{raised} of {goal} raised",
+    "goalDonors": "{count} donors",
+    "goalDonorsOne": "1 donor",
+    "goalFirst": "Be the first to donate"
   },
   "giving": {
     "could": "could cover",
-    "disclaimerLabel": "About these figures"
+    "disclaimerLabel": "About these figures",
+    "frequency": "How often",
+    "once": "Once",
+    "monthly": "Monthly",
+    "amount": "Amount",
+    "ctaOnce": "Donate {amount}",
+    "ctaMonthly": "Give {amount} a month",
+    "redirect": "You will finish on WhyDonate, our secure payment partner.",
+    "enterAmount": "Enter {amount} there.",
+    "monthlyHint": "A monthly gift lets us go back to the same places. You can change or stop it whenever you like.",
+    "fundThis": "Fund this",
+    "fundThisCost": "Fund this · about {amount}"
   },
   "updateKind": {
     "campaign": "Campaign",
@@ -134,7 +154,11 @@
   "stream": {
     "notice": "Posts load from Instagram (Meta) only if you click the button. Loading them allows Instagram to store cookies.",
     "load": "Load Instagram posts",
-    "openPost": "Open post on Instagram"
+    "openPost": "Open post on Instagram",
+    "loadHint": "Instagram posts stay hidden until you choose to load them.",
+    "next": "Next posts",
+    "previous": "Previous posts",
+    "label": "Instagram posts"
   },
   "gallery": {
     "open": "Enlarge photo",
@@ -152,7 +176,10 @@
     "consent": "Change my choice about Instagram",
     "dataDate": "Data updated {date}",
     "explore": "Explore",
-    "officialData": "Official figures: {source}"
+    "officialData": "Official figures: {source}",
+    "contact": "Contact",
+    "transparency": "Purchase log and receipts",
+    "legal": "Not a registered charity. Donations are processed by WhyDonate."
   },
   "sticky": {
     "text": "Your help reaches the people who need it"
@@ -186,5 +213,11 @@
     "title": "This page does not exist",
     "text": "The link may have changed. From the home page you can see what is needed and where the aid arrives.",
     "action": "Go to the home page"
+  },
+  "trust": {
+    "label": "Why you can trust this"
+  },
+  "recurring": {
+    "perMonth": "a month"
   }
 }

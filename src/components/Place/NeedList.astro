@@ -4,6 +4,7 @@ import type { Row } from "@content/tables";
 import type { Lang } from "@i18n/config";
 import { pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
+import { needIcon } from "@services/places";
 import { formatDate } from "@utils/format";
 
 interface Props {
@@ -20,7 +21,7 @@ const t = useTranslations(lang);
   {
     needs.map((need) => (
       <li>
-        <Icon name={need.category} class="need-list__icon" />
+        <Icon name={needIcon(need)} class="need-list__icon" />
         <div>
           <p class="need-list__item">{pick(need, "item", lang)}</p>
           {detailed && pick(need, "note", lang) && <p class="need-list__note">{pick(need, "note", lang)}</p>}

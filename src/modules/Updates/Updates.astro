@@ -35,7 +35,7 @@ const placeName = (id?: string) => {
             <p class="updates__meta">
               <time datetime={update.date}>{formatDate(update.date, lang)}</time>
               <span class="chip">{t(`updateKind.${update.kind}`)}</span>
-              {placeName(update.location_id) && <span class="chip">{placeName(update.location_id)}</span>}
+              {!place && placeName(update.location_id) && <span class="chip">{placeName(update.location_id)}</span>}
             </p>
             <h3>{pick(update, "title", lang)}</h3>
             {paragraphs(pick(update, "body", lang)).map((paragraph) => (

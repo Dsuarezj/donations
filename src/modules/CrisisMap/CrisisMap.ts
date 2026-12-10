@@ -1,15 +1,23 @@
 import "leaflet/dist/leaflet.css";
+import type { Map as LeafletMap } from "leaflet";
 import basemapUrl from "@assets/maps/ecuador.json?url";
 
 interface MapData {
   attribution: string;
   places: { id: string; name: string; lat: number; lng: number; severity: string }[];
   alerts: { name: string; lat: number; lng: number; summary: string; latest: string }[];
+  /** Extra room around the places when the map first fits them, in pixels: [top-left, bottom-right]. */
+  /** South-west and north-east corners the view must also include, e.g. the whole country. */
+  frame?: [[number, number], [number, number]];
 }
 
 const MIN_ZOOM = 5;
 const MAX_ZOOM = 10;
-const INITIAL_MAX_ZOOM = 7;
+const INITIAL_MAX_ZOOM = 8;
+// Places west of this longitude are in the Galápagos, about 1,000 km off the coast. Fitting them on the
+// same map as the coast shrinks the mainland to a strip, so they get their own small map in a corner.
+const GALAPAGOS_LNG = -85;
+const GALAPAGOS_FRAME: [[number, number], [number, number]] = [[-1.45, -91.7], [0.65, -89.2]];
 const MARKER_PRIORITY: Record<string, number> = { critical: 1500, high: 1000, moderate: 500 };
 
 function mountDrawer(): (placeId: string) => void {
@@ -54,18 +62,32 @@ async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: 
   }
   status?.remove();
 
-  const map = leaflet.map(canvas, { scrollWheelZoom: false, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM });
-  map.fitBounds(
-    leaflet.latLngBounds(data.places.map((place) => [place.lat, place.lng] as [number, number])),
-    { padding: [36, 36], maxZoom: INITIAL_MAX_ZOOM }
-  );
+  const framed = Boolean(data.frame && window.matchMedia("(min-width: 62rem)").matches);
+  const mainland = data.places.filter((place) => place.lng > GALAPAGOS_LNG);
+  const islands = data.places.filter((place) => place.lng <= GALAPAGOS_LNG);
+  const mainPlaces = mainland.length > 0 ? mainland : data.places;
+
+  // A framed map uses quarter zoom steps, so the affected coast fills the frame as closely as it can.
+  const map = leaflet.map(canvas, {
+    scrollWheelZoom: false,
+    minZoom: MIN_ZOOM,
+    maxZoom: MAX_ZOOM,
+    zoomSnap: framed ? 0.25 : 0.5
+  });
+  // The legend takes the top left of a framed map, so the zoom buttons move to the bottom right.
+  if (framed) map.zoomControl.setPosition("bottomright");
+  const bounds = leaflet.latLngBounds(mainPlaces.map((place) => [place.lat, place.lng] as [number, number]));
+  if (framed && data.frame) bounds.extend(data.frame);
+  map.fitBounds(bounds, { padding: framed ? [16, 16] : [40, 40], maxZoom: INITIAL_MAX_ZOOM });
   map.attributionControl.addAttribution(data.attribution);
-  leaflet
-    .geoJSON(basemap, {
-      interactive: false,
-      style: (feature) => ({ className: `map-area map-area--${feature?.properties.kind}` })
-    })
-    .addTo(map);
+  const drawBasemap = (target: LeafletMap) =>
+    leaflet
+      .geoJSON(basemap, {
+        interactive: false,
+        style: (feature) => ({ className: `map-area map-area--${feature?.properties.kind}` })
+      })
+      .addTo(target);
+  drawBasemap(map);
 
   for (const alert of data.alerts) {
     const popup = document.createElement("div");
@@ -73,21 +95,73 @@ async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: 
     title.textContent = alert.name;
     popup.append(title, document.createElement("br"), alert.summary, document.createElement("br"), alert.latest);
     leaflet
-      .circleMarker([alert.lat, alert.lng], { radius: 6, color: "#0c1b2a", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
+      .circleMarker([alert.lat, alert.lng], { radius: 6, color: "#06121f", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
       .bindPopup(popup)
       .addTo(map);
   }
 
-  for (const place of data.places) {
-    const icon = leaflet.divIcon({
-      className: `map-marker map-marker--${place.severity}`,
-      html: `<span class="map-pin map-pin--${place.severity}"></span>`,
-      iconSize: [36, 36]
+  // Hovering a place in the list lights up its pin, and the other way round.
+  const rows = new Map<string, HTMLElement[]>();
+  for (const row of document.querySelectorAll<HTMLElement>(".place-row[data-place-open]")) {
+    rows.set(row.dataset.placeOpen ?? "", [...(rows.get(row.dataset.placeOpen ?? "") ?? []), row]);
+  }
+
+  const addPlaces = (target: LeafletMap, places: MapData["places"]) => {
+    for (const place of places) {
+      const icon = leaflet.divIcon({
+        className: `map-marker map-marker--${place.severity}`,
+        html: `<span class="map-pin map-pin--${place.severity}"></span>`,
+        iconSize: [36, 36]
+      });
+      const marker = leaflet
+        .marker([place.lat, place.lng], { icon, title: place.name, alt: place.name, zIndexOffset: MARKER_PRIORITY[place.severity] ?? 500 })
+        .on("click", () => openPlace(place.id))
+        .addTo(target);
+      const pin = marker.getElement();
+      const linked = rows.get(place.id) ?? [];
+      const highlight = (on: boolean) => {
+        pin?.classList.toggle("is-active", on);
+        for (const row of linked) row.classList.toggle("is-active", on);
+      };
+      for (const element of [...linked, ...(pin ? [pin] : [])]) {
+        element.addEventListener("mouseenter", () => highlight(true));
+        element.addEventListener("mouseleave", () => highlight(false));
+        element.addEventListener("focus", () => highlight(true));
+        element.addEventListener("blur", () => highlight(false));
+      }
+    }
+  };
+  addPlaces(map, mainPlaces);
+
+  if (mainland.length > 0 && islands.length > 0) {
+    const inset = document.createElement("div");
+    inset.className = "map-inset";
+    const insetCanvas = document.createElement("div");
+    insetCanvas.className = "map-inset__canvas";
+    const label = document.createElement("span");
+    label.className = "map-inset__label";
+    label.textContent = "Galápagos";
+    inset.append(insetCanvas, label);
+    canvas.append(inset);
+    // Clicks and drags on the small map must not move the big one underneath.
+    leaflet.DomEvent.disableClickPropagation(inset);
+    leaflet.DomEvent.disableScrollPropagation(inset);
+    const insetMap = leaflet.map(insetCanvas, {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      touchZoom: false,
+      doubleClickZoom: false,
+      scrollWheelZoom: false,
+      boxZoom: false,
+      keyboard: false,
+      zoomSnap: 0.25
     });
-    leaflet
-      .marker([place.lat, place.lng], { icon, title: place.name, alt: place.name, zIndexOffset: MARKER_PRIORITY[place.severity] ?? 500 })
-      .on("click", () => openPlace(place.id))
-      .addTo(map);
+    const insetBounds = leaflet.latLngBounds(GALAPAGOS_FRAME);
+    for (const place of islands) insetBounds.extend([place.lat, place.lng]);
+    insetMap.fitBounds(insetBounds, { padding: [6, 6] });
+    drawBasemap(insetMap);
+    addPlaces(insetMap, islands);
   }
 }
 

@@ -1,0 +1,149 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import type { Lang } from "@i18n/config";
+import { useTranslations } from "@i18n/ui";
+import Share from "./Share.astro";
+
+interface Props {
+  lang: Lang;
+  /** Text that goes with the link when it is shared. */
+  text: string;
+  /** The button stays hidden while this element (the page's top section) is on screen. */
+  after: string;
+}
+
+const { lang, text, after } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!--
+  A share button that floats in the bottom corner once the visitor has scrolled past the page header.
+  On phones it opens the device's share sheet; where there is none, a small panel with the usual targets.
+-->
+<div class="floating-share" data-floating-share data-share-text={text} data-share-after={after} hidden>
+  <div class="floating-share__panel" id="floating-share-panel" data-floating-share-panel hidden>
+    <p class="floating-share__title">{t("share.floating")}</p>
+    <Share lang={lang} text={text} />
+  </div>
+  <button type="button" class="floating-share__button" aria-controls="floating-share-panel" aria-expanded="false" data-floating-share-button>
+    <Icon name="share" />
+    <span>{t("share.floating")}</span>
+  </button>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-floating-share]")) {
+    const button = root.querySelector<HTMLButtonElement>("[data-floating-share-button]");
+    const panel = root.querySelector<HTMLElement>("[data-floating-share-panel]");
+    const text = root.dataset.shareText ?? "";
+    if (!button || !panel) continue;
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    button.addEventListener("click", () => {
+      if (typeof navigator.share === "function") {
+        navigator.share({ title: document.title, text, url: location.href }).catch(() => {});
+        return;
+      }
+      setOpen(panel.hidden);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!panel.hidden && !root.contains(event.target as Node)) setOpen(false);
+    });
+
+    // Show it only once the top of the page (and its own donate button) has scrolled out of view.
+    const header = root.dataset.shareAfter ? document.querySelector(root.dataset.shareAfter) : null;
+    if (header && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        root.hidden = entry.isIntersecting;
+        if (entry.isIntersecting) setOpen(false);
+      }).observe(header);
+    } else {
+      root.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .floating-share {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 50;
+    display: grid;
+    justify-items: end;
+    gap: 0.6rem;
+    animation: floating-share-in 0.3s ease-out;
+  }
+
+  .floating-share[hidden] {
+    display: none;
+  }
+
+  .floating-share__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.2rem 0.7rem 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .floating-share__button:hover {
+    background: #000;
+    transform: translateY(-1px);
+  }
+
+  .floating-share__button :global(svg) {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .floating-share__panel {
+    display: grid;
+    gap: 0.75rem;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid rgba(6, 18, 31, 0.12);
+    border-radius: var(--radius);
+    background: #fff;
+    color: #17222d;
+  }
+
+  .floating-share__panel[hidden] {
+    display: none;
+  }
+
+  .floating-share__title {
+    font-weight: 700;
+  }
+
+  @keyframes floating-share-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-share {
+      animation: none;
+    }
+  }
+</style>

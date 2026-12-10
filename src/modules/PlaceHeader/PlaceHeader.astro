@@ -4,6 +4,7 @@ import Icon from "@components/Icon/Icon.astro";
 import Photo from "@components/Photo/Photo.astro";
 import ContactBadge from "@components/Place/ContactBadge.astro";
 import PlaceFigures from "@components/Place/PlaceFigures.astro";
+import FloatingShare from "@components/Share/FloatingShare.astro";
 import { pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
@@ -39,28 +40,46 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
       {t("place.all")}
     </a>
     <div class="place-header__chips">
-      <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
+      <span class:list={["place-header__severity", `place-header__severity--${place.severity}`]}>
+        {t(`severity.${place.severity}`)}
+      </span>
       <ContactBadge confirmed={place.field_contact} lang={lang} />
     </div>
     <h1>{pick(place, "name", lang)}</h1>
-    <p class="place-header__region">
-      {pick(place, "region", lang)}
-      {place.event_date && ` · ${t("place.since", { date: formatDate(place.event_date, lang) })}`}
+    <p class="place-header__meta">
+      <span>
+        <Icon name="pin" />
+        {pick(place, "region", lang)}
+      </span>
+      {
+        place.event_date && (
+          <span>
+            <Icon name="clock" />
+            {t("place.since", { date: formatDate(place.event_date, lang) })}
+          </span>
+        )
+      }
     </p>
     <p class="place-header__headline">{pick(place, "headline", lang)}</p>
-    <PlaceFigures place={place} lang={lang} />
-    <div class="actions">
-      <ActionLink action={module.primary} lang={lang} large primary />
+    <PlaceFigures place={place} lang={lang} compact cards pulse />
+    <div class="place-header__action">
+      <ActionLink action={module.primary} lang={lang} large block primary />
     </div>
   </div>
   {place.image_credit && <p class="place-header__credit">{place.image_credit}</p>}
 </section>
 
+<FloatingShare lang={lang} text={`${pick(place, "name", lang)}: ${pick(place, "headline", lang)}`} after="[data-module='place-header']" />
+
 <style>
   .place-header {
+    /* White icons on navy for the figure cards. */
+    --figure-icon: #fff;
+    --figure-icon-bg: rgba(255, 255, 255, 0.1);
+    --number: #fff;
     position: relative;
-    padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4.5rem);
-    background: linear-gradient(160deg, var(--ocean), var(--ink) 75%);
+    padding-block: 1rem clamp(2.25rem, 6vw, 4rem);
+    background: var(--ink);
     color: var(--fg);
     isolation: isolate;
   }
@@ -81,19 +100,19 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(8, 19, 30, 0.72), rgba(8, 19, 30, 0.9));
+    background: linear-gradient(180deg, rgba(6, 18, 31, 0.78), rgba(6, 18, 31, 0.95) 60%);
   }
 
   .place-header__content {
     display: grid;
     justify-items: start;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .place-header__content > :global(.place-figures) {
     width: 100%;
     max-width: 48rem;
-    margin-block: 0.75rem;
+    margin-top: 0.5rem;
   }
 
   .place-header__back {
@@ -122,25 +141,79 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     gap: 0.5rem;
   }
 
-  .place-header__chips :global(.chip:not(.chip--critical):not(.chip--high):not(.chip--moderate):not(.chip--ok)) {
-    background: rgba(255, 255, 255, 0.14);
+  /* Same severity marker as the map drawer: a glowing dot and a label. */
+  .place-header__severity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .place-header__severity::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #ff5a3c;
+    box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.25);
+  }
+
+  .place-header__severity--high::before {
+    background: #f5a524;
+    box-shadow: 0 0 0 4px rgba(245, 165, 36, 0.25);
+  }
+
+  .place-header__severity--moderate::before {
+    background: #7cc4dc;
+    box-shadow: 0 0 0 4px rgba(124, 196, 220, 0.25);
+  }
+
+  .place-header__chips :global(.chip:not(.chip--ok)) {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
   }
 
   h1 {
     font-size: var(--step-4);
+    line-height: 1;
   }
 
-  .place-header__region {
-    margin-top: -0.6rem;
+  .place-header__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    font-size: var(--step--1);
     font-weight: 600;
     color: var(--fg-muted);
   }
 
+  .place-header__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .place-header__meta :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
   .place-header__headline {
     max-width: 40rem;
-    font-size: var(--step-2);
     font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 1vw, 2.05rem);
     line-height: 1.25;
+  }
+
+  .place-header__action {
+    width: 100%;
+    margin-top: 0.5rem;
   }
 
   .place-header__credit {
@@ -149,5 +222,15 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     bottom: 0.5rem;
     font-size: 0.7rem;
     color: rgba(255, 255, 255, 0.65);
+  }
+
+  @media (min-width: 48rem) {
+    .place-header__action {
+      width: auto;
+    }
+
+    .place-header__content :global(.place-figures dl) {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 </style>

@@ -2,7 +2,6 @@
 import ActionLink from "@components/ActionLink.astro";
 import Icon from "@components/Icon/Icon.astro";
 import ContactBadge from "@components/Place/ContactBadge.astro";
-import NeedList from "@components/Place/NeedList.astro";
 import PlaceFigures from "@components/Place/PlaceFigures.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize, pick } from "@i18n/localize";
@@ -13,7 +12,7 @@ import type { ModuleOf } from "@minga/schema";
 import { getOfficialAlerts, getPlaces, getRows, officialSnapshot } from "@services/content";
 import { getPlaceHref } from "@services/links";
 import { officialSourceName } from "@services/official";
-import { mostSevere, openNeeds, placesWithSeverity } from "@services/places";
+import { mostSevere, needIcon, openNeeds, placesWithSeverity } from "@services/places";
 import { formatDate, formatNumber } from "@utils/format";
 
 interface Props {
@@ -48,9 +47,23 @@ const alerts = (module.alerts ? await getOfficialAlerts() : []).map((alert) => (
     .join(" · "),
   latest: t("map.alertLatest", { date: formatDate(alert.date, lang, "short") })
 }));
+const split = module.layout === "split";
+// Split layout: the places ranked by severity, then by people affected, with a count per severity.
+const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, moderate: 2 };
+const ranked = [...places].sort(
+  (a, b) =>
+    (SEVERITY_RANK[a.place.severity] ?? 9) - (SEVERITY_RANK[b.place.severity] ?? 9) ||
+    (b.place.people_affected ?? 0) - (a.place.people_affected ?? 0)
+).slice(0, module.limit);
+const severityCounts = module.severities
+  .map((severity) => ({ severity, count: places.filter(({ place }) => place.severity === severity).length }))
+  .filter(({ count }) => count > 0);
 const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: { donate: "monthly" as const } };
 const mapData = {
   attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
+  // On desktop the split layout frames the affected coast, from Esmeraldas down to Milagro and inland to Riobamba; the Galápagos
+  // places go in their own small map in a corner (see CrisisMap.ts).
+  frame: split ? ([[-2.5, -80.9], [1.15, -78.4]] as [[number, number], [number, number]]) : undefined,
   places: places.map(({ place }) => ({
     id: place.id,
     name: pick(place, "name", lang),
@@ -70,11 +83,12 @@ const mapData = {
 };
 ---
 
-<Block module={module}>
+<Block module={module} class={split ? "crisis-block--split" : undefined}>
   <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
 
-  <div class="crisis-map">
+  <div class:list={["crisis-map", split && "crisis-map--split"]}>
     <div class="crisis-map__frame">
+      <div class="crisis-map__stage">
       <div class="crisis-map__canvas" data-crisis-map role="region" aria-label={t("map.label")}>
         <p class="crisis-map__status" data-map-status data-unavailable={t("map.unavailable")}>{t("map.loading")}</p>
       </div>
@@ -83,15 +97,79 @@ const mapData = {
           module.severities.map((severity) => (
             <li>
               <span class:list={["map-pin", `map-pin--${severity}`]} aria-hidden="true" />
+              {split && (
+                <strong class:list={["crisis-map__legend-count", `crisis-map__legend-count--${severity}`]}>
+                  {places.filter(({ place }) => place.severity === severity).length}
+                </strong>
+              )}
               {t(`severity.${severity}`)}
             </li>
           ))
         }
         {alerts.length > 0 && <li><span class="map-dot" aria-hidden="true"></span>{t("map.legendAlert")}</li>}
       </ul>
+      </div>
     </div>
 
     <div class="crisis-map__side">
+      {
+        split && (
+          <ul class="crisis-map__counts" role="list">
+            {severityCounts.map(({ severity, count }) => (
+              <li class:list={["crisis-map__count", `crisis-map__count--${severity}`]}>
+                <span class="crisis-map__count-dot" aria-hidden="true"></span>
+                <strong>{count}</strong>
+                <span>{t(`severity.${severity}`)}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        split ? (
+          <ol class="crisis-map__ranked" role="list">
+            {ranked.map(({ place, needs }) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={["place-row", `place-row--${place.severity}`]}
+                  data-place-open={place.id}
+                >
+                  <span class="place-row__name">
+                    <span class="place-row__name-text">{pick(place, "name", lang)}</span>
+                    {place.field_contact && (
+                      <span class="place-row__contact" title={t("place.contactYes")}>
+                        <Icon name="check" />
+                        <span class="visually-hidden">{t("place.contactYes")}</span>
+                      </span>
+                    )}
+                  </span>
+                  <span class="place-row__meta">
+                    {pick(place, "region", lang)}
+                    {place.event_date && ` · ${t("place.since", { date: formatDate(place.event_date, lang, "short") })}`}
+                  </span>
+                  {place.people_affected && (
+                    <>
+                      <strong class="place-row__figure">{formatNumber(place.people_affected, lang)}</strong>
+                      <span class="place-row__label">{t("place.people")}</span>
+                    </>
+                  )}
+                  <Icon name="arrow" class="place-row__arrow" />
+                  {needs.length > 0 && (
+                    <span class="place-row__needs">
+                      {needs.slice(0, 2).map((need) => (
+                        <span class="place-row__need">
+                          <Icon name={need.category} />
+                          {pick(need, "item", lang)}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ol>
+        ) : (
       <ul class="crisis-map__places" role="list">
         {
           listedPlaces.map((place) => (
@@ -111,7 +189,9 @@ const mapData = {
           ))
         }
       </ul>
-      {module.action && <ActionLink action={module.action} lang={lang} block />}
+        )
+      }
+      {module.action && (split ? <p class="crisis-map__more"><ActionLink action={module.action} lang={lang} variant="text" /></p> : <ActionLink action={module.action} lang={lang} block />)}
     </div>
   </div>
 
@@ -162,36 +242,70 @@ const mapData = {
   }
 
   <dialog class="place-drawer" data-place-drawer data-theme="paper">
+    {
+      places.map(({ place, href, needs }) => (
+        <article data-place-panel={place.id} hidden>
+          <header class="place-drawer__head" data-theme="ink">
+            <span class:list={["place-drawer__severity", `place-drawer__severity--${place.severity}`]}>
+              {t(`severity.${place.severity}`)}
+            </span>
+            <h3>{pick(place, "name", lang)}</h3>
+            <p class="place-drawer__meta">
+              <span>
+                <Icon name="pin" />
+                {pick(place, "region", lang)}
+              </span>
+              {place.event_date && (
+                <span>
+                  <Icon name="clock" />
+                  {t("place.since", { date: formatDate(place.event_date, lang) })}
+                </span>
+              )}
+            </p>
+          </header>
+
+          <div class="place-drawer__body">
+            <p class="place-drawer__headline">{pick(place, "headline", lang)}</p>
+            <PlaceFigures place={place} lang={lang} compact cards />
+
+            <section class="place-drawer__needs">
+              <h4>{t("map.topNeeds")}</h4>
+              {needs.length > 0 ? (
+                <ul role="list">
+                  {needs.map((need) => (
+                    <li>
+                      <span class="place-drawer__need-icon" aria-hidden="true">
+                        <Icon name={needIcon(need)} />
+                      </span>
+                      <span class="place-drawer__need-name">{pick(need, "item", lang)}</span>
+                      <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
+                        {need.status === "partial" ? t("needStatus.partial") : t(`urgency.${need.urgency}`)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="fine-print">{t("place.noNeeds")}</p>
+              )}
+            </section>
+
+            <ContactBadge confirmed={place.field_contact} lang={lang} />
+          </div>
+
+          <footer class="place-drawer__actions">
+            <ActionLink action={donate} lang={lang} block large />
+            <a class="text-link place-drawer__more" href={href}>
+              {t("common.learnMore")}
+              <Icon name="arrow" />
+            </a>
+          </footer>
+        </article>
+      ))
+    }
     <button type="button" class="place-drawer__close" data-place-close>
       <span class="visually-hidden">{t("common.close")}</span>
       <Icon name="close" />
     </button>
-    {
-      places.map(({ place, href, needs }) => (
-        <article data-place-panel={place.id} hidden>
-          <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
-          <h3>{pick(place, "name", lang)}</h3>
-          <p class="place-drawer__region">
-            {pick(place, "region", lang)}
-            {place.event_date && ` · ${t("place.since", { date: formatDate(place.event_date, lang) })}`}
-          </p>
-          <p class="place-drawer__headline">{pick(place, "headline", lang)}</p>
-          <PlaceFigures place={place} lang={lang} compact />
-          <div class="place-drawer__needs">
-            <h4>{t("map.topNeeds")}</h4>
-            {needs.length > 0 ? <NeedList needs={needs} lang={lang} /> : <p class="fine-print">{t("place.noNeeds")}</p>}
-          </div>
-          <ContactBadge confirmed={place.field_contact} lang={lang} />
-          <div class="place-drawer__actions">
-            <a class="btn btn--solid btn--block" href={href}>
-              {t("common.learnMore")}
-              <Icon name="arrow" />
-            </a>
-            <ActionLink action={donate} lang={lang} block />
-          </div>
-        </article>
-      ))
-    }
   </dialog>
 
   <script type="application/json" data-map-data set:html={JSON.stringify(mapData)} />
@@ -361,83 +475,478 @@ const mapData = {
     inset: auto 0 0 0;
     width: 100%;
     max-width: none;
-    max-height: 88dvh;
+    max-height: 90dvh;
     margin: 0;
-    padding: 1.5rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+    padding: 0;
     border: 0;
     border-radius: 22px 22px 0 0;
     background: var(--bg);
     color: var(--fg);
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .place-drawer::backdrop {
-    background: rgba(8, 19, 30, 0.6);
+    background: rgba(6, 18, 31, 0.6);
+    backdrop-filter: blur(2px);
   }
 
   .place-drawer article {
-    display: grid;
-    justify-items: start;
-    gap: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
   }
 
-  .place-drawer article > :global(*) {
-    max-width: 100%;
+  /* Navy header, like the dark sections of the page. */
+  .place-drawer__head {
+    display: grid;
+    justify-items: start;
+    gap: 0.6rem;
+    padding: 1.6rem var(--gutter) 1.5rem;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .place-drawer__severity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .place-drawer__severity::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #ff5a3c;
+    box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.25);
+  }
+
+  .place-drawer__severity--high::before {
+    background: #f5a524;
+    box-shadow: 0 0 0 4px rgba(245, 165, 36, 0.25);
   }
 
   .place-drawer h3 {
-    font-size: var(--step-3);
     padding-right: 3rem;
+    font-size: var(--step-3);
+    line-height: 1.05;
+    color: #fff;
   }
 
-  .place-drawer__region {
-    margin-top: -0.6rem;
+  .place-drawer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
     font-size: var(--step--1);
     font-weight: 600;
     color: var(--fg-muted);
   }
 
+  .place-drawer__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .place-drawer__meta :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .place-drawer__body {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 1.5rem var(--gutter);
+  }
+
+  .place-drawer__body > :global(*) {
+    max-width: 100%;
+  }
+
+  .place-drawer__body > :global(.place-figures) {
+    width: 100%;
+  }
+
   .place-drawer__headline {
     font-size: var(--step-1);
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .place-drawer__needs {
     display: grid;
-    gap: 0.6rem;
+    gap: 0.75rem;
     width: 100%;
-    padding: 1rem;
-    border-radius: var(--radius-small);
-    background: var(--sand);
   }
 
   .place-drawer__needs h4 {
     margin: 0;
-    font-size: var(--step--1);
+    font-size: 0.78rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--fg-muted);
   }
 
-  .place-drawer__actions {
+  .place-drawer__needs ul {
     display: grid;
-    gap: 0.6rem;
-    width: 100%;
-    margin-top: 0.5rem;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .place-drawer__needs li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem 0.6rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+  }
+
+  /* The same coral icon circle as the needs grid on the home page. */
+  .place-drawer__need-icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: var(--coral);
+    background: rgba(214, 59, 33, 0.1);
+  }
+
+  .place-drawer__need-icon :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .place-drawer__need-name {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .place-drawer__needs .chip {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .place-drawer__actions {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+    margin-top: auto;
+    padding: 1rem var(--gutter) calc(1.1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .place-drawer__more {
+    color: var(--fg);
   }
 
   .place-drawer__close {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 1.25rem;
+    right: 1.25rem;
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 999px;
-    background: var(--card);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
     cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .place-drawer__close:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  /*
+   * Split layout, all sizes: severity counts, a ranked list of places and a
+   * vivid map (deep blue sea, light land, bright pins).
+   */
+  .crisis-map--split {
+    --critical: #ff5a3c;
+    --critical-text: #c2341b;
+    --high: #f5a524;
+    --high-text: #8f5400;
+  }
+
+  /* Severity counts: a coloured dot, the number and the label, in one line. */
+  .crisis-map__counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .crisis-map__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  .crisis-map__count strong {
+    font-size: var(--step-0);
+    font-weight: 800;
+    color: var(--tone-text);
+  }
+
+  .crisis-map__count-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+
+  .crisis-map__count--critical,
+  .place-row--critical {
+    --tone: var(--critical);
+    --tone-text: var(--critical-text);
+  }
+
+  .crisis-map__count--high,
+  .place-row--high {
+    --tone: var(--high);
+    --tone-text: var(--high-text);
+  }
+
+  .crisis-map__ranked {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /*
+   * A place card in three short lines:
+   *   name ............ number
+   *   region · since .. people affected
+   *   needs
+   */
+  .place-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name figure"
+      "meta label"
+      "needs arrow";
+    column-gap: 1rem;
+    align-items: baseline;
+    width: 100%;
+    padding: 0.6rem 1rem 0.65rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  /* The severity bar down the left edge. */
+  .place-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--tone);
+  }
+
+  .place-row:hover,
+  .place-row:focus-visible,
+  .place-row.is-active {
+    border-color: var(--tone);
+    transform: translateX(4px);
+  }
+
+  .place-row__name {
+    grid-area: name;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    font-size: var(--step-0);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .place-row__contact {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--leaf) 14%, transparent);
+    color: var(--leaf);
+  }
+
+  .place-row__contact :global(svg) {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 3;
+  }
+
+  .place-row__meta {
+    grid-area: meta;
+    min-width: 0;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+
+  .place-row__figure {
+    grid-area: figure;
+    justify-self: end;
+    font-size: var(--step-1);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--tone-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .place-row__label {
+    grid-area: label;
+    justify-self: end;
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .place-row :global(.place-row__arrow) {
+    grid-area: arrow;
+    align-self: end;
+    justify-self: end;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--tone-text);
+    transition: transform 0.2s ease;
+  }
+
+  .place-row:hover :global(.place-row__arrow),
+  .place-row:focus-visible :global(.place-row__arrow),
+  .place-row.is-active :global(.place-row__arrow) {
+    transform: translateX(3px);
+  }
+
+  .place-row__needs {
+    grid-area: needs;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.45rem;
+  }
+
+  .place-row__need {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: var(--sand);
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .place-row__need :global(svg) {
+    width: 0.8rem;
+    height: 0.8rem;
+    color: var(--ocean);
+  }
+
+  :global(.crisis-block--split .section-head p:not(.eyebrow)) {
+    font-size: var(--step-0);
+    line-height: 1.6;
+  }
+
+  /* On small screens the counts above the list already explain the colours. */
+  @media (max-width: 61.99rem) {
+    .crisis-map--split .crisis-map__legend:not(:has(.map-dot)) {
+      display: none;
+    }
+  }
+
+  .crisis-map__more {
+    margin: 0;
+  }
+
+  .crisis-map__more :global(.text-link) {
+    color: var(--fg);
+  }
+
+  @media (max-width: 35.99rem) {
+    .crisis-map--split .crisis-map__canvas {
+      height: 26rem;
+    }
+  }
+
+  /* The map in the split layout. */
+  .crisis-map--split .crisis-map__canvas,
+  .crisis-map--split .crisis-map__canvas :global(.leaflet-container) {
+    background: #0f4a68;
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-area--province) {
+    fill: #f6efe3;
+    stroke: #d9c9ad;
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-area--neighbour) {
+    fill: #1b5c7c;
+    stroke: #2a6d8d;
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-pin--critical) {
+    background: var(--critical);
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-pin--high) {
+    background: var(--high);
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-marker--critical .map-pin) {
+    color: var(--critical);
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-marker--high .map-pin) {
+    color: var(--high);
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-marker .map-pin) {
+    transition: transform 0.2s ease;
+  }
+
+  .crisis-map--split .crisis-map__canvas :global(.map-marker.is-active .map-pin) {
+    transform: scale(1.6);
+  }
+
+  .crisis-map--split .crisis-map__legend :global(.map-pin--critical) {
+    background: var(--critical);
+  }
+
+  .crisis-map--split .crisis-map__legend :global(.map-pin--high) {
+    background: var(--high);
   }
 
   @media (min-width: 62rem) {
@@ -445,26 +954,223 @@ const mapData = {
       grid-template-columns: 1.7fr 1fr;
     }
 
+    /*
+     * Split layout on desktop: the place cards on top, three to a row, and
+     * the map across the full width underneath.
+     */
+    .crisis-map--split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .crisis-map--split .crisis-map__side {
+      order: 1;
+      gap: 1rem;
+    }
+
+    .crisis-map--split .crisis-map__frame {
+      order: 2;
+    }
+
+    .crisis-map--split .crisis-map__ranked {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .crisis-map--split .crisis-map__ranked > li {
+      display: grid;
+    }
+
+    /*
+     * Desktop card, compact:
+     *   name (one line)
+     *   number people affected
+     *   region · since ................ arrow
+     */
+    .crisis-map--split .place-row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        "name name name"
+        "figure label label"
+        "meta meta arrow";
+      column-gap: 0.4rem;
+      padding: 0.75rem 1rem 0.7rem 1.2rem;
+    }
+
+    .crisis-map--split .place-row__name {
+      font-size: calc(var(--step-0) * 1.1);
+    }
+
+    .crisis-map--split .place-row__name-text {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .crisis-map--split .place-row__figure {
+      justify-self: start;
+      margin-top: 0.15rem;
+      font-size: var(--step-0);
+    }
+
+    .crisis-map--split .place-row__label {
+      justify-self: start;
+      font-size: var(--step--1);
+    }
+
+    .crisis-map--split .place-row__needs {
+      display: none;
+    }
+
+    .crisis-map--split .place-row__meta {
+      align-self: end;
+      margin-top: 0.5rem;
+    }
+
+    .crisis-map--split .place-row :global(.place-row__arrow) {
+      align-self: end;
+      margin-top: 0.5rem;
+    }
+
+    .crisis-map--split .place-row:hover,
+    .crisis-map--split .place-row:focus-visible,
+    .crisis-map--split .place-row.is-active {
+      transform: translateY(-3px);
+    }
+
+    /* On desktop the legend over the map carries the counts instead. */
+    .crisis-map--split .crisis-map__counts {
+      display: none;
+    }
+
+    .crisis-map--split .crisis-map__legend li {
+      gap: 0.4rem;
+    }
+
+    .crisis-map__legend-count {
+      font-weight: 800;
+    }
+
+    .crisis-map__legend-count--critical {
+      color: var(--critical-text);
+    }
+
+    .crisis-map__legend-count--high {
+      color: var(--high-text);
+    }
+
+    /* The legend sits over the map, top left, in line with the cards above. */
+    .crisis-map--split .crisis-map__stage {
+      position: relative;
+    }
+
+    .crisis-map--split .crisis-map__legend {
+      position: absolute;
+      top: 1.25rem;
+      left: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+      z-index: 500;
+      margin: 0;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--fg);
+    }
+
+
+    /* The map runs the full width of the screen and down to the end of the section. */
+    :global(.block.crisis-block--split) {
+      padding-bottom: 0;
+      overflow-x: clip;
+    }
+
+    .crisis-map--split .crisis-map__frame {
+      margin-inline: calc(50% - 50vw);
+    }
+
+    .crisis-map--split .crisis-map__canvas {
+      height: clamp(28rem, 72vh, 42rem);
+      border: 0;
+      border-radius: 0;
+    }
+
     .place-drawer {
       inset: 0 0 0 auto;
-      width: 28rem;
+      width: 30rem;
       height: 100dvh;
       max-height: none;
-      padding: 2rem;
       border-radius: 0;
+    }
+
+    .place-drawer__head {
+      padding: 2rem 2rem 1.75rem;
+    }
+
+    .place-drawer__body {
+      padding: 1.75rem 2rem;
+    }
+
+    .place-drawer__actions {
+      padding: 1.1rem 2rem 1.4rem;
     }
   }
 </style>
 
 <style is:global>
+  /* The small Galápagos map in the corner of the crisis map. */
+  .map-inset {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    z-index: 800;
+    width: 8rem;
+    height: 6rem;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px -6px rgba(6, 18, 31, 0.45);
+    cursor: default;
+  }
+
+  .map-inset__canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-inset__label {
+    position: absolute;
+    top: 0.35rem;
+    left: 0.45rem;
+    z-index: 800;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(6, 18, 31, 0.78);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+
+  @media (min-width: 62rem) {
+    .map-inset {
+      bottom: 1.25rem;
+      left: max(1.25rem, calc((100vw - var(--wrap)) / 2));
+      width: 14rem;
+      height: 10rem;
+    }
+
+    .map-inset__label {
+      font-size: 0.78rem;
+    }
+  }
   .map-pin {
     display: block;
-    width: 1.1rem;
-    height: 1.1rem;
-    border: 3px solid #fff;
+    width: 0.85rem;
+    height: 0.85rem;
     border-radius: 50%;
     background: var(--tide);
-    box-shadow: 0 0 0 1px rgba(12, 27, 42, 0.35), 0 4px 10px rgba(12, 27, 42, 0.35);
   }
 
   .map-pin--critical {
@@ -496,23 +1202,67 @@ const mapData = {
   }
 
   .leaflet-marker-icon.map-marker .map-pin {
-    width: 1.4rem;
-    height: 1.4rem;
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .leaflet-marker-icon.map-marker--moderate .map-pin {
+    color: var(--tide);
+  }
+
+  /*
+   * Ripples: soft rings that grow out of the pin and fade. Critical places
+   * send two rings, one after the other; high-impact places one slower,
+   * fainter ring.
+   */
+  .leaflet-marker-icon.map-marker--critical .map-pin::before,
+  .leaflet-marker-icon.map-marker--critical .map-pin::after,
+  .leaflet-marker-icon.map-marker--high .map-pin::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: -1;
+    background: currentColor;
+    pointer-events: none;
+    animation: map-ripple 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
   }
 
   .leaflet-marker-icon.map-marker--critical .map-pin {
-    animation: map-pulse 2.2s infinite;
+    color: var(--coral);
   }
 
-  @keyframes map-pulse {
+  .leaflet-marker-icon.map-marker--critical .map-pin::after {
+    animation-delay: 1.4s;
+  }
+
+  .leaflet-marker-icon.map-marker--high .map-pin {
+    color: #e08a00;
+  }
+
+  .leaflet-marker-icon.map-marker--high .map-pin::before {
+    animation-duration: 3.6s;
+    --ripple-opacity: 0.3;
+    --ripple-scale: 2.6;
+  }
+
+  @keyframes map-ripple {
     0% {
-      box-shadow: 0 0 0 0 rgba(214, 59, 33, 0.55), 0 4px 10px rgba(12, 27, 42, 0.35);
-    }
-    70% {
-      box-shadow: 0 0 0 0.9rem rgba(214, 59, 33, 0), 0 4px 10px rgba(12, 27, 42, 0.35);
+      opacity: var(--ripple-opacity, 0.45);
+      transform: scale(1);
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(214, 59, 33, 0), 0 4px 10px rgba(12, 27, 42, 0.35);
+      opacity: 0;
+      transform: scale(var(--ripple-scale, 3.4));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaflet-marker-icon.map-marker .map-pin::before,
+    .leaflet-marker-icon.map-marker .map-pin::after {
+      animation: none;
+      opacity: 0;
     }
   }
 

@@ -17,11 +17,13 @@ No hay que tocar código: aparecen el marcador en el mapa, la tarjeta en la list
 
 ## La historia de un lugar
 
-Campos `story_es` y `story_en` de `locations`. Párrafos separados por una línea en blanco. Tres párrafos bastan: qué pasó, cómo está la gente ahora, qué estamos haciendo allí. Actualiza `updated_on`.
+Campos `story_es` y `story_en` de `locations`. Párrafos separados por una línea en blanco. Dos párrafos cortos bastan (unas 60–80 palabras en total): qué pasó y cómo está la gente ahora. El primero se muestra más grande. No repitas que buscamos contacto: ya lo dice la etiqueta de contacto. Actualiza `updated_on`.
 
 ## Necesidades
 
-Tabla `needs`: una fila por artículo, con `location_id`, `category`, `urgency`, `status` y `reported_by_*`.
+Tabla `needs`: una fila por artículo, con `location_id`, `category`, `icon`, `urgency`, `status` y `reported_by_*`.
+
+Cada necesidad lleva su propio `icon`, porque la portada las muestra todas juntas y dos no pueden compartir dibujo (un test lo comprueba). Iconos disponibles: `nappy`, `pad`, `medkit`, `soap`, `blanket`, `spray`, `onesie`, `deodorant`, `mattress`, `pill`, `toothbrush`, `bottle`, `can`, `pillow`, y también los de categoría (`health`, `clothing`, `water`, `food`…). Si falta uno, se dibuja en `src/components/Icon/Icon.astro`. Si `icon` va vacío se usa el de la categoría. La misma necesidad en dos lugares (mismo `item_en`) sale una sola vez en la portada, así que puede repetir icono.
 
 - `reported_by` es obligatorio en la práctica: di si lo cuenta un contacto propio o una fuente pública.
 - Cuando algo se cubre, cambia `status` a `partial` o `covered` en lugar de borrar la fila. Las `covered` dejan de mostrarse.
@@ -76,7 +78,7 @@ Tabla `collection_points`. Se añaden y se quitan a menudo:
 
 ## Cifras nacionales
 
-Tabla `figures`. Para una cifra nueva, añade la fila y pon su `id` en la lista `figures` del módulo `hero` o `situation` en `src/content/pages/home.yaml`. Si existe en el informe oficial, rellena `official_key` y se actualizará sola.
+Tabla `figures`. Para una cifra nueva, añade la fila y úsala en `src/content/pages/home.yaml`: en el módulo `situation`, en la lista `figures` (cada una con `id`, si hace falta una etiqueta más corta en `label` y, para destacarla en naranja, `highlight: true`); en el `hero`, como `pill`. La línea de fuentes de la sección se genera sola a partir de las cifras que muestra. Bajo las cifras, el módulo `situation` explica la situación en `points` (cada uno con `icon`, `title` y `text`) y cierra con `outlook`, el aviso de lo que viene, con su fuente. En el título de una sección (`heading`), una palabra entre asteriscos, como `Son *cientos*`, sale subrayada en coral; márcala igual en los dos idiomas. Si la cifra existe en el informe oficial, rellena `official_key` y se actualizará sola.
 
 ## Estimaciones de «lo que tu donación podría lograr»
 
