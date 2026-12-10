@@ -134,6 +134,30 @@ const translate = useTranslations(lang);
     font-weight: 700;
   }
 
+  /* Below 62rem the sticky donate bar is visible: the button shrinks to an icon and sits at its end, next to Donate. */
+  @media (max-width: 61.99rem) {
+    .floating-share {
+      right: var(--gutter);
+      bottom: calc(0.6rem + env(safe-area-inset-bottom));
+    }
+
+    .floating-share__button {
+      justify-content: center;
+      width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0;
+    }
+
+    .floating-share__button span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
   @keyframes floating-share-in {
     from {
       opacity: 0;

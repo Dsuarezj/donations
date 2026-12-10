@@ -44,6 +44,10 @@ const donate = { label: { en: translate("common.donate"), es: translate("common.
     flex: none;
   }
 
+  :global(body:has([data-floating-share]:not([hidden]))) .sticky-donate {
+    padding-right: calc(var(--gutter) + 3.25rem);
+  }
+
   @media (min-width: 62rem) {
     .sticky-donate {
       display: none;
