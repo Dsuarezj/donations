@@ -3,6 +3,7 @@ import ActionLink from "@components/ActionLink.astro";
 import Icon from "@components/Icon/Icon.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
 import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
@@ -14,75 +15,358 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
+const translate = useTranslations(lang);
 ---
 
 <Block module={module}>
   <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
-  <ol class="steps" role="list">
+
+  <ol class="journey" role="list" data-journey>
     {
       module.steps.map((step, index) => (
-        <li class="card">
-          <span class="steps__number" aria-hidden="true">
-            {index + 1}
+        <li class="journey__step" style={`--i: ${index}`}>
+          <span class="journey__marker" aria-hidden="true">
+            <Icon name={step.icon} />
           </span>
-          <Icon name={step.icon} class="steps__icon" />
-          <h3>{localize(step.title, lang)}</h3>
-          <p>{localize(step.text, lang)}</p>
+          <span class="journey__stem" aria-hidden="true" />
+          <span class="journey__dot" aria-hidden="true" />
+          <div class="journey__body">
+            <p class="journey__kicker journey__mask">
+              <span>{translate("common.step", { n: String(index + 1) })}</span>
+            </p>
+            <h3 class="journey__mask">
+              <span>{localize(step.title, lang)}</span>
+            </h3>
+            <p class="journey__text journey__mask">
+              <span>{localize(step.text, lang)}</span>
+            </p>
+          </div>
         </li>
       ))
     }
   </ol>
+
   {
     module.action && (
-      <div class="actions steps__action">
-        <ActionLink action={module.action} lang={lang} variant="text" />
+      <div class="actions journey__action">
+        <ActionLink action={module.action} lang={lang} variant="text-contrast" />
       </div>
     )
   }
 </Block>
 
 <style>
-  .steps {
+  /*
+   * The steps read as one journey: a circle per step joined by a dashed line,
+   * down the left on phones and tablets, and along one line on wider screens.
+   */
+  .journey {
+    --marker: 3.25rem;
+    --marker-bg: color-mix(in srgb, var(--foam) 80%, var(--bg));
+    --row-gap: 1.75rem;
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1rem;
-    counter-reset: step;
+    gap: var(--row-gap);
+    margin: 0;
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+    list-style: none;
   }
 
-  .steps li {
+  .journey__step {
     position: relative;
     display: grid;
-    align-content: start;
-    gap: 0.6rem;
-    padding: 1.5rem 1.4rem 1.6rem;
+    grid-template-columns: var(--marker) minmax(0, 1fr);
+    column-gap: 1rem;
   }
 
-  .steps__number {
+  /* The line to the next step. */
+  .journey__step:not(:last-child)::after {
+    content: "";
     position: absolute;
-    top: 1rem;
-    right: 1.2rem;
-    font-family: var(--font-display);
-    font-size: var(--step-3);
-    font-weight: 600;
-    line-height: 1;
-    color: var(--line);
+    top: calc(var(--marker) + 0.4rem);
+    bottom: calc(-1 * var(--row-gap) + 0.4rem);
+    left: calc(var(--marker) / 2 - 1px);
+    border-left: 2px dashed var(--marker-bg);
   }
 
-  .steps :global(.steps__icon) {
-    width: 2.2rem;
-    height: 2.2rem;
-    color: var(--accent);
+  .journey__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    bottom: calc(-1 * var(--row-gap) + 0.35rem);
+    left: calc(var(--marker) / 2 - 0.3rem);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid var(--marker-bg);
+    border-bottom: 2px solid var(--marker-bg);
+    transform: rotate(45deg);
+  }
+
+  .journey__marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--marker);
+    height: var(--marker);
+    border-radius: 50%;
+    background: var(--marker-bg);
+    color: var(--ocean);
+  }
+
+  .journey__marker :global(svg) {
+    width: 46%;
+    height: 46%;
+  }
+
+  /* Only the wide timeline uses stems and dots. */
+  .journey__stem,
+  .journey__dot {
+    display: none;
+  }
+
+  .journey__body {
+    padding-top: 0.2rem;
+  }
+
+  .journey__mask > span {
+    display: block;
+  }
+
+  .journey__kicker {
+    margin: 0;
+    font-size: calc(var(--step--1) * 0.9);
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: uppercase;
+    color: var(--fg);
   }
 
   h3 {
+    margin: 0.2rem 0 0.4rem;
     font-size: var(--step-1);
+    line-height: 1.25;
   }
 
-  p {
+  .journey__text {
+    margin: 0;
+    line-height: 1.55;
     color: var(--fg-muted);
   }
 
-  .steps__action {
-    margin-top: 1.75rem;
+  .journey__action {
+    margin-top: 2rem;
+  }
+
+  /*
+   * Wide screens: all four steps on one screen, along one hairline. Steps 1
+   * and 3 sit above the line and steps 2 and 4 below it, each joined to the
+   * line by a thin stem and a dot. The last column is wider so step 4's text
+   * has room.
+   */
+  @media (min-width: 62rem) {
+    .journey {
+      --marker: 3.75rem;
+      --half: 13rem;
+      --draw: 2.4s;
+
+      position: relative;
+      grid-template-columns: 1fr 1fr 1fr 1.5fr;
+      gap: 0;
+      height: calc(2 * var(--half));
+      padding: 0;
+      background: none;
+      border-radius: 0;
+    }
+
+    /* The line, from the first stem to the end. */
+    .journey::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: calc(var(--marker) / 2);
+      right: 0;
+      height: 1px;
+      background: var(--marker-bg);
+      transform-origin: left center;
+    }
+
+    .journey__step {
+      display: block;
+      height: 100%;
+    }
+
+    .journey__step:not(:last-child)::before,
+    .journey__step:not(:last-child)::after {
+      content: none;
+    }
+
+    .journey__marker,
+    .journey__stem,
+    .journey__dot,
+    .journey__body {
+      position: absolute;
+    }
+
+    .journey__marker {
+      left: 0;
+    }
+
+    .journey__marker :global(svg) {
+      width: 44%;
+      height: 44%;
+      stroke-width: 1.25;
+    }
+
+    .journey__stem {
+      display: block;
+      left: calc(var(--marker) / 2);
+      width: 1px;
+      height: calc(var(--half) - var(--marker));
+      background: var(--marker-bg);
+    }
+
+    .journey__dot {
+      display: block;
+      top: calc(50% - 0.3rem);
+      left: calc(var(--marker) / 2 - 0.3rem + 0.5px);
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--marker-bg);
+    }
+
+    /* Text sits beside the circle and may run over the next column, whose step is on the other side of the line. */
+    .journey__body {
+      left: calc(var(--marker) + 1.1rem);
+      width: min(24rem, calc(200% - var(--marker) - 2rem));
+      padding: 0;
+    }
+
+    .journey__step:last-child .journey__body {
+      width: calc(100% - var(--marker) - 1.1rem);
+    }
+
+    .journey__step:nth-child(odd) .journey__marker,
+    .journey__step:nth-child(odd) .journey__body {
+      top: 0;
+    }
+
+    .journey__step:nth-child(odd) .journey__stem {
+      top: var(--marker);
+      transform-origin: bottom;
+    }
+
+    .journey__step:nth-child(even) .journey__marker,
+    .journey__step:nth-child(even) .journey__body {
+      bottom: 0;
+    }
+
+    .journey__step:nth-child(even) .journey__stem {
+      top: 50%;
+      transform-origin: top;
+    }
+
+    h3 {
+      font-weight: 500;
+    }
+
+    .journey__action {
+      margin-top: 2.5rem;
+    }
+
+    /*
+     * The animation plays once the script marks the list as ready and then
+     * playing. The hidden state has no transition, so it applies at once; the
+     * transitions live on the playing state, so only the reveal is animated.
+     * Each step starts when the line reaches it.
+     */
+    .journey[data-animate]::before {
+      transform: scaleX(0);
+    }
+
+    .journey[data-animate] .journey__stem {
+      transform: scaleY(0);
+    }
+
+    .journey[data-animate] .journey__dot,
+    .journey[data-animate] .journey__marker {
+      transform: scale(0);
+    }
+
+    .journey[data-animate] .journey__mask {
+      overflow: hidden;
+    }
+
+    .journey[data-animate] .journey__mask > span {
+      opacity: 0;
+      transform: translateY(110%);
+    }
+
+    .journey[data-animate].is-playing .journey__step {
+      --start: calc(var(--i, 0) * var(--draw) / 4.5);
+    }
+
+    .journey[data-animate].is-playing::before {
+      transform: none;
+      transition: transform var(--draw) cubic-bezier(0.45, 0, 0.25, 1);
+    }
+
+    .journey[data-animate].is-playing .journey__dot {
+      transform: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) var(--start);
+    }
+
+    .journey[data-animate].is-playing .journey__stem {
+      transform: none;
+      transition: transform 0.45s ease-out calc(var(--start) + 0.15s);
+    }
+
+    .journey[data-animate].is-playing .journey__marker {
+      transform: none;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--start) + 0.45s);
+    }
+
+    .journey[data-animate].is-playing .journey__mask > span {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--start) + 0.55s + var(--lag, 0s));
+    }
+
+    .journey__step h3 {
+      --lag: 0.1s;
+    }
+
+    .journey__step .journey__text {
+      --lag: 0.2s;
+    }
   }
 </style>
+
+<script>
+  // Plays the timeline once, on its own, when it first comes into view. Without
+  // JavaScript, below 62rem, or for people who prefer less motion, the steps
+  // are simply shown.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wide = window.matchMedia("(min-width: 62rem)");
+
+  for (const list of document.querySelectorAll<HTMLElement>("[data-journey]")) {
+    if (reduceMotion || !wide.matches || !("IntersectionObserver" in window)) continue;
+
+    list.setAttribute("data-animate", "");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          list.classList.add("is-playing");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(list);
+  }
+</script>

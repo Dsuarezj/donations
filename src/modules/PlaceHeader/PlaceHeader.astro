@@ -4,12 +4,14 @@ import Icon from "@components/Icon/Icon.astro";
 import Photo from "@components/Photo/Photo.astro";
 import ContactBadge from "@components/Place/ContactBadge.astro";
 import PlaceFigures from "@components/Place/PlaceFigures.astro";
+import PlaceMeta from "@components/Place/PlaceMeta.astro";
+import SeverityBadge from "@components/Place/SeverityBadge.astro";
+import FloatingShare from "@components/Share/FloatingShare.astro";
 import { pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getPageHref, PLACES_PAGE_ID } from "@services/links";
-import { formatDate } from "@utils/format";
 
 interface Props {
   module: ModuleOf<"place-header">;
@@ -21,7 +23,7 @@ const { lang, place } = context;
 if (!place) {
   throw new Error('The "place-header" module only works on pages with template "place".');
 }
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
 ---
 
@@ -36,31 +38,34 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
   <div class="wrap place-header__content">
     <a class="place-header__back" href={placesHref}>
       <Icon name="arrow-left" />
-      {t("place.all")}
+      {translate("place.all")}
     </a>
     <div class="place-header__chips">
-      <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
+      <SeverityBadge severity={place.severity} lang={lang} />
       <ContactBadge confirmed={place.field_contact} lang={lang} />
     </div>
     <h1>{pick(place, "name", lang)}</h1>
-    <p class="place-header__region">
-      {pick(place, "region", lang)}
-      {place.event_date && ` · ${t("place.since", { date: formatDate(place.event_date, lang) })}`}
-    </p>
+    <PlaceMeta place={place} lang={lang} />
     <p class="place-header__headline">{pick(place, "headline", lang)}</p>
-    <PlaceFigures place={place} lang={lang} />
-    <div class="actions">
-      <ActionLink action={module.primary} lang={lang} large primary />
+    <PlaceFigures place={place} lang={lang} compact cards pulse />
+    <div class="place-header__action">
+      <ActionLink action={module.primary} lang={lang} large block primary />
     </div>
   </div>
   {place.image_credit && <p class="place-header__credit">{place.image_credit}</p>}
 </section>
 
+<FloatingShare lang={lang} text={`${pick(place, "name", lang)}: ${pick(place, "headline", lang)}`} after="[data-module='place-header']" />
+
 <style>
   .place-header {
+    /* White icons on navy for the figure cards. */
+    --figure-icon: var(--white);
+    --figure-icon-bg: color-mix(in srgb, var(--white) 10%, transparent);
+    --number: var(--white);
     position: relative;
-    padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4.5rem);
-    background: linear-gradient(160deg, var(--ocean), var(--ink) 75%);
+    padding-block: 1rem clamp(2.25rem, 6vw, 4rem);
+    background: var(--ink);
     color: var(--fg);
     isolation: isolate;
   }
@@ -81,19 +86,19 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(8, 19, 30, 0.72), rgba(8, 19, 30, 0.9));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 78%, transparent), color-mix(in srgb, var(--ink) 95%, transparent) 60%);
   }
 
   .place-header__content {
     display: grid;
     justify-items: start;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .place-header__content > :global(.place-figures) {
     width: 100%;
     max-width: 48rem;
-    margin-block: 0.75rem;
+    margin-top: 0.5rem;
   }
 
   .place-header__back {
@@ -122,25 +127,26 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     gap: 0.5rem;
   }
 
-  .place-header__chips :global(.chip:not(.chip--critical):not(.chip--high):not(.chip--moderate):not(.chip--ok)) {
-    background: rgba(255, 255, 255, 0.14);
+  .place-header__chips :global(.chip:not(.chip--ok)) {
+    background: color-mix(in srgb, var(--white) 10%, transparent);
+    color: var(--white);
   }
 
   h1 {
     font-size: var(--step-4);
-  }
-
-  .place-header__region {
-    margin-top: -0.6rem;
-    font-weight: 600;
-    color: var(--fg-muted);
+    line-height: 1;
   }
 
   .place-header__headline {
     max-width: 40rem;
-    font-size: var(--step-2);
     font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 1vw, 2.05rem);
     line-height: 1.25;
+  }
+
+  .place-header__action {
+    width: 100%;
+    margin-top: 0.5rem;
   }
 
   .place-header__credit {
@@ -148,6 +154,16 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     right: var(--gutter);
     bottom: 0.5rem;
     font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.65);
+    color: color-mix(in srgb, var(--white) 65%, transparent);
+  }
+
+  @media (min-width: 48rem) {
+    .place-header__action {
+      width: auto;
+    }
+
+    .place-header__content :global(.place-figures dl) {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 </style>

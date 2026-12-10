@@ -12,7 +12,9 @@ async function listFiles(directory: string, root = directory): Promise<string[]>
   const nested = await Promise.all(
     entries.map((entry) => {
       const fullPath = path.join(directory, entry.name);
-      return entry.isDirectory() ? listFiles(fullPath, root) : [path.relative(root, fullPath).split(path.sep).join("/")];
+      return entry.isDirectory()
+        ? listFiles(fullPath, root)
+        : [path.relative(root, fullPath).split(path.sep).join("/")];
     })
   );
   return nested.flat().sort();

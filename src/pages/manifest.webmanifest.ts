@@ -1,6 +1,6 @@
-import type { APIRoute } from "astro";
 import { site } from "@config/site";
 import { withBase } from "@i18n/paths";
+import type { APIRoute } from "astro";
 
 export const GET: APIRoute = () =>
   new Response(

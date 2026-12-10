@@ -17,7 +17,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--step-0);
   line-height: 1.6;
-  color: #17222d;
+  color: var(--text);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
@@ -131,18 +131,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: var(--step--1);
+  font-size: calc(var(--step--1) * 0.9);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 1.75rem;
-  height: 2px;
-  background: currentColor;
 }
 
 .section-head {
@@ -160,6 +153,11 @@ button {
   font-size: var(--step-1);
   line-height: 1.45;
   color: var(--fg-muted);
+}
+
+.section-head .eyebrow {
+  font-size: calc(var(--step--1) * 0.9);
+  line-height: 1.3;
 }
 
 .prose {
@@ -205,8 +203,7 @@ button {
 
 .btn--donate {
   background: var(--coral);
-  color: #fff;
-  box-shadow: 0 10px 24px -10px rgba(217, 63, 36, 0.75);
+  color: var(--white);
 }
 
 .btn--donate:hover {
@@ -215,13 +212,22 @@ button {
 
 .btn--solid {
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
 }
 
 [data-theme="ink"] .btn--solid,
 [data-theme="ocean"] .btn--solid {
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
+}
+
+.btn--light {
+  background: var(--white);
+  color: var(--coral-deep);
+}
+
+.btn--light:hover {
+  background: var(--sand);
 }
 
 .btn--ghost {
@@ -236,8 +242,20 @@ button {
   font-size: var(--step-1);
 }
 
+.btn--small {
+  min-height: 2.75rem;
+  padding: 0.45rem 1.15rem;
+  font-size: var(--step--1);
+}
+
 .btn--block {
   width: 100%;
+}
+
+@media (max-width: 47.99rem) {
+  .btn--large {
+    min-height: 3.4rem;
+  }
 }
 
 .actions {
@@ -255,6 +273,11 @@ button {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+
+.text-link--contrast {
+  color: var(--fg);
+  text-decoration-color: var(--sun);
 }
 
 .text-link svg {
@@ -277,29 +300,47 @@ button {
   font-size: var(--step--1);
   font-weight: 700;
   line-height: 1.3;
-  background: rgba(12, 27, 42, 0.07);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
   color: inherit;
 }
 
 .chip--critical {
-  background: #fde3dc;
-  color: #8f2410;
+  background: var(--chip-critical-bg);
+  color: var(--chip-critical-fg);
 }
 
 .chip--high {
-  background: #ffedc2;
-  color: #6b4300;
+  background: var(--chip-high-bg);
+  color: var(--chip-high-fg);
 }
 
 .chip--medium,
 .chip--moderate {
-  background: #e1eef2;
-  color: #0f4960;
+  background: var(--chip-medium-bg);
+  color: var(--chip-medium-fg);
 }
 
 .chip--ok {
-  background: #dcf1e6;
-  color: #17573b;
+  background: var(--chip-ok-bg);
+  color: var(--chip-ok-fg);
+}
+
+.severity-dot {
+  --severity-color: var(--severity-moderate);
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--severity-color);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-color) 25%, transparent);
+}
+
+.severity-dot--critical {
+  --severity-color: var(--severity-critical);
+}
+
+.severity-dot--high {
+  --severity-color: var(--severity-high);
 }
 
 .fine-print {

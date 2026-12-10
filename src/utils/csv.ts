@@ -58,9 +58,12 @@ export function csvToRecords(text: string): Record<string, string>[] {
 }
 
 export function toCsv(records: Record<string, unknown>[], columns: string[]): string {
-  const escape = (value: unknown) => {
+  const toCell = (value: unknown) => {
     const cell = Array.isArray(value) ? value.join(", ") : value === undefined || value === null ? "" : String(value);
     return /[",\n\r]/.test(cell) ? `"${cell.replace(/"/g, '""')}"` : cell;
   };
-  return [columns.join(","), ...records.map((record) => columns.map((column) => escape(record[column])).join(","))].join("\n");
+  return [
+    columns.join(","),
+    ...records.map((record) => columns.map((column) => toCell(record[column])).join(","))
+  ].join("\n");
 }

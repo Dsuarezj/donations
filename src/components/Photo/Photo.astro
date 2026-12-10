@@ -58,9 +58,9 @@ const local = src && !isRemote ? findLocalPhoto(src) : undefined;
     text-align: center;
     font-size: var(--step--1);
     font-weight: 600;
-    color: var(--fg-muted, #505c68);
+    color: var(--fg-muted, var(--text-muted));
     background:
-      repeating-linear-gradient(135deg, transparent 0 14px, rgba(28, 110, 140, 0.07) 14px 15px),
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--tide) 7%, transparent) 14px 15px),
       linear-gradient(160deg, var(--foam), var(--sand-deep));
   }
 

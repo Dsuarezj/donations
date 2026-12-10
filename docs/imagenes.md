@@ -16,8 +16,9 @@ Siete fotos de **UNICEF Ecuador**, del álbum «Inundaciones en Esmeraldas» en 
 | `esmeraldas-pianguapi-cruce.jpg` | 55604483493 | Imagen al compartir, galería |
 | `esmeraldas-pianguapi-casa.jpg` | 55604483083 | Ficha de Atacames y Esmeraldas, galería |
 | `esmeraldas-pianguapi-calle.jpg` | 55604356761 | Portada, galería |
+| `esmeraldas-pianguapi-calle-movil.jpg` | 55604356761 | Portada en móvil: recorte 4:3 de la anterior (x 700–2000, y 250–1225) centrado en la casa y el agua |
 | `esmeraldas-pianguapi-solar.jpg` | 55603339937 | Galería |
-| `esmeraldas-pianguapi-reflejo.jpg` | 55604483558 | Cierre de la portada, galería |
+| `esmeraldas-pianguapi-reflejo.jpg` | 55604483558 | Galería |
 | `esmeraldas-pianguapi-charco.jpg` | 55604356861 | Galería |
 | `esmeraldas-pianguapi-agua.jpg` | 55604356706 | Fondo de «Por qué cada mes» |
 

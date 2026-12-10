@@ -1,13 +1,16 @@
 ---
+import { getImage } from "astro:assets";
 import ActionLink from "@components/ActionLink.astro";
-import Photo from "@components/Photo/Photo.astro";
-import { localize } from "@i18n/localize";
+import FloatingShare from "@components/Share/FloatingShare.astro";
+import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getFigures } from "@services/content";
+import { findLocalPhoto } from "@services/photos";
 import { formatDate, formatNumber } from "@utils/format";
 import { emphasize } from "@utils/text";
+import type { ImageMetadata } from "astro";
 
 interface Props {
   module: ModuleOf<"hero">;
@@ -16,67 +19,75 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
-const figures = await getFigures(module.figures);
-const sources = [...new Map(figures.map((figure) => [figure.source_url, { name: figure.source_name, url: figure.source_url, date: figure.as_of }])).values()];
+const translate = useTranslations(lang);
+const [pill] = module.pill ? await getFigures([module.pill]) : [];
+
+const MOBILE_QUERY = "(max-width: 47.99rem)";
+
+async function responsive(photo: ImageMetadata, widths: number[]) {
+  const usable = [...new Set(widths.filter((width) => width < photo.width).concat(photo.width))];
+  return getImage({ src: photo, widths: usable, sizes: "100vw", format: "webp" });
+}
+
+const desktopPhoto = module.image ? findLocalPhoto(module.image) : undefined;
+const mobilePhoto = module.mobileImage ? findLocalPhoto(module.mobileImage) : desktopPhoto;
+const desktopImage = desktopPhoto ? await responsive(desktopPhoto, [960, 1440, 1920, 2400]) : undefined;
+const mobileImage = mobilePhoto ? await responsive(mobilePhoto, [480, 750, 1080]) : undefined;
 ---
 
-<section id={module.anchor} class="hero" data-theme="ink" data-module="hero">
+<section id={module.anchor} class="hero" data-theme="ink" data-module="hero" data-hero>
   {
-    module.image && (
-      <div class="hero__media">
-        <Photo src={module.image} alt={localize(module.imageAlt, lang)} widths={[640, 960, 1440, 1920, 2400]} sizes="100vw" eager />
-      </div>
+    desktopImage && desktopPhoto && (
+      <figure class="hero__media">
+        <picture>
+          {mobileImage && <source media={MOBILE_QUERY} srcset={mobileImage.srcSet.attribute} sizes="100vw" type="image/webp" />}
+          <img
+            src={desktopImage.src}
+            srcset={desktopImage.srcSet.attribute}
+            sizes="100vw"
+            width={desktopPhoto.width}
+            height={desktopPhoto.height}
+            alt={localize(module.imageAlt, lang) ?? ""}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        {module.credit && <figcaption class="hero__credit">{module.credit}</figcaption>}
+      </figure>
     )
   }
   <div class="wrap hero__content">
     <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span>{localize(module.eyebrow, lang)}</p>
+    {
+      pill && (
+        <a class="hero__pill" href="#situation">
+          <strong>{formatNumber(pill.value, lang)}</strong> {localize(module.pillLabel, lang) || pick(pill, "label", lang)}
+          <span class="visually-hidden">
+            ({pick(pill, "label", lang)}. {translate("common.source")}: {pill.source_name}, {translate("common.asOf", { date: formatDate(pill.as_of, lang, "short") })})
+          </span>
+        </a>
+      )
+    }
     <h1 set:html={emphasize(localize(module.title, lang))} />
     <p class="hero__lead">{localize(module.lead, lang)}</p>
-    <div class="actions">
+    <div class="hero__actions">
       <ActionLink action={module.primary} lang={lang} large primary />
-      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text-contrast" />}
     </div>
-    {module.note && <p class="hero__note">{localize(module.note, lang)}</p>}
   </div>
-
-  {
-    (figures.length > 0 || module.credit) && (
-      <div class="hero__figures">
-        <div class="wrap">
-          {figures.length > 0 && (
-            <dl>
-              {figures.map((figure) => (
-                <div>
-                  <dt>{formatNumber(figure.value, lang)}</dt>
-                  <dd>{figure[`label_${lang}`] ?? figure.label_en}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          <p class="hero__sources">
-            {sources.map((source) => (
-              <a href={source.url} target="_blank" rel="noopener">
-                {source.name}, {t("common.asOf", { date: formatDate(source.date, lang, "short") })}
-                <span class="visually-hidden">{t("a11y.newTab")}</span>
-              </a>
-            ))}
-            {module.credit && <span>{module.credit}</span>}
-          </p>
-        </div>
-      </div>
-    )
-  }
 </section>
+
+<FloatingShare lang={lang} text={translate("share.text")} after="[data-hero]" />
 
 <style>
   .hero {
     position: relative;
     display: grid;
-    grid-template-rows: 1fr auto;
-    min-height: min(100svh - var(--header-height), 58rem);
-    color: #fff;
-    background: linear-gradient(160deg, var(--ocean), var(--ink) 70%);
+    align-items: center;
+    min-height: min(85svh, 54rem);
+    background: var(--ink);
+    color: var(--white);
     isolation: isolate;
   }
 
@@ -84,29 +95,54 @@ const sources = [...new Map(figures.map((figure) => [figure.source_url, { name: 
     position: absolute;
     inset: 0;
     z-index: -1;
+    margin: 0;
   }
 
-  .hero__media :global(img) {
+  .hero__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 60%;
+    object-position: 50% 55%;
   }
 
+  /* Darken only the side the text sits on; the rest of the photo stays bright. */
   .hero__media::after {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(180deg, rgba(8, 19, 30, 0.55) 0%, rgba(8, 19, 30, 0.35) 30%, rgba(8, 19, 30, 0.82) 72%, rgba(8, 19, 30, 0.96) 100%),
-      linear-gradient(90deg, rgba(8, 19, 30, 0.6), transparent 70%);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ink) 90%, transparent) 0%,
+      color-mix(in srgb, var(--ink) 86%, transparent) 40%,
+      color-mix(in srgb, var(--ink) 55%, transparent) 55%,
+      transparent 72%
+    );
+  }
+
+  .hero__credit {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 1;
+    max-width: calc(100% - 1rem);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ink) 78%, transparent);
+    color: var(--white);
+    font-size: 0.7rem;
+    line-height: 1.4;
   }
 
   .hero__content {
     display: grid;
-    align-content: end;
-    gap: 1.15rem;
-    padding-block: clamp(3rem, 9vw, 6rem) clamp(1.75rem, 4vw, 2.75rem);
+    justify-items: start;
+    align-content: center;
+    gap: 1.1rem;
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .hero__content > * {
+    max-width: 34rem;
   }
 
   .hero__eyebrow {
@@ -124,122 +160,117 @@ const sources = [...new Map(figures.map((figure) => [figure.source_url, { name: 
     width: 0.65rem;
     height: 0.65rem;
     border-radius: 50%;
-    background: #ff5a3c;
-    box-shadow: 0 0 0 0 rgba(255, 90, 60, 0.7);
+    background: var(--severity-critical);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--severity-critical) 70%, transparent);
     animation: hero-pulse 2s infinite;
   }
 
   @keyframes hero-pulse {
     70% {
-      box-shadow: 0 0 0 0.7rem rgba(255, 90, 60, 0);
+      box-shadow: 0 0 0 0.7rem transparent;
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(255, 90, 60, 0);
+      box-shadow: 0 0 0 0 transparent;
     }
   }
 
+  .hero__pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--white) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 55%, transparent);
+    color: var(--white);
+    font-size: var(--step--1);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .hero__pill strong {
+    color: var(--severity-critical);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__pill:hover {
+    border-color: var(--severity-critical);
+  }
+
   h1 {
-    max-width: 17ch;
+    max-width: 15ch;
     font-size: var(--step-4);
-    line-height: 1.02;
+    line-height: 1.04;
   }
 
   h1 :global(em) {
     font-style: italic;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--sun);
   }
 
   .hero__lead {
-    max-width: 38rem;
-    font-size: var(--step-1);
-    line-height: 1.45;
-    color: #e9eef2;
+    font-size: var(--step-0);
+    line-height: 1.5;
+    color: var(--fg);
   }
 
-  .hero .actions {
-    margin-top: 0.4rem;
-  }
-
-  .hero__note {
-    max-width: 36rem;
-    font-size: var(--step--1);
-    color: #c9d4dc;
-  }
-
-  .hero__figures {
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(8, 19, 30, 0.6);
-    backdrop-filter: blur(6px);
-  }
-
-  .hero__figures .wrap {
-    display: grid;
-    gap: 0.9rem;
-    padding-block: 1.1rem 1rem;
-  }
-
-  .hero__figures dl {
-    display: grid;
-    gap: 0.7rem 2rem;
-  }
-
-  .hero__figures dl div {
-    display: grid;
-    grid-template-columns: 7.2rem 1fr;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .hero__figures dt {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 600;
-    line-height: 1;
-    color: var(--sun);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .hero__figures dd {
-    font-size: 0.92rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  .hero__sources {
+  .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.15rem 1rem;
-    font-size: 0.72rem;
-    color: #aebbc5;
-  }
-
-  .hero__sources a {
-    color: inherit;
-  }
-
-  @media (min-width: 48rem) {
-    .hero__figures dl {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .hero__figures dl div {
-      grid-template-columns: 1fr;
-      gap: 0.3rem;
-    }
-
-    .hero__figures dt {
-      font-size: var(--step-3);
-    }
-
-    .hero__sources span {
-      margin-left: auto;
-    }
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 0.35rem;
   }
 
   @media (max-width: 47.99rem) {
-    .hero__media :global(img) {
-      object-position: 30% 60%;
+    .hero {
+      display: block;
+      min-height: 0;
+    }
+
+    .hero__media {
+      position: relative;
+      z-index: 0;
+      height: 40svh;
+      min-height: 13rem;
+    }
+
+    .hero__media img {
+      object-position: 45% 40%;
+    }
+
+    .hero__media::after {
+      content: none;
+    }
+
+    .hero__content {
+      gap: 0.6rem;
+      padding-block: 0.8rem 1.75rem;
+    }
+
+    /* The lead already says how many families were hit; on phones the pill would push Donate below the fold. */
+    .hero__pill {
+      display: none;
+    }
+
+    h1 {
+      max-width: none;
+      font-size: clamp(2rem, 8vw, 2.5rem);
+      line-height: 1.1;
+    }
+
+    .hero__actions {
+      margin-top: 0.2rem;
+    }
+
+    .hero__credit {
+      right: 0.35rem;
+      bottom: 0.35rem;
+      max-width: calc(100% - 0.7rem);
+      padding: 0.1rem 0.35rem;
+      font-size: 0.6rem;
+      letter-spacing: -0.005em;
     }
   }
 </style>

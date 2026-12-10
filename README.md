@@ -31,9 +31,8 @@ Abre <http://localhost:4321/>. La raíz redirige a `/es/` o `/en/` según el idi
 
 ## Antes de lanzar
 
-1. Pon el enlace real de WhyDonate en `src/data/campaign.json` (`donate_url`). Hoy es un marcador de posición.
-2. Revisa las estimaciones de `src/data/estimates.json`: son precios aproximados, no recibos.
-3. Lee la lista completa en [docs/pendientes.md](docs/pendientes.md).
+1. Revisa las estimaciones de `src/data/estimates.json`: son precios aproximados, no recibos.
+2. Lee la lista completa en [docs/pendientes.md](docs/pendientes.md).
 
 ## Despliegue
 

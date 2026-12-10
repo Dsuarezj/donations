@@ -16,57 +16,120 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
 <Block module={module}>
   <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
-  <ul class="help-ways" role="list">
+  <ol class="help-ways" role="list">
     {
       module.ways.map((way, index) => (
-        <li class:list={["card", index === 0 && "help-ways__main"]}>
-          <Icon name={way.icon} />
+        <li class:list={["help-ways__way", index === 0 && "help-ways__way--main"]}>
+          <span class="help-ways__icon">
+            <Icon name={way.icon} />
+          </span>
           <h3>{localize(way.title, lang)}</h3>
           <p>{localize(way.text, lang)}</p>
-          {way.action && <ActionLink action={way.action} lang={lang} variant={index === 0 ? undefined : "text"} />}
-          {way.share && <Share lang={lang} text={t("share.text")} />}
+          <div class="help-ways__cta">
+            {way.action && <ActionLink action={way.action} lang={lang} variant={index === 0 ? "light" : "ghost"} block />}
+            {way.share && <Share lang={lang} text={translate("share.text")} compact />}
+          </div>
         </li>
       ))
     }
-  </ul>
+  </ol>
 </Block>
 
 <style>
   .help-ways {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .help-ways li {
+  .help-ways__way {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1.75rem 1.6rem 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+
+  .help-ways__way--main {
+    border-color: transparent;
+    background: var(--coral);
+    color: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .help-ways__icon {
     display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: 0.75rem;
-    padding: 1.6rem 1.5rem;
-  }
-
-  .help-ways__main {
-    border-color: var(--coral);
-    border-width: 2px;
-  }
-
-  .help-ways li > :global(svg) {
-    width: 2.1rem;
-    height: 2.1rem;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.35rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
     color: var(--accent);
+  }
+
+  .help-ways__way--main .help-ways__icon {
+    background: color-mix(in srgb, var(--white) 18%, transparent);
+    color: var(--white);
+  }
+
+  .help-ways__icon :global(svg) {
+    width: 1.6rem;
+    height: 1.6rem;
   }
 
   h3 {
     font-size: var(--step-2);
+    line-height: 1.15;
   }
 
   p {
     color: var(--fg-muted);
+  }
+
+  .help-ways__way--main p {
+    color: color-mix(in srgb, var(--white) 90%, transparent);
+  }
+
+  .help-ways__cta {
+    align-self: stretch;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .help-ways__way {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 0.6rem 0.85rem;
+      padding: 1.25rem;
+    }
+
+    .help-ways__icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin: 0;
+    }
+
+    .help-ways__way > p,
+    .help-ways__cta {
+      grid-column: 1 / -1;
+    }
+
+    .help-ways__cta {
+      padding-top: 0.25rem;
+    }
   }
 </style>

@@ -1,10 +1,12 @@
 ---
 import ActionLink from "@components/ActionLink.astro";
 import Icon from "@components/Icon/Icon.astro";
-import Photo from "@components/Photo/Photo.astro";
-import { localize, paragraphs } from "@i18n/localize";
+import { localize, pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
+import { getRows } from "@services/content";
+import { formatMoney } from "@utils/format";
 
 interface Props {
   module: ModuleOf<"recurring">;
@@ -13,118 +15,496 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
+const translate = useTranslations(lang);
+
+const from = localize(module.flow.from, lang);
+const to = localize(module.flow.to, lang);
+const icons = module.flow.icons;
+
+const estimates = module.levels ? await getRows("estimates") : [];
+const levels = (module.levels?.items ?? []).flatMap((item) => {
+  const estimate = estimates.find((row) => row.id === item.id);
+  return estimate ? [{ estimate, icon: item.icon ?? estimate.category, outcome: localize(item.outcome, lang) }] : [];
+});
 ---
 
-<section id={module.anchor} class="block recurring" data-theme="ocean" data-module="recurring">
-  {
-    module.image && (
-      <div class="recurring__media" aria-hidden="true">
-        <Photo src={module.image} alt="" sizes="100vw" />
-      </div>
-    )
-  }
-  <div class="wrap recurring__grid">
-    <div class="recurring__text">
+<section id={module.anchor} class="block recurring" data-theme="ink" data-module="recurring">
+  <div class="wrap recurring__layout">
+    <header class="recurring__head">
       {module.eyebrow && <p class="eyebrow">{localize(module.eyebrow, lang)}</p>}
       <h2>{localize(module.heading, lang)}</h2>
-      <div class="prose">
-        {paragraphs(localize(module.body, lang)).map((paragraph) => <p>{paragraph}</p>)}
+      <p class="recurring__lead">{localize(module.lead, lang)}</p>
+    </header>
+
+    <!-- Supplies leave the donor and keep arriving, one after another, at a steady beat. -->
+    <figure class="flow" role="img" aria-label={`${from} → ${to}`} style={`--n: ${icons.length}`}>
+      <div class="flow__end">
+        <span class="flow__badge flow__badge--from"><Icon name="heart" /></span>
+        <span class="flow__label" aria-hidden="true">{from}</span>
       </div>
-      <div class="actions">
-        <ActionLink action={module.action} lang={lang} large />
-        {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+      <div class="flow__track" aria-hidden="true">
+        <span class="flow__line"></span>
+        {
+          icons.map((icon, index) => (
+            <span class="flow__item" style={`--i: ${index}`}>
+              <Icon name={icon} />
+            </span>
+          ))
+        }
       </div>
-    </div>
-    <ul role="list" class="recurring__points">
+      <div class="flow__end">
+        <span class="flow__badge flow__badge--to"><Icon name="home" /></span>
+        <span class="flow__label" aria-hidden="true">{to}</span>
+      </div>
+    </figure>
+
+    {
+      module.levels && levels.length > 0 && (
+        <div class="recurring__levels">
+          <h3>{localize(module.levels.heading, lang)}</h3>
+          <ul role="list">
+            {levels.map(({ estimate, icon, outcome }) => (
+              <li>
+                <span class="recurring__icon">
+                  <Icon name={icon} />
+                </span>
+                <p class="recurring__outcome">{outcome}</p>
+                <p class="recurring__detail">{pick(estimate, "text", lang)}</p>
+                <p class="recurring__amount">
+                  {formatMoney(estimate.amount, estimate.currency, lang)} {translate("recurring.perMonth")}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p class="fine-print">
+            <strong>{translate("giving.disclaimerLabel")}:</strong>
+            {localize(module.levels.disclaimer, lang)}
+          </p>
+        </div>
+      )
+    }
+
+    <div class="recurring__cta">
+      <ActionLink action={module.action} lang={lang} large />
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text" />}
       {
-        module.points.map((point) => (
-          <li>
-            <Icon name={point.icon} />
-            <div>
-              <h3>{localize(point.title, lang)}</h3>
-              <p>{localize(point.text, lang)}</p>
-            </div>
-          </li>
-        ))
+        module.reassurance && (
+          <p class="recurring__reassurance">
+            <Icon name="clock" />
+            {localize(module.reassurance, lang)}
+          </p>
+        )
       }
-    </ul>
+    </div>
   </div>
 </section>
 
 <style>
+  /* White accents only in this section: the steady, calm feel comes from white on navy. */
   .recurring {
-    position: relative;
-    isolation: isolate;
+    --accent: var(--white);
+    --number: var(--white);
+    --flow-time: 12s;
   }
 
-  .recurring__media {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-
-  .recurring__media :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.22;
-    mix-blend-mode: luminosity;
-  }
-
-  .recurring__grid {
+  .recurring__layout {
     display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
+    gap: clamp(2rem, 5vw, 3.25rem);
   }
 
-  .recurring__text {
+  .recurring__head {
     display: grid;
-    justify-items: start;
-    gap: 1.1rem;
+    gap: 1rem;
+    max-width: 38rem;
+  }
+
+  .recurring__head .eyebrow {
+    color: color-mix(in srgb, var(--white) 75%, transparent);
   }
 
   h2 {
     font-size: var(--step-3);
   }
 
-  .prose {
+  .recurring__lead {
     font-size: var(--step-1);
-    line-height: 1.5;
+    line-height: 1.45;
+    color: var(--fg-muted);
   }
 
-  .recurring__points {
+  /* The flow graphic */
+  .flow {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .flow__end {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    width: 6.5rem;
+    text-align: center;
+  }
+
+  .flow__badge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--white);
+  }
+
+  .flow__badge :global(svg) {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  /* Both ends keep the same beat as the supplies: one beat per arrival. */
+  .flow__badge--from {
+    animation: flow-beat calc(var(--flow-time) / var(--n)) ease-in-out infinite;
+  }
+
+  .flow__badge--to::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    animation: flow-ripple calc(var(--flow-time) / var(--n)) ease-out infinite;
+  }
+
+  .flow__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--white);
+  }
+
+  .flow__track {
+    position: relative;
+    height: 4.25rem;
+  }
+
+  .flow__line {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 55%, transparent) 0 8px, transparent 8px 16px);
+    background-size: 16px 2px;
+    animation: flow-dash 0.8s linear infinite;
+  }
+
+  .flow__item {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--ink);
+    transform: translate(-50%, -50%);
+    animation: flow-move var(--flow-time) linear infinite;
+    animation-delay: calc(var(--flow-time) / var(--n) * var(--i) * -1);
+  }
+
+  .flow__item :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  @keyframes flow-move {
+    0% {
+      left: 0%;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+    8% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    90% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+  }
+
+  @keyframes flow-beat {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    15% {
+      transform: scale(1.1);
+    }
+    30% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes flow-ripple {
+    0% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+
+  @keyframes flow-dash {
+    to {
+      background-position: 16px 0;
+    }
+  }
+
+  /* What the money does */
+  .recurring__levels {
     display: grid;
     gap: 1.25rem;
-    align-content: center;
   }
 
-  .recurring__points li {
+  .recurring__levels h3 {
+    font-size: var(--step-1);
+  }
+
+  .recurring__levels ul {
     display: grid;
-    grid-template-columns: auto 1fr;
     gap: 1rem;
-    padding: 1.2rem 1.3rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recurring__levels li {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.6rem;
+    padding: clamp(1.25rem, 3vw, 1.6rem);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--card);
   }
 
-  .recurring__points :global(svg) {
-    width: 1.8rem;
-    height: 1.8rem;
-    color: var(--accent);
+  .recurring__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    color: var(--white);
   }
 
-  h3 {
-    margin-bottom: 0.3rem;
-    font-size: var(--step-1);
+  .recurring__icon :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
-  .recurring__points p {
+  .recurring__outcome {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--white);
+  }
+
+  .recurring__detail {
+    font-size: var(--step--1);
+    line-height: 1.5;
     color: var(--fg-muted);
   }
 
-  @media (min-width: 62rem) {
-    .recurring__grid {
-      grid-template-columns: 1.15fr 1fr;
+  .recurring__amount {
+    justify-self: start;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--white) 10%, transparent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .recurring__levels .fine-print {
+    color: var(--fg-muted);
+  }
+
+  /* Call to action */
+  .recurring__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    text-align: center;
+  }
+
+  .recurring__reassurance {
+    display: inline-flex;
+    flex-basis: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  .recurring__reassurance :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (max-width: 35.99rem) {
+    /* A phone's line is short: three supplies at a time keep the beat without crowding. */
+    .flow {
+      --n: 3 !important;
+      gap: 0.5rem;
+    }
+
+    .flow__item:nth-child(n + 5) {
+      display: none;
+    }
+
+    .flow__end {
+      width: 4.5rem;
+    }
+
+    .recurring__levels li {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: none;
+      column-gap: 0.9rem;
+      padding: 1.1rem;
+    }
+
+    .recurring__icon {
+      grid-row: span 3;
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+
+    .recurring__outcome {
+      font-size: var(--step-1);
+    }
+
+    .flow__badge {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .flow__badge :global(svg) {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .flow__track {
+      height: 3.5rem;
+    }
+
+    .flow__item {
+      width: 2.3rem;
+      height: 2.3rem;
+    }
+
+    .flow__item :global(svg) {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    .flow__label {
+      font-size: 0.75rem;
+    }
+
+    .recurring__cta {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+
+    .recurring__reassurance {
+      flex-basis: auto;
+    }
+
+    .recurring__cta :global(.btn) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .recurring__levels ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .flow {
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 60rem;
+      margin-inline: auto;
+    }
+
+    .flow__end {
+      width: 8.5rem;
+    }
+
+    .flow__badge {
+      width: 5.75rem;
+      height: 5.75rem;
+    }
+
+    .flow__badge :global(svg) {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .flow__track {
+      height: 5.75rem;
+    }
+
+    .flow__item {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .flow__item :global(svg) {
+      width: 1.7rem;
+      height: 1.7rem;
+    }
+
+    .flow__label {
+      font-size: 0.95rem;
+    }
+  }
+
+  /* Without motion the supplies sit evenly along the line and the ends stay still. */
+  @media (prefers-reduced-motion: reduce) {
+    .flow__item {
+      left: calc((var(--i) + 0.5) / var(--n) * 100%);
+      animation: none;
+    }
+
+    .flow__line,
+    .flow__badge--from,
+    .flow__badge--to::after {
+      animation: none;
+    }
+
+    .flow__badge--to::after {
+      opacity: 0;
     }
   }
 </style>

@@ -5,7 +5,10 @@ function fakeFetch(body: string, init: { status?: number; contentType?: string }
   const calls: string[] = [];
   const fetcher = (async (url: string) => {
     calls.push(url);
-    return new Response(body, { status: init.status ?? 200, headers: { "content-type": init.contentType ?? "text/csv; charset=utf-8" } });
+    return new Response(body, {
+      status: init.status ?? 200,
+      headers: { "content-type": init.contentType ?? "text/csv; charset=utf-8" }
+    });
   }) as typeof fetch;
   return { fetcher, calls };
 }

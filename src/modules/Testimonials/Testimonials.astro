@@ -14,7 +14,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const places = await getPlaces();
 const testimonials = (await getRows("testimonials")).filter(
   (testimonial) => testimonial.published && (!place || testimonial.location_id === place.id)
@@ -36,7 +36,7 @@ const placeName = (id?: string) => {
               <p>{pick(testimonial, "quote", lang)}</p>
             </blockquote>
             <p class="testimonials__author">
-              <strong>{testimonial.author ?? t("testimonial.anonymous")}</strong>
+              <strong>{testimonial.author ?? translate("testimonial.anonymous")}</strong>
               <span>{[pick(testimonial, "role", lang), placeName(testimonial.location_id)].filter(Boolean).join(" · ")}</span>
             </p>
           </li>

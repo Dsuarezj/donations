@@ -1,4 +1,6 @@
 ---
+import { emphasize } from "@utils/text";
+
 interface Props {
   eyebrow?: string;
   heading: string;
@@ -11,6 +13,17 @@ const { eyebrow, heading, lead, level: Heading = "h2" } = Astro.props;
 
 <header class="section-head">
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <Heading>{heading}</Heading>
+  <Heading set:html={emphasize(heading)} />
   {lead && <p>{lead}</p>}
 </header>
+
+<style>
+  .section-head :global(em) {
+    font-style: normal;
+    text-decoration: underline;
+    text-decoration-color: var(--coral);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.14em;
+    text-decoration-skip-ink: none;
+  }
+</style>

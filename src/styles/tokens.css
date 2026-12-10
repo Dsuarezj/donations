@@ -1,17 +1,41 @@
 :root {
-  --ink: #0c1b2a;
+  --ink: #06121f;
   --ink-soft: #14293d;
   --ocean: #0f3d57;
   --tide: #1c6e8c;
   --foam: #dff1f4;
-  --paper: #fffdf8;
+  --paper: #ffffff;
   --sand: #f6efe3;
   --sand-deep: #eadfcd;
   --sun: #ffc93c;
   --coral: #d63b21;
   --coral-deep: #b9321a;
   --leaf: #23704f;
-  --amber: #9a5b00;
+  --white: #ffffff;
+  --black: #000000;
+  --text: #17222d;
+  --text-muted: #505c68;
+
+  --chip-critical-bg: #fde3dc;
+  --chip-critical-fg: #8f2410;
+  --chip-high-bg: color-mix(in srgb, var(--severity-high) 25%, var(--white));
+  --chip-high-fg: var(--severity-high-text);
+  --chip-medium-bg: #e1eef2;
+  --chip-medium-fg: #0f4960;
+  --chip-ok-bg: #dcf1e6;
+  --chip-ok-fg: #17573b;
+
+  --severity-critical: #ff5a3c;
+  --severity-critical-text: #c2341b;
+  --severity-high: #f5a524;
+  --severity-high-text: #8f5400;
+  --severity-moderate: #7cc4dc;
+
+  --map-sea: #0f4a68;
+  --map-land: var(--sand);
+  --map-land-edge: #d9c9ad;
+  --map-neighbour: #1b5c7c;
+  --map-neighbour-edge: #2a6d8d;
 
   --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
   --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -30,25 +54,25 @@
   --radius: 18px;
   --radius-small: 10px;
   --header-height: 4rem;
-  --shadow: 0 1px 2px rgba(12, 27, 42, 0.06), 0 12px 32px -12px rgba(12, 27, 42, 0.22);
+  --shadow: 0 1px 2px rgba(6, 18, 31, 0.06), 0 12px 32px -12px rgba(6, 18, 31, 0.22);
 }
 
 [data-theme="paper"] {
   --bg: var(--paper);
-  --fg: #17222d;
-  --fg-muted: #505c68;
+  --fg: var(--text);
+  --fg-muted: var(--text-muted);
   --card: #ffffff;
-  --line: rgba(12, 27, 42, 0.13);
+  --line: rgba(6, 18, 31, 0.13);
   --accent: var(--tide);
   --number: var(--ocean);
 }
 
 [data-theme="sand"] {
   --bg: var(--sand);
-  --fg: #17222d;
+  --fg: var(--text);
   --fg-muted: #4f5a63;
-  --card: #fffdf8;
-  --line: rgba(12, 27, 42, 0.14);
+  --card: #ffffff;
+  --line: rgba(6, 18, 31, 0.14);
   --accent: var(--tide);
   --number: var(--ocean);
 }

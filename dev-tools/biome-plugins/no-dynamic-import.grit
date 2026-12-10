@@ -1,0 +1,5 @@
+language js
+
+`await import($module)` as $import where {
+  register_diagnostic(span=$import, message="Do not use `await import()`: import at the top of the file, with `@` aliases when possible.")
+}

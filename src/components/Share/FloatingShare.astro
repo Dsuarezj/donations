@@ -1,0 +1,175 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import type { Lang } from "@i18n/config";
+import { useTranslations } from "@i18n/ui";
+import Share from "./Share.astro";
+
+interface Props {
+  lang: Lang;
+  /** Text that goes with the link when it is shared. */
+  text: string;
+  /** The button stays hidden while this element (the page's top section) is on screen. */
+  after: string;
+}
+
+const { lang, text, after } = Astro.props;
+const translate = useTranslations(lang);
+---
+
+<!--
+  A share button that floats in the bottom corner once the visitor has scrolled past the page header.
+  On phones it opens the device's share sheet; where there is none, a small panel with the usual targets.
+-->
+<div class="floating-share" data-floating-share data-share-text={text} data-share-after={after} hidden>
+  <div class="floating-share__panel" id="floating-share-panel" data-floating-share-panel hidden>
+    <p class="floating-share__title">{translate("share.floating")}</p>
+    <Share lang={lang} text={text} />
+  </div>
+  <button type="button" class="floating-share__button" aria-controls="floating-share-panel" aria-expanded="false" data-floating-share-button>
+    <Icon name="share" />
+    <span>{translate("share.floating")}</span>
+  </button>
+</div>
+
+<script>
+  import { canShareNatively, shareNatively } from "@components/Share/share-link";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-floating-share]")) {
+    const button = root.querySelector<HTMLButtonElement>("[data-floating-share-button]");
+    const panel = root.querySelector<HTMLElement>("[data-floating-share-panel]");
+    const text = root.dataset.shareText ?? "";
+    if (!button || !panel) continue;
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    button.addEventListener("click", () => {
+      if (canShareNatively()) {
+        shareNatively(text, location.href);
+        return;
+      }
+      setOpen(Boolean(panel.hidden));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!panel.hidden && !root.contains(event.target as Node)) setOpen(false);
+    });
+
+    // Show it only once the top of the page (and its own donate button) has scrolled out of view.
+    const header = root.dataset.shareAfter ? document.querySelector(root.dataset.shareAfter) : null;
+    if (header && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        root.hidden = entry.isIntersecting;
+        if (entry.isIntersecting) setOpen(false);
+      }).observe(header);
+    } else {
+      root.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .floating-share {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 50;
+    display: grid;
+    justify-items: end;
+    gap: 0.6rem;
+    animation: floating-share-in 0.3s ease-out;
+  }
+
+  .floating-share[hidden] {
+    display: none;
+  }
+
+  .floating-share__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.2rem 0.7rem 1rem;
+    border: 2px solid color-mix(in srgb, var(--white) 90%, transparent);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .floating-share__button:hover {
+    background: var(--black);
+    transform: translateY(-1px);
+  }
+
+  .floating-share__button :global(svg) {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .floating-share__panel {
+    display: grid;
+    gap: 0.75rem;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--text);
+  }
+
+  .floating-share__panel[hidden] {
+    display: none;
+  }
+
+  .floating-share__title {
+    font-weight: 700;
+  }
+
+  /* Below 62rem the sticky donate bar is visible: the button shrinks to an icon and sits at its end, next to Donate. */
+  @media (max-width: 61.99rem) {
+    .floating-share {
+      right: var(--gutter);
+      bottom: calc(0.6rem + env(safe-area-inset-bottom));
+    }
+
+    .floating-share__button {
+      justify-content: center;
+      width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0;
+    }
+
+    .floating-share__button span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @keyframes floating-share-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-share {
+      animation: none;
+    }
+  }
+</style>

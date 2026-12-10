@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { languages } from "../i18n/config";
 import { closingSchema } from "../modules/Closing/Closing.schema";
 import { collectionPointsSchema } from "../modules/CollectionPoints/CollectionPoints.schema";
 import { crisisMapSchema } from "../modules/CrisisMap/CrisisMap.schema";
@@ -23,7 +24,6 @@ import { stepsSchema } from "../modules/Steps/Steps.schema";
 import { storyStreamSchema } from "../modules/StoryStream/StoryStream.schema";
 import { testimonialsSchema } from "../modules/Testimonials/Testimonials.schema";
 import { updatesSchema } from "../modules/Updates/Updates.schema";
-import { languages } from "../i18n/config";
 import { localized } from "./fields";
 
 export const moduleSchema = z.discriminatedUnion("type", [

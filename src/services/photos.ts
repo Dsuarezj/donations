@@ -1,6 +1,8 @@
 import type { ImageMetadata } from "astro";
 
-const library = import.meta.glob<{ default: ImageMetadata }>("/src/assets/photos/*.{jpg,jpeg,png,webp,avif}", { eager: true });
+const library = import.meta.glob<{ default: ImageMetadata }>("/src/assets/photos/*.{jpg,jpeg,png,webp,avif}", {
+  eager: true
+});
 
 export function isRemotePhoto(src: string): boolean {
   return /^https?:\/\//.test(src);

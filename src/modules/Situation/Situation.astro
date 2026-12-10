@@ -1,6 +1,7 @@
 ---
+import Icon from "@components/Icon/Icon.astro";
 import SectionHead from "@components/SectionHead.astro";
-import { localize, paragraphs } from "@i18n/localize";
+import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
@@ -15,106 +16,330 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
-const figures = await getFigures(module.figures);
+const translate = useTranslations(lang);
+
+const shown = await getFigures(module.figures.map((ref) => ref.id));
+const stats = module.figures.map((ref, index) => ({
+  value: formatNumber(shown[index].value, lang),
+  highlight: ref.highlight,
+  label: localize(ref.label, lang) || pick(shown[index], "label", lang)
+}));
+
+// One line of sources for every number in the section, in the order they first appear.
+const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).values()].map((figure) => ({
+  name: figure.source_name,
+  url: figure.source_url,
+  date: translate("common.asOf", { date: formatDate(figure.as_of, lang, "short") })
+}));
 ---
 
 <Block module={module}>
   <div class="situation">
-    <div>
-      <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} />
-      <div class="prose">
-        {paragraphs(localize(module.body, lang)).map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-      {
-        module.outlook && (
-          <aside class="situation__outlook">
+    <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} />
+
+    {
+      stats.length > 0 && (
+        <div class="situation__figures">
+          <dl class="situation__stats">
+            {stats.map((stat) => (
+              <div class:list={["situation__stat", { "situation__stat--highlight": stat.highlight }]}>
+                <dt>{stat.value}</dt>
+                <dd>{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="fine-print situation__sources">
+            {translate("common.sources")}:{" "}
+            {sources.map((source, index) => (
+              <>
+                <a href={source.url} target="_blank" rel="noopener">
+                  {source.name}, {source.date}
+                  <span class="visually-hidden">{translate("a11y.newTab")}</span>
+                </a>
+                {index < sources.length - 1 ? "; " : "."}
+              </>
+            ))}
+          </p>
+        </div>
+      )
+    }
+
+    {
+      module.points.length > 0 && (
+        <ul class="situation__points" role="list">
+          {module.points.map((point) => (
+            <li class="situation__point">
+              <span class="situation__point-icon" aria-hidden="true">
+                <Icon name={point.icon} />
+              </span>
+              <h3>{localize(point.title, lang)}</h3>
+              <p>{localize(point.text, lang)}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      module.outlook && (
+        <aside class="situation__outlook" data-theme="ink">
+          <span class="situation__outlook-icon" aria-hidden="true">
+            <Icon name="rain" />
+          </span>
+          <div class="situation__outlook-body">
             <h3>{localize(module.outlook.title, lang)}</h3>
             <p>{localize(module.outlook.text, lang)}</p>
-            <p class="fine-print">
-              {t("common.source")}:{" "}
+            <p class="situation__outlook-source">
+              {translate("common.source")}:{" "}
               <a href={module.outlook.sourceUrl} target="_blank" rel="noopener">
-                {module.outlook.sourceName}
+                {localize(module.outlook.sourceName, lang)}
+                <span class="visually-hidden">{translate("a11y.newTab")}</span>
               </a>
             </p>
-          </aside>
-        )
-      }
-    </div>
-    <dl class="situation__figures">
-      {
-        figures.map((figure) => (
-          <div class="card">
-            <dt>{formatNumber(figure.value, lang)}</dt>
-            <dd>
-              {figure[`label_${lang}`] ?? figure.label_en}
-              <a class="fine-print" href={figure.source_url} target="_blank" rel="noopener">
-                {figure.source_name}, {t("common.asOf", { date: formatDate(figure.as_of, lang, "short") })}
-                <span class="visually-hidden">{t("a11y.newTab")}</span>
-              </a>
-            </dd>
           </div>
-        ))
-      }
-    </dl>
+        </aside>
+      )
+    }
   </div>
 </Block>
 
 <style>
   .situation {
     display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
+    gap: clamp(2rem, 4vw, 3rem);
   }
 
-  .situation__outlook {
-    display: grid;
-    gap: 0.6rem;
-    margin-top: 2rem;
-    padding: 1.25rem 1.4rem;
-    border-left: 4px solid var(--coral);
-    border-radius: 0 var(--radius-small) var(--radius-small) 0;
-    background: rgba(214, 59, 33, 0.07);
+  .situation :global(.section-head) {
+    max-width: 34rem;
+    margin-bottom: 0;
   }
 
-  .situation__outlook h3 {
-    font-size: var(--step-1);
-  }
-
+  /* Figures: one band of numbers between two rules, sources under it. */
   .situation__figures {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-    align-content: start;
+    gap: 0.9rem;
   }
 
-  .situation__figures .card {
-    padding: 1rem;
+  .situation__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+    margin: 0;
+    padding-block: 1.75rem;
+    border-block: 1px solid var(--line);
   }
 
   dt {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: var(--step-3);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
     color: var(--number);
     font-variant-numeric: tabular-nums;
   }
 
+  .situation__stat--highlight dt {
+    color: var(--severity-critical);
+  }
+
   dd {
+    margin: 0.5rem 0 0;
+    font-size: var(--step-0);
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+
+  /* Points: where, what is missing and why, each under its own short title. */
+  .situation__points {
     display: grid;
-    gap: 0.35rem;
-    margin-top: 0.5rem;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .situation__point h3 {
+    margin: 0.85rem 0 0.4rem;
+    font-family: var(--font-body);
+    font-size: var(--step-1);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.25;
   }
 
-  dd a {
-    font-weight: 400;
+  .situation__point p {
+    margin: 0;
+    line-height: 1.6;
   }
 
-  @media (min-width: 62rem) {
+  .situation__point-icon,
+  .situation__outlook-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+
+  .situation__point-icon {
+    background: var(--foam);
+    color: var(--ocean);
+  }
+
+  .situation__point-icon :global(svg),
+  .situation__outlook-icon :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  /* Outlook: a dark band so the warning closes the section. */
+  .situation__outlook {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.9rem 1.25rem;
+    padding: clamp(1.1rem, 2vw, 1.5rem) clamp(1.2rem, 2.5vw, 1.75rem);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--fg);
+  }
+
+  /* The icon pulses like the live dot in the hero: this is still happening. */
+  .situation__outlook-icon {
+    background: color-mix(in srgb, var(--severity-critical) 16%, transparent);
+    color: var(--severity-critical);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--severity-critical) 55%, transparent);
+    animation: outlook-pulse 2s infinite;
+  }
+
+  @keyframes outlook-pulse {
+    70% {
+      box-shadow: 0 0 0 0.8rem transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .situation__outlook-icon {
+      animation: none;
+    }
+  }
+
+  .situation__outlook h3 {
+    margin: 0 0 0.25rem;
+    font-size: var(--step-1);
+    line-height: 1.25;
+    color: var(--white);
+  }
+
+  .situation__outlook-body > p {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .situation__outlook-body > .situation__outlook-source {
+    margin-top: 0.5rem;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  .situation__outlook-source a {
+    color: inherit;
+  }
+
+  /* Phones: icons sit beside their titles so the text gets the full width. */
+  @media (max-width: 47.99rem) {
     .situation {
-      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .situation__stats {
+      gap: 1.5rem 1.25rem;
+      padding-block: 1.5rem;
+    }
+
+    .situation__points {
+      gap: 1.6rem;
+    }
+
+    .situation__point {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 0.75rem;
+    }
+
+    .situation__point h3 {
+      margin: 0;
+    }
+
+    .situation__point p {
+      grid-column: 1 / -1;
+      margin-top: 0.6rem;
+      line-height: 1.55;
+    }
+
+    .situation__point-icon,
+    .situation__outlook-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+
+    .situation__point-icon :global(svg),
+    .situation__outlook-icon :global(svg) {
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    .situation__outlook {
+      align-items: center;
+      gap: 0 0.75rem;
+      padding: 1.15rem 1.15rem 1.25rem;
+    }
+
+    .situation__outlook-body {
+      display: contents;
+    }
+
+    .situation__outlook h3 {
+      margin: 0;
+    }
+
+    .situation__outlook-body > p {
+      grid-column: 1 / -1;
+      margin-top: 0.75rem;
+    }
+
+    .situation__outlook-body > .situation__outlook-source {
+      margin-top: 0.6rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    /* Room for the heading to sit on two lines. */
+    .situation :global(.section-head) {
+      max-width: 52rem;
+    }
+
+    .situation__stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem 0;
+    }
+
+    .situation__stat {
+      padding-inline: 1.5rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .situation__stat:nth-child(3n + 1) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .situation__points {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.75rem, 3.5vw, 3rem);
     }
   }
 </style>

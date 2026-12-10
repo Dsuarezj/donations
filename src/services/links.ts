@@ -1,8 +1,9 @@
 import { getCollection } from "astro:content";
+import { WHYDONATE_URL } from "@config/site";
 import type { Lang } from "@i18n/config";
 import { localizedPath } from "@i18n/paths";
-import type { Link } from "@minga/fields";
-import { getCampaign } from "./content";
+import { translateAll } from "@i18n/ui";
+import type { Action, Link } from "@minga/fields";
 
 export interface ResolvedLink {
   href: string;
@@ -11,6 +12,8 @@ export interface ResolvedLink {
 }
 
 export const PLACES_PAGE_ID = "places";
+
+export const DONATE_ACTION: Action = { label: translateAll("common.donate"), to: { donate: "monthly" } };
 
 export async function getPageHref(pageId: string, lang: Lang): Promise<string> {
   const pages = await getCollection("pages");
@@ -27,9 +30,7 @@ export async function getPlaceHref(placeId: string, lang: Lang): Promise<string>
 
 export async function resolveLink(link: Link, lang: Lang): Promise<ResolvedLink> {
   if ("donate" in link) {
-    const campaign = await getCampaign();
-    const href = link.donate === "monthly" ? (campaign.donate_monthly_url ?? campaign.donate_url) : campaign.donate_url;
-    return { href, external: true, donate: true };
+    return { href: WHYDONATE_URL, external: true, donate: true };
   }
   if ("page" in link) {
     const href = await getPageHref(link.page, lang);

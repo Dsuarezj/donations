@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { csvToRecords, toCsv } from "../utils/csv";
-import { tables, type TableName } from "./tables";
+import { type TableName, tables } from "./tables";
 
 describe("table schemas", () => {
   it("read a spreadsheet row of plain text the same way as a JSON row", () => {
@@ -51,7 +51,16 @@ describe("table schemas", () => {
   });
 
   it("rejects dates that are not YYYY-MM-DD and numbers with thousands separators", () => {
-    const purchase = { id: "p", location_id: "x", category: "baby", quantity: "60", amount: "412.50", currency: "USD", status: "delivered", item_en: "Nappies" };
+    const purchase = {
+      id: "p",
+      location_id: "x",
+      category: "baby",
+      quantity: "60",
+      amount: "412.50",
+      currency: "USD",
+      status: "delivered",
+      item_en: "Nappies"
+    };
     expect(tables.purchases.safeParse({ ...purchase, date: "12/12/2026" }).success).toBe(false);
     expect(tables.purchases.safeParse({ ...purchase, date: "2026-12-12", amount: "1,250.00" }).success).toBe(false);
     expect(tables.purchases.parse({ ...purchase, date: "2026-12-12" })).toMatchObject({ quantity: 60, amount: 412.5 });

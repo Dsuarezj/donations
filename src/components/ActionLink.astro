@@ -9,22 +9,27 @@ import { resolveLink } from "@services/links";
 interface Props {
   action: Action;
   lang: Lang;
-  variant?: "donate" | "solid" | "ghost" | "text";
+  variant?: "donate" | "solid" | "ghost" | "light" | "text" | "text-contrast";
   large?: boolean;
+  small?: boolean;
   block?: boolean;
   primary?: boolean;
 }
 
-const { action, lang, large = false, block = false, primary = false } = Astro.props;
-const t = useTranslations(lang);
+const { action, lang, large = false, small = false, block = false, primary = false } = Astro.props;
+const translate = useTranslations(lang);
 const resolved = await resolveLink(action.to, lang);
 const variant = Astro.props.variant ?? (resolved.donate ? "donate" : "solid");
-const isText = variant === "text";
+const isText = variant === "text" || variant === "text-contrast";
 ---
 
 <a
   href={resolved.href}
-  class:list={[isText ? "text-link" : ["btn", `btn--${variant}`, large && "btn--large", block && "btn--block"]]}
+  class:list={[
+    isText
+      ? ["text-link", variant === "text-contrast" && "text-link--contrast"]
+      : ["btn", `btn--${variant}`, large && "btn--large", small && "btn--small", block && "btn--block"]
+  ]}
   target={resolved.external ? "_blank" : undefined}
   rel={resolved.external ? "noopener" : undefined}
   data-donate={resolved.donate ? "" : undefined}
@@ -33,5 +38,5 @@ const isText = variant === "text";
   {resolved.donate && <Icon name="heart" />}
   <span>{localize(action.label, lang)}</span>
   {!resolved.donate && <Icon name={resolved.external ? "external" : "arrow"} />}
-  {resolved.external && <span class="visually-hidden">{t("a11y.newTab")}</span>}
+  {resolved.external && <span class="visually-hidden">{translate("a11y.newTab")}</span>}
 </a>

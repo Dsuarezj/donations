@@ -1,0 +1,251 @@
+---
+import ActionLink from "@components/ActionLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import ContactBadge from "@components/Place/ContactBadge.astro";
+import NeedChip from "@components/Place/NeedChip.astro";
+import PlaceFigures from "@components/Place/PlaceFigures.astro";
+import PlaceMeta from "@components/Place/PlaceMeta.astro";
+import SeverityBadge from "@components/Place/SeverityBadge.astro";
+import type { Lang } from "@i18n/config";
+import { pick } from "@i18n/localize";
+import { translateAll, useTranslations } from "@i18n/ui";
+import { DONATE_ACTION } from "@services/links";
+import { needIcon } from "@services/places";
+import type { PlaceWithNeeds } from "./CrisisMap.types";
+
+interface Props {
+  places: PlaceWithNeeds[];
+  lang: Lang;
+}
+
+const LEARN_MORE_LABEL = translateAll("common.learnMore");
+
+const { places, lang } = Astro.props;
+const translate = useTranslations(lang);
+---
+
+<dialog class="place-drawer" data-place-drawer data-theme="paper">
+  {
+    places.map(({ place, needs }) => (
+      <article data-place-panel={place.id} hidden>
+        <header class="place-drawer__head" data-theme="ink">
+          <SeverityBadge severity={place.severity} lang={lang} />
+          <h3>{pick(place, "name", lang)}</h3>
+          <PlaceMeta place={place} lang={lang} />
+        </header>
+
+        <div class="place-drawer__body">
+          <p class="place-drawer__headline">{pick(place, "headline", lang)}</p>
+          <PlaceFigures place={place} lang={lang} compact cards />
+
+          <section class="place-drawer__needs">
+            <h4>{translate("map.topNeeds")}</h4>
+            {needs.length > 0 ? (
+              <ul role="list">
+                {needs.map((need) => (
+                  <li>
+                    <span class="place-drawer__need-icon" aria-hidden="true">
+                      <Icon name={needIcon(need)} />
+                    </span>
+                    <span class="place-drawer__need-name">{pick(need, "item", lang)}</span>
+                    <NeedChip need={need} lang={lang} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="fine-print">{translate("place.noNeeds")}</p>
+            )}
+          </section>
+
+          <ContactBadge confirmed={place.field_contact} lang={lang} />
+        </div>
+
+        <footer class="place-drawer__actions">
+          <ActionLink action={DONATE_ACTION} lang={lang} block large />
+          <ActionLink action={{ label: LEARN_MORE_LABEL, to: { place: place.id } }} lang={lang} variant="text-contrast" />
+        </footer>
+      </article>
+    ))
+  }
+  <button type="button" class="place-drawer__close" data-place-close>
+    <span class="visually-hidden">{translate("common.close")}</span>
+    <Icon name="close" />
+  </button>
+</dialog>
+
+<style>
+  .place-drawer {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 90dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--bg);
+    color: var(--fg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .place-drawer::backdrop {
+    background: color-mix(in srgb, var(--ink) 60%, transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .place-drawer article {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  /* Navy header, like the dark sections of the page. */
+  .place-drawer__head {
+    display: grid;
+    justify-items: start;
+    gap: 0.6rem;
+    padding: 1.6rem var(--gutter) 1.5rem;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .place-drawer h3 {
+    padding-right: 3rem;
+    font-size: var(--step-3);
+    line-height: 1.05;
+    color: var(--white);
+  }
+
+  .place-drawer__body {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 1.5rem var(--gutter);
+  }
+
+  .place-drawer__body > :global(*) {
+    max-width: 100%;
+  }
+
+  .place-drawer__body > :global(.place-figures) {
+    width: 100%;
+  }
+
+  .place-drawer__headline {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .place-drawer__needs {
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .place-drawer__needs h4 {
+    margin: 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .place-drawer__needs ul {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .place-drawer__needs li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem 0.6rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+  }
+
+  /* The same coral icon circle as the needs grid on the home page. */
+  .place-drawer__need-icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: var(--coral);
+    background: color-mix(in srgb, var(--coral) 10%, transparent);
+  }
+
+  .place-drawer__need-icon :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .place-drawer__need-name {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .place-drawer__needs :global(.chip) {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .place-drawer__actions {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+    margin-top: auto;
+    padding: 1rem var(--gutter) calc(1.1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .place-drawer__close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--white) 25%, transparent);
+    border-radius: 999px;
+    color: var(--white);
+    background: color-mix(in srgb, var(--white) 8%, transparent);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .place-drawer__close:hover {
+    background: color-mix(in srgb, var(--white) 18%, transparent);
+  }
+
+  @media (min-width: 62rem) {
+    .place-drawer {
+      inset: 0 0 0 auto;
+      width: 30rem;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+    }
+
+    .place-drawer__head {
+      padding: 2rem 2rem 1.75rem;
+    }
+
+    .place-drawer__body {
+      padding: 1.75rem 2rem;
+    }
+
+    .place-drawer__actions {
+      padding: 1.1rem 2rem 1.4rem;
+    }
+  }
+</style>

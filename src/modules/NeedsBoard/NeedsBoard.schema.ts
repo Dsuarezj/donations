@@ -6,5 +6,7 @@ export const needsBoardSchema = moduleBase.extend({
   eyebrow: localized.optional(),
   heading: localized,
   lead: localized.optional(),
-  action: action.optional()
+  action: action.optional(),
+  placesLimit: z.number().int().positive().optional(),
+  placesAction: action.optional()
 });

@@ -1,6 +1,5 @@
 # Pendientes antes de lanzar
 
-- [ ] **Enlace de donación.** `donate_url` en `src/data/campaign.json` es un marcador (`https://whydonate.com/fundraising/PLACEHOLDER`). Si WhyDonate da un enlace distinto para la donación mensual, va en `donate_monthly_url`.
 - [ ] **Estimaciones.** Las cuatro filas de `estimates.json` son precios aproximados puestos por desarrollo. Hay que validarlas con alguien en Ecuador.
 - [ ] **Compromisos de transparencia.** La página de transparencia promete publicar recibos y también las comisiones de plataforma y de transferencia. Confirmar que se va a hacer así o ajustar el texto en `src/content/pages/transparency.yaml`.
 - [ ] **Coordenadas.** Las de `locations.json` son aproximadas, del centro de cada población. Conviene comprobarlas en un mapa.

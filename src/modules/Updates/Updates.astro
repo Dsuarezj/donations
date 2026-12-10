@@ -16,7 +16,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const places = await getPlaces();
 const updates = newestFirst((await getRows("updates")).filter((update) => !place || update.location_id === place.id)).slice(0, module.limit);
 const placeName = (id?: string) => {
@@ -34,8 +34,8 @@ const placeName = (id?: string) => {
           <li>
             <p class="updates__meta">
               <time datetime={update.date}>{formatDate(update.date, lang)}</time>
-              <span class="chip">{t(`updateKind.${update.kind}`)}</span>
-              {placeName(update.location_id) && <span class="chip">{placeName(update.location_id)}</span>}
+              <span class="chip">{translate(`updateKind.${update.kind}`)}</span>
+              {!place && placeName(update.location_id) && <span class="chip">{placeName(update.location_id)}</span>}
             </p>
             <h3>{pick(update, "title", lang)}</h3>
             {paragraphs(pick(update, "body", lang)).map((paragraph) => (

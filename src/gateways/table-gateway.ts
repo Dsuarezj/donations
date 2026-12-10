@@ -27,7 +27,11 @@ async function readLocalTable(table: string): Promise<TableRow[]> {
   return rows;
 }
 
-async function readSheetTable(table: string, spreadsheetId: string | undefined, fetcher: typeof fetch): Promise<TableRow[]> {
+async function readSheetTable(
+  table: string,
+  spreadsheetId: string | undefined,
+  fetcher: typeof fetch
+): Promise<TableRow[]> {
   if (!spreadsheetId) {
     throw new Error("DATA_SOURCE=sheets requires SHEETS_ID.");
   }
@@ -40,12 +44,18 @@ async function readSheetTable(table: string, spreadsheetId: string | undefined, 
   }
   const records = csvToRecords(await response.text());
   if (records.length > 0 && !("id" in records[0])) {
-    throw new Error(`The "${table}" tab needs an "id" column in its first row. Check that the tab exists with that exact name.`);
+    throw new Error(
+      `The "${table}" tab needs an "id" column in its first row. Check that the tab exists with that exact name.`
+    );
   }
   return records.filter((record) => record.id !== "");
 }
 
-export function readTable(table: string, environment: Environment = process.env, fetcher: typeof fetch = fetch): Promise<TableRow[]> {
+export function readTable(
+  table: string,
+  environment: Environment = process.env,
+  fetcher: typeof fetch = fetch
+): Promise<TableRow[]> {
   if (environment.DATA_SOURCE === DataSource.SHEETS) {
     return readSheetTable(table, environment.SHEETS_ID, fetcher);
   }

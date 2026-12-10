@@ -1,4 +1,5 @@
 ---
+import Icon from "@components/Icon/Icon.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
@@ -6,6 +7,7 @@ import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getRows } from "@services/content";
+import { withPlaceName } from "@utils/text";
 
 interface Props {
   module: ModuleOf<"story-stream">;
@@ -14,9 +16,9 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const placeName = place ? pick(place, "name", lang) : "";
-const fill = (text: string | undefined) => text?.replaceAll("{place}", placeName);
+const fill = (text: string) => withPlaceName(text, placeName);
 const allPosts = (await getRows("stream"))
   .filter((post) => post.published)
   .sort((first, second) => (second.added_on ?? "").localeCompare(first.added_on ?? ""));
@@ -31,28 +33,39 @@ const posts = place
 
 {
   posts.length > 0 && (
-    <Block module={module}>
+    <Block module={module} class="stream-block">
       <SectionHead
         eyebrow={fill(localize(module.eyebrow, lang))}
-        heading={fill(localize(module.heading, lang)) ?? ""}
+        heading={fill(localize(module.heading, lang))}
         lead={fill(localize(module.lead, lang))}
       />
       <div class="stream" data-story-stream>
         <div class="stream__gate" data-stream-gate>
-          <p>{t("stream.notice")}</p>
+          <p>{translate("stream.notice")}</p>
           <button type="button" class="btn btn--solid" data-stream-load>
-            {t("stream.load")}
+            {translate("stream.load")}
           </button>
         </div>
-        <ul class="stream__grid" role="list">
-          {posts.map((post) => (
-            <li class="stream__item" data-stream-post={post.url}>
-              <a class="stream__fallback" href={post.url} target="_blank" rel="noopener">
-                {pick(post, "caption", lang) || t("stream.openPost")}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <section class="stream__carousel" aria-roledescription="carousel" aria-label={translate("stream.label")} data-stream-carousel>
+          <ul class="stream__track" role="list" tabindex="0" data-stream-track>
+            {posts.map((post) => (
+              <li class="stream__item" data-stream-post={post.url}>
+                <a class="stream__fallback" href={post.url} target="_blank" rel="noopener">
+                  <Icon name="instagram" />
+                  <span>{pick(post, "caption", lang) || translate("stream.openPost")}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="stream__controls" data-stream-controls hidden>
+            <button type="button" class="stream__nav" data-stream-prev aria-label={translate("stream.previous")}>
+              <Icon name="arrow-left" />
+            </button>
+            <button type="button" class="stream__nav" data-stream-next aria-label={translate("stream.next")}>
+              <Icon name="arrow" />
+            </button>
+          </div>
+        </section>
       </div>
     </Block>
   )
@@ -121,6 +134,41 @@ const posts = place
 
   window.addEventListener(CONSENT_EVENT, activateStreams);
   activateStreams();
+
+  function setUpCarousel(carousel: HTMLElement) {
+    const track = carousel.querySelector<HTMLElement>("[data-stream-track]");
+    const controls = carousel.querySelector<HTMLElement>("[data-stream-controls]");
+    const previous = carousel.querySelector<HTMLButtonElement>("[data-stream-prev]");
+    const next = carousel.querySelector<HTMLButtonElement>("[data-stream-next]");
+    if (!track || !controls || !previous || !next) {
+      return;
+    }
+
+    const update = () => {
+      const overflow = track.scrollWidth - track.clientWidth > 1;
+      controls.hidden = !overflow;
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+    };
+
+    const step = (direction: 1 | -1) => {
+      const item = track.querySelector<HTMLElement>(".stream__item");
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const width = item ? item.getBoundingClientRect().width + gap : track.clientWidth;
+      const perPage = Math.max(1, Math.floor((track.clientWidth + gap) / width));
+      track.scrollBy({ left: direction * width * perPage, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+
+    previous.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    track.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  }
+
+  for (const carousel of document.querySelectorAll<HTMLElement>("[data-stream-carousel]")) {
+    setUpCarousel(carousel);
+  }
 </script>
 
 <style>
@@ -147,66 +195,146 @@ const posts = place
     color: var(--fg-muted);
   }
 
-  .stream__grid {
+  .stream__carousel {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem 1rem;
+    gap: 1.25rem;
+  }
+
+  /* The track runs from one edge of the screen to the other, so posts peek in on both sides. */
+  :global(.block.stream-block) {
+    overflow-x: clip;
+  }
+
+  .stream__track {
+    --gap: 1rem;
+    display: flex;
+    gap: var(--gap);
+    margin: 0 calc(50% - 50vw);
+    padding: 0 var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .stream__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stream__track:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: var(--radius-small);
   }
 
   .stream__item {
+    position: relative;
+    flex: 0 0 17.5rem;
     min-width: 0;
-    height: 34rem;
+    height: 31rem;
     overflow: hidden;
-    border: 1px solid var(--line);
     border-radius: var(--radius-small);
-    background: var(--card);
+    background: var(--white);
+    scroll-snap-align: start;
   }
 
   .stream__fallback {
     display: grid;
-    place-items: center;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
     height: 100%;
     padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+    color: var(--fg);
     font-weight: 600;
     text-align: center;
     text-decoration: none;
   }
 
-  .stream__fallback:hover {
+  .stream__item:has(.stream__fallback) {
+    background: transparent;
+  }
+
+  .stream__fallback :global(svg) {
+    width: 2rem;
+    height: 2rem;
+    color: var(--accent);
+  }
+
+  .stream__fallback:hover span {
     text-decoration: underline;
   }
 
   .stream__item :global(.instagram-media) {
+    display: block !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
     margin: 0 !important;
     border: 0 !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
   }
 
-  @media (max-width: 47.99rem) {
-    .stream__grid {
-      display: flex;
-      gap: 0.85rem;
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--gutter);
-      scrollbar-width: none;
-    }
+  .stream__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+  }
 
+  .stream__controls[hidden] {
+    display: none;
+  }
+
+  .stream__nav {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+  }
+
+  .stream__nav:hover:not(:disabled) {
+    color: var(--bg);
+    background: var(--fg);
+  }
+
+  .stream__nav:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .stream__nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .stream__nav :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  @media (max-width: 47.99rem) {
     .stream__item {
-      flex: 0 0 85%;
-      height: 30rem;
-      scroll-snap-align: start;
+      flex-basis: 74%;
+      height: 29rem;
     }
   }
 
-  @media (min-width: 48rem) {
-    .stream__grid {
-      grid-template-columns: repeat(3, 1fr);
+  @media (prefers-reduced-motion: reduce) {
+    .stream__nav {
+      transition: none;
     }
   }
 </style>

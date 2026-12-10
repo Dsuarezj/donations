@@ -1,8 +1,7 @@
 ---
 import ActionLink from "@components/ActionLink.astro";
 import Icon from "@components/Icon/Icon.astro";
-import ContactBadge from "@components/Place/ContactBadge.astro";
-import NeedList from "@components/Place/NeedList.astro";
+import NeedChip from "@components/Place/NeedChip.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
@@ -11,7 +10,9 @@ import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getPlaces, getRows } from "@services/content";
 import { getPlaceHref } from "@services/links";
-import { openNeeds } from "@services/places";
+import { distinctNeeds, needIcon, openNeeds } from "@services/places";
+import { formatDate } from "@utils/format";
+import { withPlaceName } from "@utils/text";
 
 interface Props {
   module: ModuleOf<"needs-board">;
@@ -20,7 +21,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const needs = await getRows("needs");
 const places = place ? [place] : await getPlaces();
 const groups = await Promise.all(
@@ -31,147 +32,367 @@ const groups = await Promise.all(
   }))
 );
 const withNeeds = groups.filter((group) => group.needs.length > 0).sort((first, second) => Number(second.place.field_contact) - Number(first.place.field_contact));
-const withoutNeeds = groups.filter((group) => group.needs.length === 0);
+// Every open need across the places shown, once each.
+const shownIds = new Set(withNeeds.map((group) => group.place.id));
+const allNeeds = distinctNeeds(needs.filter((need) => shownIds.has(need.location_id)));
+const placeNeeds = place ? (withNeeds[0]?.needs ?? []) : [];
+const reporters = [...new Set(placeNeeds.map((need) => pick(need, "reported_by", lang)).filter(Boolean))];
+const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
 ---
 
-<Block module={module}>
-  <SectionHead
-    eyebrow={localize(module.eyebrow, lang)}
-    heading={place ? t("place.needsHeading") : localize(module.heading, lang)}
-    lead={place ? undefined : localize(module.lead, lang)}
-  />
-
-  {
-    place ? (
-      <div class="needs-single">
-        {withNeeds.length > 0 ? <NeedList needs={withNeeds[0].needs} lang={lang} detailed /> : <p>{t("place.noNeeds")}</p>}
-      </div>
-    ) : (
-      <div class="needs-board">
-        {withNeeds.map((group, index) => (
-          <details class="card needs-board__card" open={index === 0}>
-            <summary>
-              <span>
-                <strong>{pick(group.place, "name", lang)}</strong>
-                <span class="fine-print">
-                  {pick(group.place, "region", lang)} · {t("place.needsCount", { count: group.needs.length })}
+{
+  place ? (
+    <Block module={module} class="needs-place">
+      <SectionHead
+        eyebrow={localize(module.eyebrow, lang)}
+        heading={
+          placeNeeds.length > 0 ? withPlaceName(localize(module.heading, lang), pick(place, "name", lang)) : translate("place.needsHeading")
+        }
+        lead={placeNeeds.length > 0 ? localize(module.lead, lang) : undefined}
+      />
+      {placeNeeds.length > 0 ? (
+        <>
+          <ul class="needs-place__grid" role="list">
+            {placeNeeds.map((need) => (
+              <li class="needs-place__item" title={pick(need, "item", lang)}>
+                <span class="needs__icon">
+                  <Icon name={needIcon(need)} />
                 </span>
-              </span>
-              <ContactBadge confirmed={group.place.field_contact} lang={lang} />
-              <Icon name="chevron" class="needs-board__chevron" />
-            </summary>
-            <div class="needs-board__body">
-              <NeedList needs={group.needs} lang={lang} detailed />
-              <a class="text-link" href={group.href}>
-                {t("place.view", { name: pick(group.place, "name", lang) })}
-                <Icon name="arrow" />
-              </a>
-            </div>
-          </details>
-        ))}
+                <span class="needs-place__name">{pick(need, "item", lang)}</span>
+                <NeedChip need={need} lang={lang} />
+              </li>
+            ))}
+          </ul>
+          <p class="fine-print needs-place__source">
+            {translate("place.reportedBy", { who: reporters.join(" · ") })}
+            {latest && ` · ${formatDate(latest, lang)}`}
+          </p>
+        </>
+      ) : (
+        <p>{translate("place.noNeeds")}</p>
+      )}
+      {module.action && placeNeeds.length > 0 && (
+        <div class="needs-place__action">
+          <ActionLink action={module.action} lang={lang} large block />
+        </div>
+      )}
+    </Block>
+  ) : (
+    <Block module={module} class="needs">
+      <div class="needs__top">
+        <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
+        {module.action && <ActionLink action={module.action} lang={lang} large />}
       </div>
-    )
-  }
 
-  {
-    !place && withoutNeeds.length > 0 && (
-      <p class="needs-board__pending">
-        <Icon name="clock" />
-        <span>
-          {t("place.noNeeds")}{" "}
-          {withoutNeeds.map((group, index) => (
-            <>
-              {index > 0 && ", "}
-              <a href={group.href}>{pick(group.place, "name", lang)}</a>
-            </>
-          ))}
-          .
-        </span>
-      </p>
-    )
-  }
+      {allNeeds.length > 0 ? (
+        <>
+          <ul class="needs__grid" role="list">
+            {allNeeds.map((need) => {
+              const item = pick(need, "item", lang);
+              return (
+                <li class="needs__item" title={item}>
+                  <span class="needs__icon">
+                    <Icon name={needIcon(need)} />
+                  </span>
+                  <span class="needs__name">{item}</span>
+                </li>
+              );
+            })}
+          </ul>
 
-  {
-    module.action && (
-      <div class="actions needs-board__action">
-        <ActionLink action={module.action} lang={lang} />
-      </div>
-    )
-  }
-</Block>
+          <ul class="needs__places" role="list">
+            {withNeeds.slice(0, module.placesLimit).map((group) => (
+              <li>
+                <a class="needs__place" href={group.href}>
+                  <Icon name="pin" class="needs__place-pin" />
+                  <span class="needs__place-text">
+                    <strong>{pick(group.place, "name", lang)}</strong>
+                    <span>{translate("place.viewShort")}</span>
+                  </span>
+                  <Icon name="arrow" class="needs__place-arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {module.placesAction && (
+            <p class="needs__more">
+              <ActionLink action={module.placesAction} lang={lang} variant="text-contrast" />
+            </p>
+          )}
+        </>
+      ) : (
+        <p class="needs__empty">
+          <Icon name="clock" />
+          <span>{translate("place.noNeeds")}</span>
+        </p>
+      )}
+    </Block>
+  )
+}
 
 <style>
-  .needs-board {
+  /* One place: the same icon tiles as the home page, with the priority under each name. */
+  .needs-place__grid {
     display: grid;
-    gap: 0.75rem;
-    max-width: 52rem;
-  }
-
-  .needs-board__card summary {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    padding: 1.1rem 1.3rem;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .needs-board__card summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .needs-board__card summary > span:first-child {
-    display: grid;
-  }
-
-  .needs-board__card summary strong {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 600;
-    line-height: 1.15;
-  }
-
-  .needs-board__card summary :global(.chip) {
-    grid-column: 1;
-    justify-self: start;
-  }
-
-  .needs-board__card summary :global(.needs-board__chevron) {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    transition: transform 0.2s ease;
-  }
-
-  .needs-board__card[open] summary :global(.needs-board__chevron) {
-    transform: rotate(180deg);
-  }
-
-  .needs-board__body {
-    display: grid;
-    gap: 1.1rem;
-    padding: 0.25rem 1.3rem 1.4rem;
-  }
-
-  .needs-single {
-    max-width: 44rem;
-  }
-
-  .needs-board__pending {
-    display: flex;
+    grid-template-columns: repeat(2, 1fr);
     gap: 0.6rem;
-    margin-top: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .needs-place__item {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 0.45rem;
+    padding: 0.85rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    text-align: center;
+  }
+
+  .needs-place__name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.25;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .needs-place__item .needs__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .needs-place__item .needs__icon :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .needs-place__item :global(.chip) {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .needs-place__source {
+    margin-top: 1rem;
     color: var(--fg-muted);
   }
 
-  .needs-board__pending :global(svg) {
+  .needs-place__action {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .needs-place__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .needs-place__grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .needs-place__action :global(.btn) {
+      width: auto;
+    }
+  }
+
+  .needs__top {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .needs__top :global(.section-head) {
+    margin-bottom: 0;
+  }
+
+  .needs__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .needs__item {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.65rem;
+    padding: 1.1rem 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    text-align: center;
+  }
+
+  .needs__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--coral) 12%, transparent);
+    color: var(--coral);
+  }
+
+  .needs__icon :global(svg) {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .needs__name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.25;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .needs__places {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.6rem;
+    margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .needs__place {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 100%;
+    min-height: 3.25rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-small);
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .needs__place:hover {
+    background: var(--ocean);
+  }
+
+  .needs__place :global(.needs__place-pin) {
     flex: none;
     width: 1.25rem;
     height: 1.25rem;
-    margin-top: 0.2rem;
+    color: var(--sun);
   }
 
-  .needs-board__action {
-    margin-top: 2rem;
+  .needs__place-text {
+    display: grid;
+    flex: 1;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .needs__place-text span {
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: color-mix(in srgb, var(--white) 72%, transparent);
+  }
+
+  .needs__place :global(.needs__place-arrow) {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    transition: transform 0.2s;
+  }
+
+  .needs__place:hover :global(.needs__place-arrow) {
+    transform: translateX(3px);
+  }
+
+  .needs__more {
+    margin-top: 1.25rem;
+  }
+
+  .needs__empty {
+    display: flex;
+    gap: 0.6rem;
+    color: var(--fg-muted);
+  }
+
+  .needs__empty :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    :global(.block.needs) {
+      padding-block: 2.5rem;
+    }
+
+    .needs__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .needs__item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.6rem;
+      border-radius: var(--radius-small);
+      text-align: left;
+    }
+
+    .needs__icon {
+      flex: none;
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+
+    .needs__icon :global(svg) {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    .needs__name {
+      font-size: 0.82rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .needs__grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .needs__places {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .needs__top {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .needs__place,
+    .needs__place :global(.needs__place-arrow) {
+      transition: none;
+    }
   }
 </style>

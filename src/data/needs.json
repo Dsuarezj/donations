@@ -9,7 +9,9 @@
     "item_en": "Soap and shampoo",
     "item_es": "Jabón y champú",
     "reported_by_en": "On-site contact organising aid",
-    "reported_by_es": "Contacto en sitio que organiza ayuda"
+    "reported_by_es": "Contacto en sitio que organiza ayuda",
+    "icon": "soap",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-diapers",
@@ -21,7 +23,9 @@
     "item_en": "Nappies and wet wipes",
     "item_es": "Pañales y pañitos húmedos",
     "reported_by_en": "On-site contact organising aid",
-    "reported_by_es": "Contacto en sitio que organiza ayuda"
+    "reported_by_es": "Contacto en sitio que organiza ayuda",
+    "icon": "nappy",
+    "estimate_id": "e10"
   },
   {
     "id": "sv-pads",
@@ -33,7 +37,9 @@
     "item_en": "Sanitary pads",
     "item_es": "Toallas sanitarias",
     "reported_by_en": "On-site contact organising aid",
-    "reported_by_es": "Contacto en sitio que organiza ayuda"
+    "reported_by_es": "Contacto en sitio que organiza ayuda",
+    "icon": "pad",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-repellent",
@@ -47,7 +53,9 @@
     "note_en": "Standing water raises the risk of mosquito-borne disease.",
     "note_es": "El agua estancada aumenta el riesgo de enfermedades transmitidas por mosquitos.",
     "reported_by_en": "On-site contact organising aid",
-    "reported_by_es": "Contacto en sitio que organiza ayuda"
+    "reported_by_es": "Contacto en sitio que organiza ayuda",
+    "icon": "spray",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-deodorant",
@@ -59,7 +67,9 @@
     "item_en": "Deodorant",
     "item_es": "Desodorante",
     "reported_by_en": "On-site contact organising aid",
-    "reported_by_es": "Contacto en sitio que organiza ayuda"
+    "reported_by_es": "Contacto en sitio que organiza ayuda",
+    "icon": "deodorant",
+    "estimate_id": "e20"
   },
   {
     "id": "sv-medical",
@@ -71,7 +81,9 @@
     "item_en": "Basic medical supplies: paracetamol, oral rehydration salts, gauze",
     "item_es": "Insumos médicos básicos: paracetamol, suero oral, gasas",
     "reported_by_en": "Appeals reported by El Comercio",
-    "reported_by_es": "Llamados de ayuda recogidos por El Comercio"
+    "reported_by_es": "Llamados de ayuda recogidos por El Comercio",
+    "icon": "medkit",
+    "estimate_id": ""
   },
   {
     "id": "sv-bedding",
@@ -83,7 +95,9 @@
     "item_en": "Sheets, blankets and towels",
     "item_es": "Sábanas, colchas y toallas",
     "reported_by_en": "Appeals reported by El Comercio",
-    "reported_by_es": "Llamados de ayuda recogidos por El Comercio"
+    "reported_by_es": "Llamados de ayuda recogidos por El Comercio",
+    "icon": "blanket",
+    "estimate_id": ""
   },
   {
     "id": "sv-baby-clothes",
@@ -95,7 +109,9 @@
     "item_en": "Baby clothes",
     "item_es": "Ropa para bebés",
     "reported_by_en": "Appeals reported by El Comercio",
-    "reported_by_es": "Llamados de ayuda recogidos por El Comercio"
+    "reported_by_es": "Llamados de ayuda recogidos por El Comercio",
+    "icon": "onesie",
+    "estimate_id": ""
   },
   {
     "id": "sc-bedding",
@@ -107,7 +123,9 @@
     "item_en": "Mattresses and blankets",
     "item_es": "Colchones y cobijas",
     "reported_by_en": "Local appeals",
-    "reported_by_es": "Llamados de ayuda locales"
+    "reported_by_es": "Llamados de ayuda locales",
+    "icon": "mattress",
+    "estimate_id": ""
   },
   {
     "id": "sc-clothing",
@@ -119,7 +137,9 @@
     "item_en": "Clean clothing",
     "item_es": "Ropa limpia",
     "reported_by_en": "Local appeals",
-    "reported_by_es": "Llamados de ayuda locales"
+    "reported_by_es": "Llamados de ayuda locales",
+    "icon": "clothing",
+    "estimate_id": ""
   },
   {
     "id": "sc-medicine",
@@ -131,7 +151,9 @@
     "item_en": "Medicines",
     "item_es": "Medicinas",
     "reported_by_en": "Local appeals",
-    "reported_by_es": "Llamados de ayuda locales"
+    "reported_by_es": "Llamados de ayuda locales",
+    "icon": "pill",
+    "estimate_id": ""
   },
   {
     "id": "sc-hygiene",
@@ -143,7 +165,9 @@
     "item_en": "Hygiene items",
     "item_es": "Artículos de aseo",
     "reported_by_en": "Local appeals",
-    "reported_by_es": "Llamados de ayuda locales"
+    "reported_by_es": "Llamados de ayuda locales",
+    "icon": "toothbrush",
+    "estimate_id": ""
   },
   {
     "id": "es-water",
@@ -157,7 +181,9 @@
     "note_en": "The UN warns of the risk of disease from contaminated water.",
     "note_es": "Naciones Unidas alerta del riesgo de enfermedades por agua contaminada.",
     "reported_by_en": "United Nations in Ecuador",
-    "reported_by_es": "Naciones Unidas en Ecuador"
+    "reported_by_es": "Naciones Unidas en Ecuador",
+    "icon": "bottle",
+    "estimate_id": ""
   },
   {
     "id": "es-hygiene",
@@ -169,7 +195,9 @@
     "item_en": "Hygiene items",
     "item_es": "Artículos de aseo",
     "reported_by_en": "United Nations in Ecuador",
-    "reported_by_es": "Naciones Unidas en Ecuador"
+    "reported_by_es": "Naciones Unidas en Ecuador",
+    "icon": "toothbrush",
+    "estimate_id": ""
   },
   {
     "id": "es-food",
@@ -181,7 +209,9 @@
     "item_en": "Non-perishable food",
     "item_es": "Alimentos no perecibles",
     "reported_by_en": "United Nations in Ecuador",
-    "reported_by_es": "Naciones Unidas en Ecuador"
+    "reported_by_es": "Naciones Unidas en Ecuador",
+    "icon": "can",
+    "estimate_id": ""
   },
   {
     "id": "ba-bedding",
@@ -193,7 +223,9 @@
     "item_en": "Mattresses, sheets and pillows for the shelters",
     "item_es": "Colchones, sábanas y almohadas para los albergues",
     "reported_by_en": "Babahoyo municipality, via La Hora",
-    "reported_by_es": "Municipio de Babahoyo, vía La Hora"
+    "reported_by_es": "Municipio de Babahoyo, vía La Hora",
+    "icon": "pillow",
+    "estimate_id": ""
   },
   {
     "id": "ba-water",
@@ -205,7 +237,9 @@
     "item_en": "Drinking water",
     "item_es": "Agua potable",
     "reported_by_en": "Babahoyo municipality, via La Hora",
-    "reported_by_es": "Municipio de Babahoyo, vía La Hora"
+    "reported_by_es": "Municipio de Babahoyo, vía La Hora",
+    "icon": "water",
+    "estimate_id": ""
   },
   {
     "id": "milagro-water",

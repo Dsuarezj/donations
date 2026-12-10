@@ -1,4 +1,5 @@
 ---
+import Icon from "@components/Icon/Icon.astro";
 import type { Row } from "@content/tables";
 import type { Lang } from "@i18n/config";
 import { pick } from "@i18n/localize";
@@ -11,25 +12,34 @@ interface Props {
   place: Row<"locations">;
   lang: Lang;
   compact?: boolean;
+  // Each figure as a small card with an icon (used in the map drawer).
+  cards?: boolean;
+  // A pulse travels from one figure icon to the next, in a loop.
+  pulse?: boolean;
 }
 
-const { place, lang, compact = false } = Astro.props;
-const t = useTranslations(lang);
+const { place, lang, compact = false, cards = false, pulse = false } = Astro.props;
+const translate = useTranslations(lang);
 const figures = [
-  { value: place.people_affected, label: t("place.people") },
-  { value: place.families_affected, label: t("place.families") },
-  { value: place.homes_affected, label: t("place.homes") },
-  { value: place.sheltered, label: t("place.sheltered") }
-].filter((figure): figure is { value: number; label: string } => Boolean(figure.value));
+  { value: place.people_affected, label: translate("place.people"), icon: "users" },
+  { value: place.families_affected, label: translate("place.families"), icon: "heart" },
+  { value: place.homes_affected, label: translate("place.homes"), icon: "home" },
+  { value: place.sheltered, label: translate("place.sheltered"), icon: "mattress" }
+].filter((figure): figure is { value: number; label: string; icon: string } => Boolean(figure.value));
 const note = pick(place, "figures_note", lang);
 const isOfficial = Boolean(place.official_figures) && place.figures_as_of === officialSnapshot.report.publishedOn;
 ---
 
-<div class:list={["place-figures", compact && "place-figures--compact"]}>
-  <dl>
+<div class:list={["place-figures", compact && "place-figures--compact", cards && "place-figures--cards", pulse && "place-figures--pulse"]}>
+  <dl style={`--n: ${figures.length}`}>
     {
-      figures.map((figure) => (
-        <div>
+      figures.map((figure, index) => (
+        <div style={`--i: ${index}`}>
+          {cards && (
+            <span class="place-figures__icon" aria-hidden="true">
+              <Icon name={figure.icon} />
+            </span>
+          )}
           <dt>{formatNumber(figure.value, lang)}</dt>
           <dd>{figure.label}</dd>
         </div>
@@ -39,7 +49,7 @@ const isOfficial = Boolean(place.official_figures) && place.figures_as_of === of
   {
     place.figures_as_of && (
       <p class="fine-print">
-        {t("place.figuresAsOf", { date: formatDate(place.figures_as_of, lang) })}.{note && ` ${note}`}
+        {translate("place.figuresAsOf", { date: formatDate(place.figures_as_of, lang) })}.{note && ` ${note}`}
         {isOfficial && (
           <>
             {" "}
@@ -66,9 +76,10 @@ const isOfficial = Boolean(place.official_figures) && place.figures_as_of === of
   }
 
   dt {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: var(--step-3);
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1;
     color: var(--number);
     font-variant-numeric: tabular-nums;
@@ -88,5 +99,103 @@ const isOfficial = Boolean(place.official_figures) && place.figures_as_of === of
 
   .place-figures--compact dt {
     font-size: var(--step-2);
+  }
+
+  .place-figures--cards dl {
+    gap: 0.6rem;
+  }
+
+  .place-figures--cards dl > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.7rem;
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+  }
+
+  .place-figures__icon {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: var(--figure-icon, var(--coral));
+    background: var(--figure-icon-bg, color-mix(in srgb, var(--coral) 10%, transparent));
+  }
+
+  /*
+   * The pulse: a ring grows out of each icon in turn, one after another, then starts again.
+   * Each icon waits its turn (--i) in a cycle as long as the number of figures (--n).
+   */
+  .place-figures--pulse .place-figures__icon {
+    position: relative;
+  }
+
+  .place-figures--pulse .place-figures__icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    opacity: 0;
+    animation: figure-pulse calc(var(--n) * 1.1s) ease-out infinite;
+    animation-delay: calc(var(--i) * 1.1s);
+  }
+
+  .place-figures--pulse .place-figures__icon :global(svg) {
+    animation: figure-pop calc(var(--n) * 1.1s) ease-out infinite;
+    animation-delay: calc(var(--i) * 1.1s);
+  }
+
+  @keyframes figure-pulse {
+    0% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    22% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+
+  @keyframes figure-pop {
+    0%,
+    22%,
+    100% {
+      transform: scale(1);
+    }
+    8% {
+      transform: scale(1.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .place-figures--pulse .place-figures__icon::after,
+    .place-figures--pulse .place-figures__icon :global(svg) {
+      animation: none;
+    }
+  }
+
+  .place-figures__icon :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .place-figures--cards dt {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--step-1);
+  }
+
+  .place-figures--cards dd {
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
   }
 </style>

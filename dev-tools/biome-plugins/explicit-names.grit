@@ -1,0 +1,8 @@
+language js
+
+JsIdentifierBinding() as $binding where {
+  $binding <: r"^[A-Za-z_$]$",
+  not $binding <: `i`,
+  not $binding <: within JsImport(),
+  register_diagnostic(span=$binding, message="Use an explicit name: single-letter names are only allowed for the `i` loop index.")
+}

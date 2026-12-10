@@ -16,17 +16,17 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const { national, report, shelters } = officialSnapshot;
 const totals = [
-  { value: national.impacted, label: t("report.impacted") },
-  { value: national.affected, label: t("report.affected") },
-  { value: national.displaced, label: t("report.displaced") },
-  { value: national.deaths, label: t("report.deaths") },
-  { value: national.homesAffected, label: t("report.homesAffected") },
-  { value: national.homesDestroyed, label: t("report.homesDestroyed") },
-  { value: national.cantons, label: t("report.cantons") },
-  { value: national.shelteredPeople, label: t("report.sheltered") }
+  { value: national.impacted, label: translate("report.impacted") },
+  { value: national.affected, label: translate("report.affected") },
+  { value: national.displaced, label: translate("report.displaced") },
+  { value: national.deaths, label: translate("report.deaths") },
+  { value: national.homesAffected, label: translate("report.homesAffected") },
+  { value: national.homesDestroyed, label: translate("report.homesDestroyed") },
+  { value: national.cantons, label: translate("report.cantons") },
+  { value: national.shelteredPeople, label: translate("report.sheltered") }
 ].filter((total) => total.value > 0);
 const provinces = rankProvinces(officialSnapshot);
 ---
@@ -35,10 +35,10 @@ const provinces = rankProvinces(officialSnapshot);
   <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
 
   <p class="fine-print report__source">
-    {t("report.source", { source: officialSourceName(officialSnapshot), date: formatDate(report.publishedOn, lang) })}{" "}
+    {translate("report.source", { source: officialSourceName(officialSnapshot), date: formatDate(report.publishedOn, lang) })}{" "}
     <a href={report.url} target="_blank" rel="noopener">
-      {t("map.openReport")}
-      <span class="visually-hidden">{t("a11y.newTab")}</span>
+      {translate("map.openReport")}
+      <span class="visually-hidden">{translate("a11y.newTab")}</span>
     </a>
   </p>
 
@@ -53,17 +53,17 @@ const provinces = rankProvinces(officialSnapshot);
     }
   </dl>
 
-  <h3>{t("report.provincesHeading")}</h3>
+  <h3>{translate("report.provincesHeading")}</h3>
   <div class="report__table">
     <table>
       <thead>
         <tr>
-          <th scope="col">{t("report.province")}</th>
-          <th scope="col">{t("report.events")}</th>
-          <th scope="col">{t("report.impacted")}</th>
-          <th scope="col">{t("report.displaced")}</th>
-          <th scope="col">{t("report.deaths")}</th>
-          <th scope="col">{t("report.homesAffected")}</th>
+          <th scope="col">{translate("report.province")}</th>
+          <th scope="col">{translate("report.events")}</th>
+          <th scope="col">{translate("report.impacted")}</th>
+          <th scope="col">{translate("report.displaced")}</th>
+          <th scope="col">{translate("report.deaths")}</th>
+          <th scope="col">{translate("report.homesAffected")}</th>
         </tr>
       </thead>
       <tbody>
@@ -86,16 +86,16 @@ const provinces = rankProvinces(officialSnapshot);
   {
     shelters.length > 0 && (
       <>
-        <h3>{t("report.sheltersHeading")}</h3>
+        <h3>{translate("report.sheltersHeading")}</h3>
         <div class="report__table">
           <table>
             <thead>
               <tr>
-                <th scope="col">{t("report.shelter")}</th>
-                <th scope="col">{t("report.province")}</th>
-                <th scope="col">{t("report.openedOn")}</th>
-                <th scope="col">{t("report.families")}</th>
-                <th scope="col">{t("report.people")}</th>
+                <th scope="col">{translate("report.shelter")}</th>
+                <th scope="col">{translate("report.province")}</th>
+                <th scope="col">{translate("report.openedOn")}</th>
+                <th scope="col">{translate("report.families")}</th>
+                <th scope="col">{translate("report.people")}</th>
               </tr>
             </thead>
             <tbody>
@@ -136,9 +136,10 @@ const provinces = rankProvinces(officialSnapshot);
   }
 
   .report__totals dt {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: var(--step-2);
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1;
     color: var(--number);
     font-variant-numeric: tabular-nums;

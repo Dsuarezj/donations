@@ -5,10 +5,12 @@
     "source": "Fuente",
     "sources": "Fuentes",
     "asOf": "al {date}",
+    "step": "Paso {n}",
     "updated": "Actualizado el {date}",
     "close": "Cerrar",
     "home": "Inicio",
-    "back": "Volver"
+    "back": "Volver",
+    "giveMonthly": "Donar cada mes"
   },
   "nav": {
     "menu": "Menú",
@@ -24,6 +26,7 @@
     "native": "Compartir",
     "copy": "Copiar enlace",
     "copied": "Enlace copiado",
+    "floating": "Compartir esta situación",
     "text": "El Niño ha dejado a miles de familias sin nada en Ecuador. Aquí se ve qué hace falta y a dónde llega la ayuda:"
   },
   "categories": {
@@ -65,6 +68,7 @@
     "contactNo": "Buscando contacto en sitio",
     "since": "Emergencia desde el {date}",
     "view": "Ver qué pasa en {name}",
+    "viewShort": "Ver qué está pasando",
     "all": "Todos los lugares",
     "needsHeading": "Qué hace falta aquí",
     "noNeeds": "Estamos confirmando las necesidades con personas que ayudan en la zona.",
@@ -86,7 +90,8 @@
     "alertEvents": "{count} eventos desde el {date}",
     "alertLatest": "Último evento: {date}",
     "openReport": "Abrir el informe oficial",
-    "alertDeath": "1 persona fallecida"
+    "alertDeath": "1 persona fallecida",
+    "noNeedsYet": "Necesidades aún sin confirmar"
   },
   "ledger": {
     "date": "Fecha",
@@ -109,11 +114,26 @@
     "items": "artículos entregados",
     "families": "familias han recibido ayuda",
     "places": "lugares con entregas",
-    "goal": "Meta actual: {amount}"
+    "goal": "Meta actual: {amount}",
+    "goalProgress": "{raised} de {goal} recaudados",
+    "goalDonors": "{count} donantes",
+    "goalDonorsOne": "1 donante",
+    "goalFirst": "Sé la primera persona en donar"
   },
   "giving": {
     "could": "podrían cubrir",
-    "disclaimerLabel": "Sobre estas cifras"
+    "disclaimerLabel": "Sobre estas cifras",
+    "frequency": "Frecuencia",
+    "once": "Una vez",
+    "monthly": "Cada mes",
+    "amount": "Importe",
+    "ctaOnce": "Donar {amount}",
+    "ctaMonthly": "Donar {amount} al mes",
+    "redirect": "Terminarás en WhyDonate, nuestra plataforma de pago segura.",
+    "enterAmount": "Escribe {amount} allí.",
+    "monthlyHint": "Una donación mensual nos permite volver a los mismos lugares. Puedes cambiarla o detenerla cuando quieras.",
+    "fundThis": "Financiar esto",
+    "fundThisCost": "Financiar esto · unos {amount}"
   },
   "updateKind": {
     "campaign": "Campaña",
@@ -134,7 +154,11 @@
   "stream": {
     "notice": "Las publicaciones se cargan desde Instagram (Meta) solo si pulsas el botón. Al cargarlas, Instagram puede guardar cookies.",
     "load": "Cargar publicaciones de Instagram",
-    "openPost": "Abrir publicación en Instagram"
+    "openPost": "Abrir publicación en Instagram",
+    "loadHint": "Las publicaciones de Instagram no se cargan hasta que tú lo decidas.",
+    "next": "Publicaciones siguientes",
+    "previous": "Publicaciones anteriores",
+    "label": "Publicaciones de Instagram"
   },
   "gallery": {
     "open": "Ampliar la foto",
@@ -152,7 +176,10 @@
     "consent": "Cambiar mi elección sobre Instagram",
     "dataDate": "Datos actualizados el {date}",
     "explore": "Explorar",
-    "officialData": "Cifras oficiales: {source}"
+    "officialData": "Cifras oficiales: {source}",
+    "contact": "Contacto",
+    "transparency": "Registro de compras y recibos",
+    "legal": "No somos una organización benéfica registrada. Las donaciones las gestiona WhyDonate."
   },
   "sticky": {
     "text": "Tu ayuda llega a quien la necesita"
@@ -186,5 +213,11 @@
     "title": "Esta página no existe",
     "text": "Puede que el enlace haya cambiado. Desde el inicio puedes ver qué hace falta y a dónde llega la ayuda.",
     "action": "Ir al inicio"
+  },
+  "trust": {
+    "label": "Por qué puedes confiar"
+  },
+  "recurring": {
+    "perMonth": "al mes"
   }
 }

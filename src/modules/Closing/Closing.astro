@@ -15,7 +15,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
 <section id={module.anchor} class="closing" data-theme="ink" data-module="closing">
@@ -33,7 +33,7 @@ const t = useTranslations(lang);
       <ActionLink action={module.action} lang={lang} large primary />
       {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
     </div>
-    {module.share && <Share lang={lang} text={t("share.text")} />}
+    {module.share && <Share lang={lang} text={translate("share.text")} />}
   </div>
   {module.credit && <p class="closing__credit">{module.credit}</p>}
 </section>
@@ -63,7 +63,12 @@ const t = useTranslations(lang);
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(8, 19, 30, 0.86), rgba(8, 19, 30, 0.7) 50%, rgba(8, 19, 30, 0.92));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ink) 86%, transparent),
+      color-mix(in srgb, var(--ink) 70%, transparent) 50%,
+      color-mix(in srgb, var(--ink) 92%, transparent)
+    );
   }
 
   .closing__content {
@@ -88,7 +93,7 @@ const t = useTranslations(lang);
     max-width: 38rem;
     font-size: var(--step-1);
     line-height: 1.45;
-    color: #e3e9ee;
+    color: var(--fg);
   }
 
   .closing :global(.share) {
@@ -100,6 +105,6 @@ const t = useTranslations(lang);
     right: var(--gutter);
     bottom: 0.5rem;
     font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.65);
+    color: color-mix(in srgb, var(--white) 65%, transparent);
   }
 </style>

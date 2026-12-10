@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { type TableName, tables } from "./content/tables";
 import { tableLoader } from "./gateways/table-loader";
-import { tables, type TableName } from "./content/tables";
 import { pageSchema } from "./minga/schema";
 
 function table<Name extends TableName>(name: Name) {

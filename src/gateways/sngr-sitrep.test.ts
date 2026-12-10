@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 import { findSnapshotProblems, parseSitrep, rankReportCandidates } from "./sngr-sitrep";
 
 const text = readFileSync("tests/fixtures/sngr-sitrep-129.txt", "utf8");

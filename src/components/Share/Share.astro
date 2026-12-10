@@ -6,10 +6,12 @@ import { useTranslations } from "@i18n/ui";
 interface Props {
   lang: Lang;
   text: string;
+  /** One button: the device share sheet, or copy the link where there is none. */
+  compact?: boolean;
 }
 
-const { lang, text } = Astro.props;
-const t = useTranslations(lang);
+const { lang, text, compact = false } = Astro.props;
+const translate = useTranslations(lang);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const encodedUrl = encodeURIComponent(url);
 const encodedText = encodeURIComponent(text);
@@ -21,30 +23,39 @@ const targets = [
 ];
 ---
 
-<div class="share" data-share data-share-text={text} data-share-url={url}>
-  <button type="button" class="btn btn--ghost" data-share-native hidden>
-    <Icon name="share" />
-    <span>{t("share.native")}</span>
-  </button>
-  <ul role="list" class="share__targets">
-    {
-      targets.map((target) => (
-        <li>
-          <a href={target.href} target="_blank" rel="noopener" class="share__target">
-            {target.label}
-            <span class="visually-hidden">{t("a11y.newTab")}</span>
-          </a>
-        </li>
-      ))
-    }
-    <li>
-      <button type="button" class="share__target" data-share-copy data-copied={t("share.copied")}>
-        <Icon name="link" />
-        <span data-share-copy-label>{t("share.copy")}</span>
+{
+  compact ? (
+    <button type="button" class="btn btn--ghost btn--block" data-share-compact data-share-text={text} data-share-url={url} data-copied={translate("share.copied")}>
+      <Icon name="share" />
+      <span data-share-compact-label>{translate("share.native")}</span>
+    </button>
+  ) : (
+    <div class="share" data-share data-share-text={text} data-share-url={url}>
+      <button type="button" class="btn btn--ghost" data-share-native hidden>
+        <Icon name="share" />
+        <span>{translate("share.native")}</span>
       </button>
-    </li>
-  </ul>
-</div>
+      <ul role="list" class="share__targets">
+        {
+          targets.map((target) => (
+            <li>
+              <a href={target.href} target="_blank" rel="noopener" class="share__target">
+                {target.label}
+                <span class="visually-hidden">{translate("a11y.newTab")}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <button type="button" class="share__target" data-share-copy data-copied={translate("share.copied")}>
+            <Icon name="link" />
+            <span data-share-copy-label>{translate("share.copy")}</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  )
+}
 
 <style>
   .share {
@@ -86,25 +97,33 @@ const targets = [
 </style>
 
 <script>
+  import { canShareNatively, copyLink, shareNatively } from "@components/Share/share-link";
+
   for (const share of document.querySelectorAll<HTMLElement>("[data-share]")) {
     const text = share.dataset.shareText ?? "";
     const url = share.dataset.shareUrl ?? location.href;
     const nativeButton = share.querySelector<HTMLButtonElement>("[data-share-native]");
     const copyButton = share.querySelector<HTMLButtonElement>("[data-share-copy]");
 
-    if (nativeButton && typeof navigator.share === "function") {
+    if (nativeButton && canShareNatively()) {
       nativeButton.hidden = false;
-      nativeButton.addEventListener("click", () => {
-        navigator.share({ title: document.title, text, url }).catch(() => {});
-      });
+      nativeButton.addEventListener("click", () => shareNatively(text, url));
     }
 
-    copyButton?.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(url);
-      const label = copyButton.querySelector("[data-share-copy-label]");
-      if (label) {
-        label.textContent = copyButton.dataset.copied ?? "";
+    copyButton?.addEventListener("click", () =>
+      copyLink(url, copyButton.querySelector("[data-share-copy-label]"), copyButton.dataset.copied ?? "")
+    );
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-share-compact]")) {
+    const text = button.dataset.shareText ?? "";
+    const url = button.dataset.shareUrl ?? location.href;
+    button.addEventListener("click", () => {
+      if (canShareNatively()) {
+        shareNatively(text, url);
+        return;
       }
+      copyLink(url, button.querySelector("[data-share-compact-label]"), button.dataset.copied ?? "");
     });
   }
 </script>
