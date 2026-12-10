@@ -16,7 +16,6 @@ Cada decisión con su motivo, para no reabrirlas sin contexto.
 | Mapa con Leaflet y contornos de Natural Earth servidos desde el sitio | Sin teselas de terceros: ninguna petición externa al ver el mapa. El archivo `src/assets/maps/ecuador.json` (58 KB) tiene las 24 provincias y el contorno de Colombia y Perú |
 | La portada muestra solo lugares de impacto crítico y alto | El resto y todos los puntos del informe oficial están en la página «Situación» |
 | «Así se ve la emergencia» por eventos | Una tarjeta por lugar crítico o alto con su último evento, como máximo seis, ordenadas del más reciente al más antiguo. Galápagos entra igual que el resto |
-| Fotos encontradas automáticamente se guardan sin publicar | La regla de no mostrar niños identificables exige que una persona revise cada foto antes de poner `published: true` |
 | Sin analítica ni cookies propias | Coherencia con una campaña basada en la confianza |
 | Sin correo de contacto por ahora | La responsable está identificada en la página de WhyDonate, desde donde se la puede contactar. Conviene añadir un correo antes de lanzar si alguien pide ejercer sus derechos de privacidad |
 | Estado «campaña iniciando» | Aún no hay entregas. La página lo dice en lugar de mostrar ceros o cifras inventadas |

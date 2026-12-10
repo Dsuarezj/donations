@@ -8,6 +8,7 @@ export const crisisMapSchema = moduleBase.extend({
   heading: localized,
   lead: localized.optional(),
   severities: z.array(z.enum(severities)).default([...severities]),
+  limit: z.number().int().positive().optional(),
   alerts: z.boolean().default(true),
   action: action.optional()
 });

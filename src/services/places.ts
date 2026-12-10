@@ -8,6 +8,10 @@ export function placesWithSeverity(places: Row<"locations">[], severities: reado
   return places.filter((place) => severities.includes(place.severity));
 }
 
+export function mostSevere(places: Row<"locations">[], limit: number): Row<"locations">[] {
+  return [...places].sort((first, second) => SEVERITY_ORDER[first.severity] - SEVERITY_ORDER[second.severity]).slice(0, limit);
+}
+
 export const URGENCY_ORDER: Record<Row<"needs">["urgency"], number> = { critical: 0, high: 1, medium: 2 };
 
 export function openNeeds(needs: Row<"needs">[], locationId?: string): Row<"needs">[] {

@@ -32,12 +32,6 @@ Además hay una imagen satelital de **Copernicus** (Unión Europea), publicada e
 - Lugar y fecha: alrededores de Babahoyo, 16 de noviembre de 2026
 - Uso: tarjeta de Babahoyo en «Así se ve la emergencia», galería
 
-## Búsqueda automática
-
-`npm run sync:media` se ejecuta en cada despliegue. Para cada lugar de impacto crítico o alto busca en Wikimedia Commons `<cantón> Ecuador`, se queda con las imágenes con licencia reutilizable (CC0, dominio público, «Attribution», CC BY o CC BY-SA) tomadas desde 21 días antes del último evento y que hablan de inundaciones, y las guarda en `src/assets/photos/commons-*.jpg` con una fila en `gallery` y **`published: false`**.
-
-Antes de publicarlas, una persona tiene que comprobar que la foto es de esta emergencia y que no aparecen niños ni personas identificables, y completar `alt_es`, `caption_es` y `caption_en`.
-
 ## Lo que se descartó y por qué
 
 - **Fotos de prensa** (AFP, EFE, El Universo, El Comercio, Primicias): tienen copyright. No se pueden usar sin permiso por escrito.

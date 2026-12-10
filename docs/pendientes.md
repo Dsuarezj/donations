@@ -6,7 +6,6 @@
 - [ ] **Coordenadas.** Las de `locations.json` son aproximadas, del centro de cada población. Conviene comprobarlas en un mapa.
 - [ ] **Fotos propias** de San Vicente y del resto de lugares, y de las primeras entregas.
 - [ ] **Publicaciones de Instagram** para cada lugar (tabla `stream`). Hoy está vacía: con o sin consentimiento se muestran las fuentes y las etiquetas.
-- [ ] **Revisar fotos candidatas.** Las filas de `gallery` con `published: false` y `id` `commons-*` las añadió la búsqueda automática y esperan revisión.
 - [ ] **Permiso para fotos de impacto** de San Vicente, Esmeraldas y Santa Cruz (GAD municipales, Bomberos de Manta). Con permiso por escrito pueden ir en la portada.
 - [ ] **Puntos de acopio.** Los tres publicados son anuncios institucionales (`official`). Ninguno está verificado por contactos propios todavía.
 - [ ] **Contactos en sitio.** Solo San Vicente tiene `field_contact: true`.

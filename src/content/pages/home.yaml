@@ -92,6 +92,7 @@ modules:
       es: "Los lugares con impacto crítico y alto. Toca un punto para ver cuántas familias están afectadas y qué necesitan. Las cifras se actualizan con cada informe oficial."
       en: "The places with critical and high impact. Tap a point to see how many families are affected and what they need. Figures are updated with each official report."
     severities: [critical, high]
+    limit: 5
     alerts: false
     action:
       label: { es: "Ver todos los puntos del informe oficial", en: "See every point in the official report" }

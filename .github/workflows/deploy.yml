@@ -36,16 +36,13 @@ jobs:
       - name: Refresh official figures from SNGR
         run: npm run sync:official
 
-      - name: Find licensed photos of the latest events
-        run: npm run sync:media
-
       - name: Save refreshed data
         run: |
-          git add src/data src/assets/photos
+          git add src/data
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "data: refresh official figures and photos"
+            git commit -m "data: refresh official figures"
             git push || echo "Could not push the refreshed data; this build still uses it."
           fi
 

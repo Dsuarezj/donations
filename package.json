@@ -15,7 +15,6 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "sync:official": "node scripts/sync-official.ts",
-    "sync:media": "node scripts/sync-media.ts",
     "export:sheets": "node scripts/export-sheets-csv.ts",
     "icons": "node scripts/generate-icons.js"
   },

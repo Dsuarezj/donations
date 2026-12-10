@@ -22,7 +22,6 @@ npm test               # tests unitarios (vitest)
 npm run build          # astro check + build en dist/
 npm run preview        # sirve dist/ con el service worker activo
 npm run sync:official  # actualiza las cifras oficiales desde la SNGR
-npm run sync:media     # busca fotos con licencia abierta en Wikimedia Commons
 npm run export:sheets  # exporta las tablas a CSV para Google Sheets
 npm run icons          # regenera los iconos PNG
 ```

@@ -13,12 +13,12 @@ src/
   modules/<Nombre>/        Un módulo por carpeta: .astro, .schema.ts y, si hace falta, .ts
   components/              Piezas compartidas entre módulos
   assets/maps/ecuador.json Contornos del mapa (Natural Earth, dominio público)
-  gateways/                Lectura de fuentes externas: tablas, parser de la SNGR y Wikimedia Commons
+  gateways/                Lectura de fuentes externas: tablas y parser de la SNGR
   services/                Lógica sin interfaz: enlaces, lugares, cuentas, cifras oficiales, redes
   i18n/                    Idiomas, textos de interfaz y rutas
   layouts/, pages/         Layout base y rutas
 integrations/pwa.ts        Genera sw.js al construir
-scripts/                   Sincronización oficial y de fotos, exportación a CSV, iconos
+scripts/                   Sincronización oficial, exportación a CSV, iconos
 ```
 
 Los scripts de `scripts/` se ejecutan con Node sin compilar, así que los módulos de `src/` que usan importan con rutas relativas y extensión `.ts`, no con alias `@`.
@@ -27,7 +27,7 @@ Los scripts de `scripts/` se ejecutan con Node sin compilar, así que los módul
 
 `CrisisMap` usa Leaflet con los contornos de `src/assets/maps/ecuador.json`: las 24 provincias de Ecuador (Natural Earth 10m) y el contorno de Colombia y Perú (50m), simplificados y con tres decimales. No carga teselas ni hace peticiones fuera del sitio. Para regenerarlo, descarga `ne_10m_admin_1_states_provinces` y `ne_50m_admin_0_countries` de Natural Earth, filtra Ecuador y sus vecinos, simplifica (tolerancia 0,004 y 0,02) y guarda cada polígono con `properties: { kind: "province" | "neighbour", name }`.
 
-El módulo acepta `severities` (qué lugares mostrar) y `alerts` (si añade los puntos nuevos del informe oficial).
+El módulo acepta `severities` (qué lugares mostrar), `limit` (cuántos aparecen en la lista, de los más críticos a los menos críticos; el mapa muestra todos) y `alerts` (si añade los puntos nuevos del informe oficial).
 
 ## Consentimiento
 

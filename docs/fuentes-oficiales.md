@@ -27,12 +27,6 @@ Claves disponibles para `official_key`: `impacted`, `affected`, `displaced`, `de
 
 La página «Situación» (`situation.yaml`) muestra todo lo de la instantánea: el mapa con todos los lugares y los nuevos puntos, los totales nacionales, la tabla por provincia y los albergues abiertos.
 
-## Fotos (automático, después del informe)
-
-En cada despliegue, después de `sync:official`, el workflow ejecuta `npm run sync:media`, que busca fotos en Wikimedia Commons (`src/gateways/wikimedia-commons.ts`, API pública sin clave) para cada lugar publicado (incluidos los creados automáticamente). Se guardan sin publicar; ver `docs/imagenes.md`.
-
-Si una búsqueda falla, el script lo avisa y sigue; nunca rompe el despliegue. El test de Commons usa una respuesta real guardada en `tests/fixtures/commons-babahoyo.json`.
-
 ## Otras fuentes usadas en los textos
 
 | Fuente | Para qué |

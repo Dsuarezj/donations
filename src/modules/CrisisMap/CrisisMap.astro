@@ -13,7 +13,7 @@ import type { ModuleOf } from "@minga/schema";
 import { getOfficialAlerts, getPlaces, getRows, officialSnapshot } from "@services/content";
 import { getPlaceHref } from "@services/links";
 import { officialSourceName } from "@services/official";
-import { openNeeds, placesWithSeverity } from "@services/places";
+import { mostSevere, openNeeds, placesWithSeverity } from "@services/places";
 import { formatDate, formatNumber } from "@utils/format";
 
 interface Props {
@@ -27,8 +27,10 @@ const { module, context } = Astro.props;
 const { lang } = context;
 const t = useTranslations(lang);
 const allNeeds = await getRows("needs");
+const severePlaces = placesWithSeverity(await getPlaces(), module.severities);
+const listedPlaces = module.limit ? mostSevere(severePlaces, module.limit) : severePlaces;
 const places = await Promise.all(
-  placesWithSeverity(await getPlaces(), module.severities).map(async (place) => ({
+  severePlaces.map(async (place) => ({
     place,
     href: await getPlaceHref(place.id, lang),
     needs: openNeeds(allNeeds, place.id).slice(0, 3)
@@ -92,7 +94,7 @@ const mapData = {
     <div class="crisis-map__side">
       <ul class="crisis-map__places" role="list">
         {
-          places.map(({ place }) => (
+          listedPlaces.map((place) => (
             <li>
               <button type="button" class="crisis-map__place" data-place-open={place.id}>
                 <span class:list={["map-pin", `map-pin--${place.severity}`]} aria-hidden="true" />
