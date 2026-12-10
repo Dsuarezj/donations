@@ -8,13 +8,13 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "rm -f .astro/data-store.json && astro dev",
     "start": "astro dev",
     "check": "astro check",
     "lint": "biome check .",
     "lint:write": "biome check . --write --reporter=summary",
     "test": "vitest run",
-    "build": "biome check . && astro check && astro build",
+    "build": "rm -f .astro/data-store.json && biome check . && astro check && astro build",
     "preview": "astro preview",
     "sync:official": "node scripts/sync-official.ts && biome format --write src/data",
     "export:sheets": "node scripts/export-sheets-csv.ts",
