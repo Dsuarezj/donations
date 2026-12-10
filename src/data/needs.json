@@ -1118,5 +1118,61 @@
     "item_es": "Alimentos no perecibles",
     "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
     "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
+  },
+  {
+    "id": "guayaquil-water",
+    "location_id": "guayaquil",
+    "category": "water",
+    "urgency": "critical",
+    "status": "needed",
+    "updated_on": "2026-12-09",
+    "item_es": "Agua segura para beber",
+    "item_en": "Safe drinking water",
+    "note_es": "",
+    "note_en": "",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+  },
+  {
+    "id": "guayaquil-hygiene",
+    "location_id": "guayaquil",
+    "category": "hygiene",
+    "urgency": "high",
+    "status": "needed",
+    "updated_on": "2026-12-09",
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
+    "note_es": "",
+    "note_en": "",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+  },
+  {
+    "id": "guayaquil-baby",
+    "location_id": "guayaquil",
+    "category": "baby",
+    "urgency": "high",
+    "status": "needed",
+    "updated_on": "2026-12-09",
+    "item_es": "Pañales y pañitos húmedos",
+    "item_en": "Nappies and wet wipes",
+    "note_es": "",
+    "note_en": "",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+  },
+  {
+    "id": "guayaquil-food",
+    "location_id": "guayaquil",
+    "category": "food",
+    "urgency": "high",
+    "status": "needed",
+    "updated_on": "2026-12-09",
+    "item_es": "Alimentos no perecibles",
+    "item_en": "Non-perishable food",
+    "note_es": "",
+    "note_en": "",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
   }
 ]
