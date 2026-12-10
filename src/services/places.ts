@@ -15,3 +15,15 @@ export function openNeeds(needs: Row<"needs">[], locationId?: string): Row<"need
     .filter((need) => need.status !== "covered" && (!locationId || need.location_id === locationId))
     .sort((first, second) => URGENCY_ORDER[first.urgency] - URGENCY_ORDER[second.urgency]);
 }
+
+/** The icon drawn for a need: its own, or its category's when it has none. */
+export function needIcon(need: Pick<Row<"needs">, "icon" | "category">): string {
+  return need.icon ?? need.category;
+}
+
+/** Every open need across all places, once each: the same item (by its English name) asked for in two places counts once. */
+export function distinctNeeds(needs: Row<"needs">[]): Row<"needs">[] {
+  return openNeeds(needs).filter(
+    (need, index, list) => list.findIndex((other) => other.item_en.trim().toLowerCase() === need.item_en.trim().toLowerCase()) === index
+  );
+}

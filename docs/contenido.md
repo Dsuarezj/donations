@@ -17,11 +17,13 @@ No hay que tocar código: aparecen el marcador en el mapa, la tarjeta en la list
 
 ## La historia de un lugar
 
-Campos `story_es` y `story_en` de `locations`. Párrafos separados por una línea en blanco. Tres párrafos bastan: qué pasó, cómo está la gente ahora, qué estamos haciendo allí. Actualiza `updated_on`.
+Campos `story_es` y `story_en` de `locations`. Párrafos separados por una línea en blanco. Dos párrafos cortos bastan (unas 60–80 palabras en total): qué pasó y cómo está la gente ahora. El primero se muestra más grande. No repitas que buscamos contacto: ya lo dice la etiqueta de contacto. Actualiza `updated_on`.
 
 ## Necesidades
 
-Tabla `needs`: una fila por artículo, con `location_id`, `category`, `urgency`, `status` y `reported_by_*`.
+Tabla `needs`: una fila por artículo, con `location_id`, `category`, `icon`, `urgency`, `status` y `reported_by_*`.
+
+Cada necesidad lleva su propio `icon`, porque la portada las muestra todas juntas y dos no pueden compartir dibujo (un test lo comprueba). Iconos disponibles: `nappy`, `pad`, `medkit`, `soap`, `blanket`, `spray`, `onesie`, `deodorant`, `mattress`, `pill`, `toothbrush`, `bottle`, `can`, `pillow`, y también los de categoría (`health`, `clothing`, `water`, `food`…). Si falta uno, se dibuja en `src/components/Icon/Icon.astro`. Si `icon` va vacío se usa el de la categoría. La misma necesidad en dos lugares (mismo `item_en`) sale una sola vez en la portada, así que puede repetir icono.
 
 - `reported_by` es obligatorio en la práctica: di si lo cuenta un contacto propio o una fuente pública.
 - Cuando algo se cubre, cambia `status` a `partial` o `covered` en lugar de borrar la fila. Las `covered` dejan de mostrarse.

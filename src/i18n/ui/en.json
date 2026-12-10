@@ -26,6 +26,7 @@
     "native": "Share",
     "copy": "Copy link",
     "copied": "Link copied",
+    "floating": "Share this situation",
     "text": "El Niño has left thousands of families in Ecuador with nothing. See what is needed and where the aid arrives:"
   },
   "categories": {
@@ -67,6 +68,7 @@
     "contactNo": "Looking for an on-site contact",
     "since": "Emergency since {date}",
     "view": "See what is happening in {name}",
+    "viewShort": "See what is happening",
     "all": "All places",
     "needsHeading": "What is needed here",
     "noNeeds": "We are confirming needs with people helping in the area.",
@@ -153,7 +155,10 @@
     "notice": "Posts load from Instagram (Meta) only if you click the button. Loading them allows Instagram to store cookies.",
     "load": "Load Instagram posts",
     "openPost": "Open post on Instagram",
-    "loadHint": "Instagram posts stay hidden until you choose to load them."
+    "loadHint": "Instagram posts stay hidden until you choose to load them.",
+    "next": "Next posts",
+    "previous": "Previous posts",
+    "label": "Instagram posts"
   },
   "gallery": {
     "open": "Enlarge photo",
@@ -216,5 +221,8 @@
   },
   "trust": {
     "label": "Why you can trust this"
+  },
+  "recurring": {
+    "perMonth": "a month"
   }
 }

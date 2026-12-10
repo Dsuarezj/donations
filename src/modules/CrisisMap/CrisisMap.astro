@@ -2,7 +2,6 @@
 import ActionLink from "@components/ActionLink.astro";
 import Icon from "@components/Icon/Icon.astro";
 import ContactBadge from "@components/Place/ContactBadge.astro";
-import NeedList from "@components/Place/NeedList.astro";
 import PlaceFigures from "@components/Place/PlaceFigures.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize, pick } from "@i18n/localize";
@@ -13,7 +12,7 @@ import type { ModuleOf } from "@minga/schema";
 import { getOfficialAlerts, getPlaces, getRows, officialSnapshot } from "@services/content";
 import { getPlaceHref } from "@services/links";
 import { officialSourceName } from "@services/official";
-import { openNeeds, placesWithSeverity } from "@services/places";
+import { needIcon, openNeeds, placesWithSeverity } from "@services/places";
 import { formatDate, formatNumber } from "@utils/format";
 
 interface Props {
@@ -60,8 +59,9 @@ const severityCounts = module.severities
 const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: { donate: "monthly" as const } };
 const mapData = {
   attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
-  // On desktop the split layout shows the whole of Ecuador, the Galápagos included, not just the places.
-  frame: split ? ([[-5.5, -91.6], [1.45, -75.4]] as [[number, number], [number, number]]) : undefined,
+  // On desktop the split layout frames the affected coast, from Esmeraldas down to Milagro; the Galápagos
+  // places go in their own small map in a corner (see CrisisMap.ts).
+  frame: split ? ([[-2.5, -80.9], [1.15, -78.9]] as [[number, number], [number, number]]) : undefined,
   places: places.map(({ place }) => ({
     id: place.id,
     name: pick(place, "name", lang),
@@ -240,36 +240,70 @@ const mapData = {
   }
 
   <dialog class="place-drawer" data-place-drawer data-theme="paper">
+    {
+      places.map(({ place, href, needs }) => (
+        <article data-place-panel={place.id} hidden>
+          <header class="place-drawer__head" data-theme="ink">
+            <span class:list={["place-drawer__severity", `place-drawer__severity--${place.severity}`]}>
+              {t(`severity.${place.severity}`)}
+            </span>
+            <h3>{pick(place, "name", lang)}</h3>
+            <p class="place-drawer__meta">
+              <span>
+                <Icon name="pin" />
+                {pick(place, "region", lang)}
+              </span>
+              {place.event_date && (
+                <span>
+                  <Icon name="clock" />
+                  {t("place.since", { date: formatDate(place.event_date, lang) })}
+                </span>
+              )}
+            </p>
+          </header>
+
+          <div class="place-drawer__body">
+            <p class="place-drawer__headline">{pick(place, "headline", lang)}</p>
+            <PlaceFigures place={place} lang={lang} compact cards />
+
+            <section class="place-drawer__needs">
+              <h4>{t("map.topNeeds")}</h4>
+              {needs.length > 0 ? (
+                <ul role="list">
+                  {needs.map((need) => (
+                    <li>
+                      <span class="place-drawer__need-icon" aria-hidden="true">
+                        <Icon name={needIcon(need)} />
+                      </span>
+                      <span class="place-drawer__need-name">{pick(need, "item", lang)}</span>
+                      <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
+                        {need.status === "partial" ? t("needStatus.partial") : t(`urgency.${need.urgency}`)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="fine-print">{t("place.noNeeds")}</p>
+              )}
+            </section>
+
+            <ContactBadge confirmed={place.field_contact} lang={lang} />
+          </div>
+
+          <footer class="place-drawer__actions">
+            <ActionLink action={donate} lang={lang} block large />
+            <a class="text-link place-drawer__more" href={href}>
+              {t("common.learnMore")}
+              <Icon name="arrow" />
+            </a>
+          </footer>
+        </article>
+      ))
+    }
     <button type="button" class="place-drawer__close" data-place-close>
       <span class="visually-hidden">{t("common.close")}</span>
       <Icon name="close" />
     </button>
-    {
-      places.map(({ place, href, needs }) => (
-        <article data-place-panel={place.id} hidden>
-          <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
-          <h3>{pick(place, "name", lang)}</h3>
-          <p class="place-drawer__region">
-            {pick(place, "region", lang)}
-            {place.event_date && ` · ${t("place.since", { date: formatDate(place.event_date, lang) })}`}
-          </p>
-          <p class="place-drawer__headline">{pick(place, "headline", lang)}</p>
-          <PlaceFigures place={place} lang={lang} compact />
-          <div class="place-drawer__needs">
-            <h4>{t("map.topNeeds")}</h4>
-            {needs.length > 0 ? <NeedList needs={needs} lang={lang} /> : <p class="fine-print">{t("place.noNeeds")}</p>}
-          </div>
-          <ContactBadge confirmed={place.field_contact} lang={lang} />
-          <div class="place-drawer__actions">
-            <a class="btn btn--solid btn--block" href={href}>
-              {t("common.learnMore")}
-              <Icon name="arrow" />
-            </a>
-            <ActionLink action={donate} lang={lang} block />
-          </div>
-        </article>
-      ))
-    }
   </dialog>
 
   <script type="application/json" data-map-data set:html={JSON.stringify(mapData)} />
@@ -439,83 +473,203 @@ const mapData = {
     inset: auto 0 0 0;
     width: 100%;
     max-width: none;
-    max-height: 88dvh;
+    max-height: 90dvh;
     margin: 0;
-    padding: 1.5rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+    padding: 0;
     border: 0;
     border-radius: 22px 22px 0 0;
     background: var(--bg);
     color: var(--fg);
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .place-drawer::backdrop {
-    background: rgba(8, 19, 30, 0.6);
+    background: rgba(6, 18, 31, 0.6);
+    backdrop-filter: blur(2px);
   }
 
   .place-drawer article {
-    display: grid;
-    justify-items: start;
-    gap: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
   }
 
-  .place-drawer article > :global(*) {
-    max-width: 100%;
+  /* Navy header, like the dark sections of the page. */
+  .place-drawer__head {
+    display: grid;
+    justify-items: start;
+    gap: 0.6rem;
+    padding: 1.6rem var(--gutter) 1.5rem;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .place-drawer__severity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .place-drawer__severity::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #ff5a3c;
+    box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.25);
+  }
+
+  .place-drawer__severity--high::before {
+    background: #f5a524;
+    box-shadow: 0 0 0 4px rgba(245, 165, 36, 0.25);
   }
 
   .place-drawer h3 {
-    font-size: var(--step-3);
     padding-right: 3rem;
+    font-size: var(--step-3);
+    line-height: 1.05;
+    color: #fff;
   }
 
-  .place-drawer__region {
-    margin-top: -0.6rem;
+  .place-drawer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
     font-size: var(--step--1);
     font-weight: 600;
     color: var(--fg-muted);
   }
 
+  .place-drawer__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .place-drawer__meta :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .place-drawer__body {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 1.5rem var(--gutter);
+  }
+
+  .place-drawer__body > :global(*) {
+    max-width: 100%;
+  }
+
+  .place-drawer__body > :global(.place-figures) {
+    width: 100%;
+  }
+
   .place-drawer__headline {
     font-size: var(--step-1);
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .place-drawer__needs {
     display: grid;
-    gap: 0.6rem;
+    gap: 0.75rem;
     width: 100%;
-    padding: 1rem;
-    border-radius: var(--radius-small);
-    background: var(--sand);
   }
 
   .place-drawer__needs h4 {
     margin: 0;
-    font-size: var(--step--1);
+    font-size: 0.78rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--fg-muted);
   }
 
-  .place-drawer__actions {
+  .place-drawer__needs ul {
     display: grid;
-    gap: 0.6rem;
-    width: 100%;
-    margin-top: 0.5rem;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .place-drawer__needs li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem 0.6rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+  }
+
+  /* The same coral icon circle as the needs grid on the home page. */
+  .place-drawer__need-icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: var(--coral);
+    background: rgba(214, 59, 33, 0.1);
+  }
+
+  .place-drawer__need-icon :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .place-drawer__need-name {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .place-drawer__needs .chip {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .place-drawer__actions {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+    margin-top: auto;
+    padding: 1rem var(--gutter) calc(1.1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .place-drawer__more {
+    color: var(--fg);
   }
 
   .place-drawer__close {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 1.25rem;
+    right: 1.25rem;
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 999px;
-    background: var(--card);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
     cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .place-drawer__close:hover {
+    background: rgba(255, 255, 255, 0.18);
   }
 
   /*
@@ -741,7 +895,7 @@ const mapData = {
 
   @media (max-width: 35.99rem) {
     .crisis-map--split .crisis-map__canvas {
-      height: 19rem;
+      height: 26rem;
     }
   }
 
@@ -934,23 +1088,81 @@ const mapData = {
     }
 
     .crisis-map--split .crisis-map__canvas {
-      height: clamp(22rem, 55vh, 32rem);
+      height: clamp(28rem, 72vh, 42rem);
       border: 0;
       border-radius: 0;
     }
 
     .place-drawer {
       inset: 0 0 0 auto;
-      width: 28rem;
+      width: 30rem;
       height: 100dvh;
       max-height: none;
-      padding: 2rem;
       border-radius: 0;
+    }
+
+    .place-drawer__head {
+      padding: 2rem 2rem 1.75rem;
+    }
+
+    .place-drawer__body {
+      padding: 1.75rem 2rem;
+    }
+
+    .place-drawer__actions {
+      padding: 1.1rem 2rem 1.4rem;
     }
   }
 </style>
 
 <style is:global>
+  /* The small Galápagos map in the corner of the crisis map. */
+  .map-inset {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    z-index: 800;
+    width: 8rem;
+    height: 6rem;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px -6px rgba(6, 18, 31, 0.45);
+    cursor: default;
+  }
+
+  .map-inset__canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-inset__label {
+    position: absolute;
+    top: 0.35rem;
+    left: 0.45rem;
+    z-index: 800;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(6, 18, 31, 0.78);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+
+  @media (min-width: 62rem) {
+    .map-inset {
+      bottom: 1.25rem;
+      left: max(1.25rem, calc((100vw - var(--wrap)) / 2));
+      width: 14rem;
+      height: 10rem;
+    }
+
+    .map-inset__label {
+      font-size: 0.78rem;
+    }
+  }
   .map-pin {
     display: block;
     width: 0.85rem;

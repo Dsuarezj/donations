@@ -7,47 +7,51 @@ modules:
     primary:
       label: { es: "Donar para este lugar", en: "Donate for this place" }
       to: { donate: monthly }
-  - type: place-story
-    heading: { es: "Qué pasó en {place}", en: "What happened in {place}" }
-    sourcesHeading: { es: "Fuentes", en: "Sources" }
   - type: needs-board
     anchor: needs
-    theme: sand
+    theme: paper
     eyebrow: { es: "Qué hace falta", en: "What is needed" }
-    heading: { es: "Qué hace falta aquí", en: "What is needed here" }
+    heading: { es: "Esto es lo que piden en {place}", en: "This is what {place} is asking for" }
+    lead:
+      es: "Lo piden quienes ayudan en la zona. Tu donación lo compra."
+      en: "People helping on the ground ask for it. Your donation buys it."
     action:
       label: { es: "Ayudar a cubrir esta lista", en: "Help cover this list" }
       to: { donate: monthly }
+  - type: place-story
+    theme: paper
+    heading: { es: "Qué pasó", en: "What happened" }
+    sourcesHeading: { es: "Fuentes", en: "Sources" }
+  - type: story-stream
+    anchor: stream
+    theme: ink
+    eyebrow: { es: "En redes", en: "On social media" }
+    heading: { es: "Lo que se comparte desde {place}", en: "Shared from {place}" }
+    limit: 6
   - type: ledger
     anchor: deliveries
+    theme: paper
     eyebrow: { es: "Entregas", en: "Deliveries" }
     heading: { es: "Lo que hemos entregado aquí", en: "What we have delivered here" }
-    emptyTitle: { es: "Todavía no hay entregas en este lugar", en: "There are no deliveries in this place yet" }
+    emptyTitle: { es: "Aún no hay entregas aquí", en: "No deliveries here yet" }
     emptyText:
-      es: "Cuando hagamos la primera, verás aquí estos datos de cada compra:"
-      en: "When we make the first one, you will see these details for every purchase:"
+      es: "Cada compra aparecerá aquí con su fecha, su importe y su recibo."
+      en: "Every purchase will appear here with its date, amount and receipt."
     action:
       label: { es: "Ver todas las compras", en: "See all purchases" }
       to: { page: transparency }
   - type: gallery
-    theme: sand
+    theme: paper
     eyebrow: { es: "Fotos", en: "Photos" }
     heading: { es: "Imágenes de la zona", en: "Images from the area" }
-  - type: story-stream
-    anchor: stream
-    eyebrow: { es: "En redes", en: "On social media" }
-    heading: { es: "Lo que se cuenta desde {place}", en: "What is being shared from {place}" }
-    lead:
-      es: "Publicaciones reales de Instagram sobre la situación en {place}."
-      en: "Real Instagram posts about the situation in {place}."
-    limit: 6
   - type: testimonials
     eyebrow: { es: "Voces", en: "Voices" }
     heading: { es: "Lo que nos cuentan", en: "What people tell us" }
   - type: updates
+    theme: paper
     eyebrow: { es: "Bitácora", en: "Field log" }
-    heading: { es: "Novedades de este lugar", en: "News from this place" }
+    heading: { es: "Novedades de aquí", en: "News from here" }
   - type: place-list
-    theme: sand
+    theme: ink
     eyebrow: { es: "Otros lugares", en: "Other places" }
-    heading: { es: "La emergencia no está en un solo punto", en: "The emergency is not in a single place" }
+    heading: { es: "La emergencia no está en un solo punto", en: "The emergency is not in one place" }

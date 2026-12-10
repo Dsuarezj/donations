@@ -128,6 +128,7 @@ export const tables = {
     id: text,
     location_id: text,
     category: z.enum(categories),
+    icon: optionalText,
     urgency: z.enum(urgencies),
     status: z.enum(["needed", "partial", "covered"]),
     updated_on: date,

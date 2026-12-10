@@ -70,6 +70,16 @@ modules:
       sourceName: { es: "Naciones Unidas en Ecuador, Flash Update n.º 02", en: "Naciones Unidas en Ecuador, Flash Update n.º 02" }
       sourceUrl: "https://reliefweb.int/report/ecuador/ecuador-enos-lluvia-e-inundaciones-flash-update-no-02-al-17-de-noviembre-2026"
 
+  - type: story-stream
+    anchor: stream
+    theme: ink
+    eyebrow: { es: "En imágenes", en: "In pictures" }
+    heading: { es: "Así se ve la emergencia", en: "What the emergency looks like" }
+    lead:
+      es: "Publicaciones reales de Instagram desde los lugares más golpeados de Ecuador."
+      en: "Real Instagram posts from the hardest-hit places in Ecuador."
+    limit: 12
+
   - type: steps
     anchor: how
     theme: ink
@@ -120,96 +130,58 @@ modules:
 
   - type: needs-board
     anchor: needs
+    theme: paper
     eyebrow: { es: "Qué hace falta", en: "What is needed" }
-    heading: { es: "Lo que nos piden ahora mismo", en: "What we are being asked for right now" }
+    heading: { es: "Ahora mismo, les falta *esto*", en: "Right now, this is *missing*" }
     lead:
-      es: "Esta lista cambia cada semana. Empezamos por San Vicente, donde ya tenemos contacto directo, y sumaremos más lugares a medida que confirmemos a alguien de confianza en cada uno."
-      en: "This list changes every week. We are starting in San Vicente, where we already have a direct contact, and we will add more places as we confirm someone we trust in each one."
+      es: "Lo que piden quienes ayudan en cada lugar. Tu donación lo compra."
+      en: "What the people helping in each place are asking for. Your donation buys it."
     action:
       label: { es: "Ayudar a cubrir esta lista", en: "Help cover this list" }
       to: { donate: monthly }
 
-  - type: impact
-    anchor: impact
-    theme: ink
-    eyebrow: { es: "Lo que logramos juntos", en: "What we achieve together" }
-    heading: { es: "A dónde ha llegado tu ayuda", en: "Where your help has arrived" }
-    startingTitle: { es: "La campaña acaba de empezar", en: "The campaign has just started" }
-    startingText:
-      es: "Todavía no hay entregas que mostrar, y preferimos decirlo así. Con las primeras donaciones haremos la primera compra para San Vicente. Aquí verás cuánto se recaudó, qué se compró, a cuántas familias llegó y el recibo de cada compra."
-      en: "There are no deliveries to show yet, and we would rather say so. With the first donations we will make the first purchase for San Vicente. Here you will see how much was raised, what was bought, how many families it reached and the receipt for every purchase."
-    action:
-      label: { es: "Hacer posible la primera compra", en: "Make the first purchase possible" }
-      to: { donate: monthly }
-    secondary:
-      label: { es: "Ver toda la transparencia", en: "See full transparency" }
-      to: { page: transparency }
-
-  - type: giving-levels
-    theme: sand
-    eyebrow: { es: "Tu aporte", en: "Your gift" }
-    heading: { es: "Lo que tu donación podría lograr", en: "What your donation could do" }
-    lead:
-      es: "No hace falta dar mucho. Diez euros ya son pañales para un bebé."
-      en: "You do not need to give much. Ten euros already means nappies for a baby."
-    disclaimer:
-      es: " son estimaciones con precios aproximados de supermercado en Ecuador. Las ajustaremos con cada recibo que publiquemos."
-      en: " these are estimates based on approximate supermarket prices in Ecuador. We will adjust them with every receipt we publish."
-    action:
-      label: { es: "Donar cada mes", en: "Give monthly" }
-      to: { donate: monthly }
-
   - type: recurring
     anchor: monthly
-    image: esmeraldas-pianguapi-agua.jpg
     eyebrow: { es: "Por qué cada mes", en: "Why every month" }
     heading:
       es: "Los pañales se acaban. La emergencia, todavía no."
       en: "Nappies run out. The emergency has not."
-    body:
-      es: "Un kit de aseo dura unas semanas. Un paquete de pañales, días. Y las lluvias van a continuar durante los próximos meses.\n\nUna donación mensual, aunque sea pequeña, nos permite volver a los mismos lugares una y otra vez, y llegar a los nuevos puntos en cuanto aparecen."
-      en: "A hygiene kit lasts a few weeks. A pack of nappies, days. And the rains are going to continue over the coming months.\n\nA monthly donation, however small, lets us go back to the same places again and again, and reach new points as soon as they appear."
-    points:
-      - icon: repeat
-        title: { es: "Volvemos a los mismos lugares", en: "We go back to the same places" }
-        text:
-          es: "Lo que se usa a diario hay que reponerlo: pañales, jabón, toallas sanitarias, repelente."
-          en: "What gets used every day has to be replaced: nappies, soap, sanitary pads, repellent."
-      - icon: pin
-        title: { es: "Llegamos a los nuevos puntos", en: "We reach new points" }
-        text:
-          es: "Cada semana aparecen lugares afectados. Con fondos constantes podemos responder sin esperar a otra colecta."
-          en: "New places are affected every week. With steady funds we can respond without waiting for another appeal."
-      - icon: clock
-        title: { es: "Tú decides hasta cuándo", en: "You decide for how long" }
-        text:
-          es: "Puedes cambiar o detener tu donación mensual cuando quieras desde tu cuenta de WhyDonate."
-          en: "You can change or stop your monthly donation whenever you like from your WhyDonate account."
+    lead:
+      es: "Con una donación mensual, la ayuda no llega una vez: sigue llegando. Cada mes volvemos a los mismos lugares con lo que piden."
+      en: "With a monthly gift, help doesn’t arrive once: it keeps arriving. Every month we go back to the same places with what they ask for."
+    flow:
+      from: { es: "Tu donación mensual", en: "Your monthly gift" }
+      to: { es: "Las familias afectadas", en: "Families hit by the floods" }
+      icons: [nappy, soap, water, toothbrush, bottle, blanket]
+    levels:
+      heading: { es: "Lo que tu donación mensual sigue haciendo", en: "What your monthly gift keeps doing" }
+      items:
+        - id: e10
+          icon: nappy
+          outcome: { es: "Un bebé limpio y seco", en: "A baby kept clean and dry" }
+        - id: e20
+          icon: soap
+          outcome: { es: "Una familia que vuelve a asearse", en: "A family able to wash again" }
+        - id: e50
+          icon: users
+          outcome: { es: "Tres familias con lo básico otra vez", en: "Three families with the basics again" }
+      disclaimer:
+        es: " son estimaciones con precios aproximados de supermercado en Ecuador. Las ajustaremos con cada recibo que publiquemos."
+        en: " these are estimates based on approximate supermarket prices in Ecuador. We will adjust them with every receipt we publish."
+    reassurance:
+      es: "Puedes cambiarla o detenerla cuando quieras desde WhyDonate."
+      en: "Change or stop it whenever you like on WhyDonate."
     action:
       label: { es: "Donar cada mes", en: "Give monthly" }
       to: { donate: monthly }
     secondary:
-      label: { es: "Donar una vez", en: "Give once" }
+      label: { es: "Prefiero donar una vez", en: "I’d rather give once" }
       to: { donate: once }
-
-  - type: story-stream
-    eyebrow: { es: "En imágenes", en: "In pictures" }
-    heading: { es: "Así se ve la emergencia", en: "What the emergency looks like" }
-    lead:
-      es: "Publicaciones reales de Instagram desde los lugares más golpeados de Ecuador."
-      en: "Real Instagram posts from the hardest-hit places in Ecuador."
-    limit: 6
 
   - type: testimonials
     theme: sand
     eyebrow: { es: "Voces", en: "Voices" }
     heading: { es: "Lo que nos cuentan quienes recibieron ayuda", en: "What people who received aid tell us" }
-
-  - type: updates
-    theme: sand
-    eyebrow: { es: "Bitácora", en: "Field log" }
-    heading: { es: "Lo último de la campaña", en: "Latest from the campaign" }
-    limit: 3
 
   - type: help-ways
     anchor: help
@@ -219,29 +191,29 @@ modules:
       - icon: heart
         title: { es: "Dona", en: "Donate" }
         text:
-          es: "Es la forma más rápida de ayudar desde fuera de Ecuador. Tu donación se convierte en compras concretas para cada lugar."
-          en: "It is the fastest way to help from outside Ecuador. Your donation becomes specific purchases for each place."
+          es: "La forma más rápida de ayudar desde fuera. Cada euro se convierte en una compra concreta."
+          en: "The fastest way to help from abroad. Every euro becomes a specific purchase."
         action:
           label: { es: "Donar ahora", en: "Donate now" }
           to: { donate: monthly }
       - icon: pin
-        title: { es: "Si tienes gente en Ecuador", en: "If you know people in Ecuador" }
+        title: { es: "Ayuda en Ecuador", en: "Give in Ecuador" }
         text:
-          es: "Hay puntos de acopio que reciben alimentos, agua y artículos de aseo. Te indicamos cuáles hemos comprobado."
-          en: "There are collection points that take food, water and hygiene items. We list the ones we have checked."
+          es: "¿Tienes gente allí? Estos puntos de acopio reciben alimentos, agua y aseo."
+          en: "Know people there? These collection points take food, water and hygiene items."
         action:
           label: { es: "Ver puntos de acopio", en: "See collection points" }
           to: { page: how-to-help, anchor: points }
       - icon: share
         title: { es: "Comparte", en: "Share" }
         text:
-          es: "Mucha gente fuera de Ecuador no sabe lo que está pasando. Enviar esta página también ayuda."
-          en: "Many people outside Ecuador do not know what is happening. Sending this page helps too."
+          es: "Mucha gente fuera de Ecuador no sabe lo que está pasando. Cuéntaselo."
+          en: "Many people outside Ecuador don’t know what is happening. Tell them."
         share: true
 
   - type: faq
     anchor: faq
-    theme: sand
+    theme: ink
     eyebrow: { es: "Preguntas", en: "Questions" }
     heading: { es: "Lo que conviene saber antes de donar", en: "What to know before you donate" }
     items:
@@ -273,19 +245,3 @@ modules:
         answer:
           es: "Solo publicamos necesidades de lugares donde tenemos a alguien de confianza, y vamos sumando lugares a medida que confirmamos contactos. La página «Situación» muestra además, de forma automática, todos los puntos que recoge el informe oficial."
           en: "We only publish needs for places where we have someone we trust, and we add places as we confirm contacts. The «Situation» page also shows, automatically, every point listed in the official report."
-
-  - type: closing
-    image: esmeraldas-pianguapi-reflejo.jpg
-    credit: "Pianguapí, Esmeraldas, 14.10.2026 · ©UNICEF/ECU/2026/Arcos · CC BY 4.0"
-    title:
-      es: "No podemos parar la lluvia. *Sí podemos hacer que la ayuda llegue.*"
-      en: "We cannot stop the rain. *We can make sure the help arrives.*"
-    text:
-      es: "Cada mes que dure la emergencia habrá familias que necesiten pañales, jabón o un colchón seco. Tu donación es lo que nos permite volver."
-      en: "Every month this emergency lasts, there will be families who need nappies, soap or a dry mattress. Your donation is what lets us go back."
-    action:
-      label: { es: "Donar cada mes", en: "Give monthly" }
-      to: { donate: monthly }
-    secondary:
-      label: { es: "Donar una vez", en: "Give once" }
-      to: { donate: once }

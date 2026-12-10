@@ -4,7 +4,7 @@
   --ocean: #0f3d57;
   --tide: #1c6e8c;
   --foam: #dff1f4;
-  --paper: #fffdf8;
+  --paper: #ffffff;
   --sand: #f6efe3;
   --sand-deep: #eadfcd;
   --sun: #ffc93c;
@@ -47,7 +47,7 @@
   --bg: var(--sand);
   --fg: #17222d;
   --fg-muted: #4f5a63;
-  --card: #fffdf8;
+  --card: #ffffff;
   --line: rgba(6, 18, 31, 0.14);
   --accent: var(--tide);
   --number: var(--ocean);

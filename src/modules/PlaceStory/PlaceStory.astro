@@ -1,4 +1,5 @@
 ---
+import Icon from "@components/Icon/Icon.astro";
 import { localize, paragraphs, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import Block from "@minga/Block.astro";
@@ -29,8 +30,13 @@ const sources = await getPlaceSources(place);
   </div>
   {
     sources.length > 0 && (
-      <aside class="place-sources">
-        <h3>{localize(module.sourcesHeading, lang)}</h3>
+      <details class="place-sources">
+        <summary>
+          <Icon name="link" />
+          {localize(module.sourcesHeading, lang)} ({sources.length})
+          <span class="place-sources__updated">· {t("common.updated", { date: formatDate(place.updated_on, lang) })}</span>
+          <Icon name="chevron" class="place-sources__chevron" />
+        </summary>
         <ul role="list">
           {sources.map((source) => (
             <li>
@@ -44,16 +50,21 @@ const sources = await getPlaceSources(place);
             </li>
           ))}
         </ul>
-        <p class="fine-print">{t("common.updated", { date: formatDate(place.updated_on, lang) })}</p>
-      </aside>
+      </details>
     )
   }
 </Block>
 
 <style>
   .place-story {
+    font-size: var(--step-0);
+    line-height: 1.6;
+  }
+
+  /* The first paragraph reads as the lead. */
+  .place-story p:first-of-type {
     font-size: var(--step-1);
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   h2 {
@@ -61,24 +72,53 @@ const sources = await getPlaceSources(place);
   }
 
   .place-sources {
-    display: grid;
-    gap: 0.9rem;
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
+    margin-top: 1.75rem;
     border-top: 1px solid var(--line);
   }
 
-  h3 {
-    font-family: var(--font-body);
+  .place-sources summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 3rem;
+    padding-top: 0.75rem;
     font-size: var(--step--1);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .place-sources summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .place-sources summary :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .place-sources__updated {
+    font-weight: 500;
     color: var(--fg-muted);
+  }
+
+  .place-sources summary :global(.place-sources__chevron) {
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+
+  .place-sources[open] summary :global(.place-sources__chevron) {
+    transform: rotate(180deg);
   }
 
   .place-sources ul {
     display: grid;
     gap: 0.7rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
   }
 
   .place-sources li {

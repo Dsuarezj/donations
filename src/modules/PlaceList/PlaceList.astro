@@ -28,32 +28,53 @@ const places = await Promise.all(
 
 <Block module={module}>
   <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
-  <ul class:list={["place-list", currentPlace && "place-list--row"]} role="list">
-    {
-      places.map(({ place, href }) => (
-        <li>
-          <a class="card place-card" href={href}>
-            <div class="place-card__body">
-              <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
-              <h3>{pick(place, "name", lang)}</h3>
-              <p class="fine-print">{pick(place, "region", lang)}</p>
-              <p>{pick(place, "headline", lang)}</p>
-              {place.people_affected && (
-                <p class="place-card__figure">
-                  <strong>{formatNumber(place.people_affected, lang)}</strong> {t("place.people")}
-                </p>
-              )}
-              <ContactBadge confirmed={place.field_contact} lang={lang} />
-              <span class="text-link">
-                {t("common.learnMore")}
-                <Icon name="arrow" />
+  {
+    currentPlace ? (
+      <ul class="place-links" role="list">
+        {places.map(({ place, href }) => (
+          <li>
+            <a class="place-link" href={href}>
+              <span class:list={["place-link__dot", `place-link__dot--${place.severity}`]} aria-hidden="true" />
+              <span class="place-link__text">
+                <strong>{pick(place, "name", lang)}</strong>
+                <span>
+                  {pick(place, "region", lang)}
+                  {place.people_affected && ` · ${formatNumber(place.people_affected, lang)} ${t("place.people")}`}
+                </span>
+                <span class="visually-hidden">{t(`severity.${place.severity}`)}</span>
               </span>
-            </div>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+              <Icon name="arrow" class="place-link__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="place-list" role="list">
+        {places.map(({ place, href }) => (
+          <li>
+            <a class="card place-card" href={href}>
+              <div class="place-card__body">
+                <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
+                <h3>{pick(place, "name", lang)}</h3>
+                <p class="fine-print">{pick(place, "region", lang)}</p>
+                <p>{pick(place, "headline", lang)}</p>
+                {place.people_affected && (
+                  <p class="place-card__figure">
+                    <strong>{formatNumber(place.people_affected, lang)}</strong> {t("place.people")}
+                  </p>
+                )}
+                <ContactBadge confirmed={place.field_contact} lang={lang} />
+                <span class="text-link">
+                  {t("common.learnMore")}
+                  <Icon name="arrow" />
+                </span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 </Block>
 
 <style>
@@ -67,21 +88,88 @@ const places = await Promise.all(
     display: grid;
   }
 
-  @media (max-width: 47.99rem) {
-    .place-list--row {
-      position: relative;
-      display: flex;
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--gutter);
-      scrollbar-width: none;
-    }
+  /* On a place page: the other places as compact links, with a severity dot. */
+  .place-links {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-    .place-list--row li {
-      flex: 0 0 80%;
-      scroll-snap-align: start;
+  .place-link {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 4.25rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+    color: var(--fg);
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .place-link:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .place-link__dot {
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #7cc4dc;
+    box-shadow: 0 0 0 4px rgba(124, 196, 220, 0.2);
+  }
+
+  .place-link__dot--critical {
+    background: #ff5a3c;
+    box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.22);
+  }
+
+  .place-link__dot--high {
+    background: #f5a524;
+    box-shadow: 0 0 0 4px rgba(245, 165, 36, 0.22);
+  }
+
+  .place-link__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 0.1rem;
+  }
+
+  .place-link__text strong {
+    font-size: var(--step-0);
+  }
+
+  .place-link__text span {
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+  }
+
+  .place-link :global(.place-link__arrow) {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    transition: transform 0.15s ease;
+  }
+
+  .place-link:hover :global(.place-link__arrow) {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 48rem) {
+    .place-links {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .place-links {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
@@ -96,7 +184,7 @@ const places = await Promise.all(
 
   .place-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow);
+    border-color: var(--fg-muted);
   }
 
   .place-card__body {
@@ -117,7 +205,9 @@ const places = await Promise.all(
   }
 
   .place-card__figure strong {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     font-size: var(--step-1);
     color: var(--number);
   }

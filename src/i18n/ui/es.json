@@ -26,6 +26,7 @@
     "native": "Compartir",
     "copy": "Copiar enlace",
     "copied": "Enlace copiado",
+    "floating": "Compartir esta situación",
     "text": "El Niño ha dejado a miles de familias sin nada en Ecuador. Aquí se ve qué hace falta y a dónde llega la ayuda:"
   },
   "categories": {
@@ -67,6 +68,7 @@
     "contactNo": "Buscando contacto en sitio",
     "since": "Emergencia desde el {date}",
     "view": "Ver qué pasa en {name}",
+    "viewShort": "Ver qué está pasando",
     "all": "Todos los lugares",
     "needsHeading": "Qué hace falta aquí",
     "noNeeds": "Estamos confirmando las necesidades con personas que ayudan en la zona.",
@@ -153,7 +155,10 @@
     "notice": "Las publicaciones se cargan desde Instagram (Meta) solo si pulsas el botón. Al cargarlas, Instagram puede guardar cookies.",
     "load": "Cargar publicaciones de Instagram",
     "openPost": "Abrir publicación en Instagram",
-    "loadHint": "Las publicaciones de Instagram no se cargan hasta que tú lo decidas."
+    "loadHint": "Las publicaciones de Instagram no se cargan hasta que tú lo decidas.",
+    "next": "Publicaciones siguientes",
+    "previous": "Publicaciones anteriores",
+    "label": "Publicaciones de Instagram"
   },
   "gallery": {
     "open": "Ampliar la foto",
@@ -216,5 +221,8 @@
   },
   "trust": {
     "label": "Por qué puedes confiar"
+  },
+  "recurring": {
+    "perMonth": "al mes"
   }
 }

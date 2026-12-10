@@ -36,15 +36,19 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
   {
     purchases.length === 0 ? (
       <div class="card ledger-empty">
-        <Icon name="receipt" />
+        <span class="ledger-empty__icon" aria-hidden="true">
+          <Icon name="receipt" />
+        </span>
         <div>
           <h3>{localize(module.emptyTitle, lang)}</h3>
           <p>{localize(module.emptyText, lang)}</p>
-          <ul role="list">
-            {columns.map((column) => (
-              <li class="chip">{column}</li>
-            ))}
-          </ul>
+          {!place && (
+            <ul role="list">
+              {columns.map((column) => (
+                <li class="chip">{column}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     ) : (
@@ -126,10 +130,20 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
     border-width: 2px;
   }
 
-  .ledger-empty > :global(svg) {
-    width: 2.5rem;
-    height: 2.5rem;
-    color: var(--accent);
+  /* The same coral icon circle used across the site. */
+  .ledger-empty__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    color: var(--coral);
+    background: rgba(214, 59, 33, 0.1);
+  }
+
+  .ledger-empty__icon :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .ledger-empty div {
@@ -165,7 +179,9 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
   }
 
   .ledger-summary__total strong {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     font-size: var(--step-4);
     line-height: 1;
     color: var(--number);
