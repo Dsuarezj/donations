@@ -8,13 +8,13 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: { donate: "once" as const } };
+const translate = useTranslations(lang);
+const donate = { label: { en: translate("common.donate"), es: translate("common.donate") }, to: { donate: "once" as const } };
 ---
 
 <aside class="sticky-donate" data-sticky-donate hidden>
-  <p>{t("sticky.text")}</p>
-  <ActionLink action={donate} lang={lang} />
+  <p>{translate("sticky.text")}</p>
+  <ActionLink action={donate} lang={lang} small />
 </aside>
 
 <style>
@@ -27,9 +27,9 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
-    background: rgba(255, 253, 248, 0.96);
-    border-top: 1px solid rgba(6, 18, 31, 0.14);
-    box-shadow: 0 -10px 30px -14px rgba(6, 18, 31, 0.35);
+    background: color-mix(in srgb, var(--white) 96%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    box-shadow: 0 -10px 30px -14px color-mix(in srgb, var(--ink) 35%, transparent);
     backdrop-filter: blur(10px);
   }
 
@@ -42,8 +42,6 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
 
   .sticky-donate :global(.btn) {
     flex: none;
-    min-height: 2.9rem;
-    padding-block: 0.5rem;
   }
 
   @media (min-width: 62rem) {
@@ -74,7 +72,9 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
         }
         bar.hidden = visible.size > 0;
       });
-      primaryActions.forEach((action) => observer.observe(action));
+      for (const action of primaryActions) {
+        observer.observe(action);
+      }
     }
   }
 </script>

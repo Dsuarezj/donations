@@ -16,7 +16,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 
 const shown = await getFigures(module.figures.map((ref) => ref.id));
 const stats = module.figures.map((ref, index) => ({
@@ -29,7 +29,7 @@ const stats = module.figures.map((ref, index) => ({
 const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).values()].map((figure) => ({
   name: figure.source_name,
   url: figure.source_url,
-  date: t("common.asOf", { date: formatDate(figure.as_of, lang, "short") })
+  date: translate("common.asOf", { date: formatDate(figure.as_of, lang, "short") })
 }));
 ---
 
@@ -49,12 +49,12 @@ const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).
             ))}
           </dl>
           <p class="fine-print situation__sources">
-            {t("common.sources")}:{" "}
+            {translate("common.sources")}:{" "}
             {sources.map((source, index) => (
               <>
                 <a href={source.url} target="_blank" rel="noopener">
                   {source.name}, {source.date}
-                  <span class="visually-hidden">{t("a11y.newTab")}</span>
+                  <span class="visually-hidden">{translate("a11y.newTab")}</span>
                 </a>
                 {index < sources.length - 1 ? "; " : "."}
               </>
@@ -90,10 +90,10 @@ const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).
             <h3>{localize(module.outlook.title, lang)}</h3>
             <p>{localize(module.outlook.text, lang)}</p>
             <p class="situation__outlook-source">
-              {t("common.source")}:{" "}
+              {translate("common.source")}:{" "}
               <a href={module.outlook.sourceUrl} target="_blank" rel="noopener">
                 {localize(module.outlook.sourceName, lang)}
-                <span class="visually-hidden">{t("a11y.newTab")}</span>
+                <span class="visually-hidden">{translate("a11y.newTab")}</span>
               </a>
             </p>
           </div>
@@ -139,7 +139,7 @@ const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).
   }
 
   .situation__stat--highlight dt {
-    color: #ff5a3c;
+    color: var(--severity-critical);
   }
 
   dd {
@@ -205,18 +205,18 @@ const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).
 
   /* The icon pulses like the live dot in the hero: this is still happening. */
   .situation__outlook-icon {
-    background: rgba(255, 90, 60, 0.16);
-    color: #ff5a3c;
-    box-shadow: 0 0 0 0 rgba(255, 90, 60, 0.55);
+    background: color-mix(in srgb, var(--severity-critical) 16%, transparent);
+    color: var(--severity-critical);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--severity-critical) 55%, transparent);
     animation: outlook-pulse 2s infinite;
   }
 
   @keyframes outlook-pulse {
     70% {
-      box-shadow: 0 0 0 0.8rem rgba(255, 90, 60, 0);
+      box-shadow: 0 0 0 0.8rem transparent;
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(255, 90, 60, 0);
+      box-shadow: 0 0 0 0 transparent;
     }
   }
 
@@ -230,7 +230,7 @@ const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).
     margin: 0 0 0.25rem;
     font-size: var(--step-1);
     line-height: 1.25;
-    color: #fff;
+    color: var(--white);
   }
 
   .situation__outlook-body > p {

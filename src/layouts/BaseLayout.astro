@@ -23,7 +23,7 @@ interface Props {
 }
 
 const { lang, title, description, alternates, isHome = false } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const pageTitle = isHome ? `${site.name[lang]} · ${title}` : `${title} · ${site.name[lang]}`;
 const socialImage = await getImage({ src: socialPhoto, width: 1200, height: 630, format: "jpg" });
@@ -55,7 +55,7 @@ const socialImage = await getImage({ src: socialPhoto, width: 1200, height: 630,
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#main">{t("nav.skip")}</a>
+    <a class="skip-link" href="#main">{translate("nav.skip")}</a>
     <Header lang={lang} alternates={alternates} />
     <main id="main">
       <slot />

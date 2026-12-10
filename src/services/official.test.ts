@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
 import type { Row } from "@content/tables";
 import { parseSitrep } from "@gateways/sngr-sitrep";
+import { describe, expect, it } from "vitest";
 import {
   createDefaultNeeds,
   findOfficialAlerts,
@@ -13,7 +13,10 @@ import {
   withOfficialPlaceFigures
 } from "./official";
 
-const snapshot = parseSitrep(readFileSync("tests/fixtures/sngr-sitrep-129.txt", "utf8"), "https://example.org/sitrep-129.pdf");
+const snapshot = parseSitrep(
+  readFileSync("tests/fixtures/sngr-sitrep-129.txt", "utf8"),
+  "https://example.org/sitrep-129.pdf"
+);
 
 function place(overrides: Partial<Row<"locations">>): Row<"locations"> {
   return {
@@ -68,7 +71,11 @@ describe("withOfficialFigure", () => {
 
 describe("withOfficialPlaceFigures", () => {
   it("uses the province row when the place follows a province", () => {
-    const galapagos = place({ official_province: "Galápagos", official_cantons: ["Santa Cruz"], official_figures: "province" });
+    const galapagos = place({
+      official_province: "Galápagos",
+      official_cantons: ["Santa Cruz"],
+      official_figures: "province"
+    });
     expect(withOfficialPlaceFigures(galapagos, snapshot)).toMatchObject({
       people_affected: 7979,
       families_affected: 4063,
@@ -79,7 +86,11 @@ describe("withOfficialPlaceFigures", () => {
   });
 
   it("uses the largest event of the canton when the place follows a canton", () => {
-    const sanVicente = place({ official_province: "Manabí", official_cantons: ["San Vicente"], official_figures: "canton" });
+    const sanVicente = place({
+      official_province: "Manabí",
+      official_cantons: ["San Vicente"],
+      official_figures: "canton"
+    });
     expect(withOfficialPlaceFigures(sanVicente, snapshot)).toMatchObject({
       people_affected: 9302,
       families_affected: 2576,
@@ -90,7 +101,12 @@ describe("withOfficialPlaceFigures", () => {
 
   it("keeps manual figures when the place has no official link or they are newer", () => {
     const manual = place({ people_affected: 50 });
-    const newer = place({ official_province: "Guayas", official_figures: "province", figures_as_of: "2026-12-10", people_affected: 60000 });
+    const newer = place({
+      official_province: "Guayas",
+      official_figures: "province",
+      figures_as_of: "2026-12-10",
+      people_affected: 60000
+    });
     expect(withOfficialPlaceFigures(manual, snapshot)).toBe(manual);
     expect(withOfficialPlaceFigures(newer, snapshot)).toBe(newer);
   });
@@ -133,7 +149,12 @@ describe("latestEventDate", () => {
   });
 
   it("should return the manual date when it is newer than the events in the report", () => {
-    const santaCruz = place({ official_province: "Galápagos", official_cantons: ["Santa Cruz"], event_date: "2026-10-30", latest_event_on: "2026-11-21" });
+    const santaCruz = place({
+      official_province: "Galápagos",
+      official_cantons: ["Santa Cruz"],
+      event_date: "2026-10-30",
+      latest_event_on: "2026-11-21"
+    });
     expect(latestEventDate(santaCruz, snapshot)).toBe("2026-11-21");
   });
 
@@ -257,6 +278,8 @@ describe("createDefaultNeeds", () => {
     expect(needs.filter((need) => need.location_id === "san-vicente")).toEqual([existingNeed]);
     const mantaNeeds = needs.filter((need) => need.location_id === "manta");
     expect(mantaNeeds.length).toBeGreaterThanOrEqual(3);
-    expect(mantaNeeds.every((need) => Boolean(need.item_es && need.item_en && need.reported_by_es && need.reported_by_en))).toBe(true);
+    expect(
+      mantaNeeds.every((need) => Boolean(need.item_es && need.item_en && need.reported_by_es && need.reported_by_en))
+    ).toBe(true);
   });
 });

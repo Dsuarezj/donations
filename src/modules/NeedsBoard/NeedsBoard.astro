@@ -19,7 +19,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const needs = await getRows("needs");
 const places = place ? [place] : await getPlaces();
 const groups = await Promise.all(
@@ -36,7 +36,7 @@ const allNeeds = distinctNeeds(needs.filter((need) => shownIds.has(need.location
 // One place: its open needs, most urgent first, and one line saying who reported them and when.
 const URGENCY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2 };
 const placeNeeds = place
-  ? [...(withNeeds[0]?.needs ?? [])].sort((a, b) => (URGENCY_RANK[a.urgency] ?? 9) - (URGENCY_RANK[b.urgency] ?? 9))
+  ? [...(withNeeds[0]?.needs ?? [])].sort((first, second) => (URGENCY_RANK[first.urgency] ?? 9) - (URGENCY_RANK[second.urgency] ?? 9))
   : [];
 const reporters = [...new Set(placeNeeds.map((need) => pick(need, "reported_by", lang)).filter(Boolean))];
 const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
@@ -48,7 +48,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
       <SectionHead
         eyebrow={localize(module.eyebrow, lang)}
         heading={
-          placeNeeds.length > 0 ? localize(module.heading, lang).replace("{place}", pick(place, "name", lang)) : t("place.needsHeading")
+          placeNeeds.length > 0 ? localize(module.heading, lang).replace("{place}", pick(place, "name", lang)) : translate("place.needsHeading")
         }
         lead={placeNeeds.length > 0 ? localize(module.lead, lang) : undefined}
       />
@@ -62,18 +62,18 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
                 </span>
                 <span class="needs-place__name">{pick(need, "item", lang)}</span>
                 <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
-                  {need.status === "partial" ? t("needStatus.partial") : t(`urgency.${need.urgency}`)}
+                  {need.status === "partial" ? translate("needStatus.partial") : translate(`urgency.${need.urgency}`)}
                 </span>
               </li>
             ))}
           </ul>
           <p class="fine-print needs-place__source">
-            {t("place.reportedBy", { who: reporters.join(" · ") })}
+            {translate("place.reportedBy", { who: reporters.join(" · ") })}
             {latest && ` · ${formatDate(latest, lang)}`}
           </p>
         </>
       ) : (
-        <p>{t("place.noNeeds")}</p>
+        <p>{translate("place.noNeeds")}</p>
       )}
       {module.action && placeNeeds.length > 0 && (
         <div class="needs-place__action">
@@ -111,7 +111,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
                   <Icon name="pin" class="needs__place-pin" />
                   <span class="needs__place-text">
                     <strong>{pick(group.place, "name", lang)}</strong>
-                    <span>{t("place.viewShort")}</span>
+                    <span>{translate("place.viewShort")}</span>
                   </span>
                   <Icon name="arrow" class="needs__place-arrow" />
                 </a>
@@ -122,7 +122,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
       ) : (
         <p class="needs__empty">
           <Icon name="clock" />
-          <span>{t("place.noNeeds")}</span>
+          <span>{translate("place.noNeeds")}</span>
         </p>
       )}
     </Block>
@@ -277,7 +277,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
     padding: 0.7rem 1rem;
     border-radius: var(--radius-small);
     background: var(--ink);
-    color: #fff;
+    color: var(--white);
     font-weight: 700;
     line-height: 1.25;
     text-decoration: none;
@@ -305,7 +305,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
   .needs__place-text span {
     font-size: var(--step--1);
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.72);
+    color: color-mix(in srgb, var(--white) 72%, transparent);
   }
 
   .needs__place :global(.needs__place-arrow) {

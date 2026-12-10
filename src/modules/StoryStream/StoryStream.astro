@@ -15,7 +15,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const placeName = place ? pick(place, "name", lang) : "";
 const fill = (text: string | undefined) => text?.replaceAll("{place}", placeName);
 const allPosts = (await getRows("stream"))
@@ -40,31 +40,31 @@ const posts = place
       />
       <div class="stream" data-story-stream>
         <div class="stream__gate" data-stream-gate>
-          <p>{t("stream.notice")}</p>
+          <p>{translate("stream.notice")}</p>
           <button type="button" class="btn btn--solid" data-stream-load>
-            {t("stream.load")}
+            {translate("stream.load")}
           </button>
         </div>
-        <div class="stream__carousel" role="region" aria-roledescription="carousel" aria-label={t("stream.label")} data-stream-carousel>
+        <section class="stream__carousel" aria-roledescription="carousel" aria-label={translate("stream.label")} data-stream-carousel>
           <ul class="stream__track" role="list" tabindex="0" data-stream-track>
             {posts.map((post) => (
               <li class="stream__item" data-stream-post={post.url}>
                 <a class="stream__fallback" href={post.url} target="_blank" rel="noopener">
                   <Icon name="instagram" />
-                  <span>{pick(post, "caption", lang) || t("stream.openPost")}</span>
+                  <span>{pick(post, "caption", lang) || translate("stream.openPost")}</span>
                 </a>
               </li>
             ))}
           </ul>
           <div class="stream__controls" data-stream-controls hidden>
-            <button type="button" class="stream__nav" data-stream-prev aria-label={t("stream.previous")}>
+            <button type="button" class="stream__nav" data-stream-prev aria-label={translate("stream.previous")}>
               <Icon name="arrow-left" />
             </button>
-            <button type="button" class="stream__nav" data-stream-next aria-label={t("stream.next")}>
+            <button type="button" class="stream__nav" data-stream-next aria-label={translate("stream.next")}>
               <Icon name="arrow" />
             </button>
           </div>
-        </div>
+        </section>
       </div>
     </Block>
   )
@@ -235,7 +235,7 @@ const posts = place
     height: 31rem;
     overflow: hidden;
     border-radius: var(--radius-small);
-    background: #fff;
+    background: var(--white);
     scroll-snap-align: start;
   }
 

@@ -18,13 +18,13 @@ import "@styles/global.css";
     <main class="not-found">
       {
         languages.map((lang) => {
-          const t = useTranslations(lang);
+          const translate = useTranslations(lang);
           return (
             <section lang={lang}>
-              <h1>{t("notFound.title")}</h1>
-              <p>{t("notFound.text")}</p>
+              <h1>{translate("notFound.title")}</h1>
+              <p>{translate("notFound.text")}</p>
               <a class="btn btn--solid" href={localizedPath(lang)}>
-                {t("notFound.action")}
+                {translate("notFound.action")}
               </a>
             </section>
           );
@@ -37,7 +37,7 @@ import "@styles/global.css";
 <style>
   body {
     background: var(--ink);
-    color: #f4f1ea;
+    color: var(--fg);
   }
 
   .not-found {

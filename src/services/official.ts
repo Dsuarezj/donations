@@ -90,13 +90,19 @@ function shelteredPeople(place: Place, snapshot: SitrepSnapshot): number {
 }
 
 export function withOfficialPlaceFigures(place: Place, snapshot: SitrepSnapshot): Place {
-  if (!place.official_figures || !place.official_province || snapshot.report.publishedOn < (place.figures_as_of ?? "")) {
+  if (
+    !place.official_figures ||
+    !place.official_province ||
+    snapshot.report.publishedOn < (place.figures_as_of ?? "")
+  ) {
     return place;
   }
   const sheltered = shelteredPeople(place, snapshot) || undefined;
 
   if (place.official_figures === "province") {
-    const province = snapshot.provinces.find((candidate) => placeKey(candidate.name) === placeKey(place.official_province ?? ""));
+    const province = snapshot.provinces.find(
+      (candidate) => placeKey(candidate.name) === placeKey(place.official_province ?? "")
+    );
     if (!province) {
       return place;
     }
@@ -127,16 +133,26 @@ export function withOfficialPlaceFigures(place: Place, snapshot: SitrepSnapshot)
 }
 
 export function latestEventDate(place: Place, snapshot: SitrepSnapshot): string | undefined {
-  const eventDates = snapshot.events.filter((event) => coversCanton(place, event.province, event.canton)).map((event) => event.date);
-  const knownDates = [place.event_date, place.latest_event_on, ...eventDates].filter((date): date is string => Boolean(date));
+  const eventDates = snapshot.events
+    .filter((event) => coversCanton(place, event.province, event.canton))
+    .map((event) => event.date);
+  const knownDates = [place.event_date, place.latest_event_on, ...eventDates].filter((date): date is string =>
+    Boolean(date)
+  );
   return knownDates.sort().at(-1);
 }
 
 export function rankProvinces(snapshot: SitrepSnapshot): SitrepProvince[] {
-  return snapshot.provinces.filter((province) => province.impacted > 0).sort((first, second) => second.impacted - first.impacted);
+  return snapshot.provinces
+    .filter((province) => province.impacted > 0)
+    .sort((first, second) => second.impacted - first.impacted);
 }
 
-export function findOfficialAlerts(snapshot: SitrepSnapshot, places: Place[], coordinates: CantonCoordinates): OfficialAlert[] {
+export function findOfficialAlerts(
+  snapshot: SitrepSnapshot,
+  places: Place[],
+  coordinates: CantonCoordinates
+): OfficialAlert[] {
   const reportDay = Date.parse(snapshot.report.publishedOn);
   const grouped = new Map<string, OfficialAlert>();
 
@@ -244,19 +260,23 @@ function buildPlaceFromAlert(alert: OfficialAlert, snapshot: SitrepSnapshot, id:
   const formattedEs = affectedCount.toLocaleString("es-EC");
   const formattedEn = affectedCount.toLocaleString("en-GB");
   const cantonEvents = snapshot.events.filter(
-    (event) => placeKey(event.province) === placeKey(alert.province) && placeKey(event.canton) === placeKey(alert.canton)
+    (event) =>
+      placeKey(event.province) === placeKey(alert.province) && placeKey(event.canton) === placeKey(alert.canton)
   );
   const familiesAffected = cantonEvents.reduce((total, event) => total + event.families, 0) || undefined;
   const homesAffected = cantonEvents.reduce((total, event) => total + event.homesAffected, 0) || undefined;
-  const sheltered = snapshot.shelters
-    .filter(
-      (shelter) =>
-        placeKey(shelter.province) === placeKey(alert.province) && `${placeKey(shelter.place)} `.startsWith(`${placeKey(alert.canton)} `)
-    )
-    .reduce((total, shelter) => total + shelter.people, 0) || undefined;
+  const sheltered =
+    snapshot.shelters
+      .filter(
+        (shelter) =>
+          placeKey(shelter.province) === placeKey(alert.province) &&
+          `${placeKey(shelter.place)} `.startsWith(`${placeKey(alert.canton)} `)
+      )
+      .reduce((total, shelter) => total + shelter.people, 0) || undefined;
 
   const kindsEs = alert.kinds.join(", ").toLowerCase();
-  const deathsEs = alert.deaths === 1 ? " y 1 persona fallecida" : alert.deaths > 1 ? ` y ${alert.deaths} personas fallecidas` : "";
+  const deathsEs =
+    alert.deaths === 1 ? " y 1 persona fallecida" : alert.deaths > 1 ? ` y ${alert.deaths} personas fallecidas` : "";
   const deathsEn = alert.deaths === 1 ? " and 1 death" : alert.deaths > 1 ? ` and ${alert.deaths} deaths` : "";
 
   const headlineEs =
@@ -411,7 +431,8 @@ export function createDefaultNeeds(existingNeeds: Need[], places: Place[]): Need
         item_en: template.item_en,
         note_es: "",
         note_en: "",
-        reported_by_es: "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
+        reported_by_es:
+          "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
         reported_by_en: "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
       });
     }

@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const campaign = await getCampaign();
 const pages = await getCollection("pages");
 const links = pages
@@ -31,25 +31,25 @@ const links = pages
         <BrandMark />
         <span>{site.name[lang]}</span>
       </a>
-      <p>{t("footer.tagline")}</p>
-      <p class="fine-print">{t("footer.volunteers")}</p>
+      <p>{translate("footer.tagline")}</p>
+      <p class="fine-print">{translate("footer.volunteers")}</p>
     </div>
-    <nav aria-label={t("footer.explore")}>
-      <h2>{t("footer.explore")}</h2>
+    <nav aria-label={translate("footer.explore")}>
+      <h2>{translate("footer.explore")}</h2>
       <ul role="list">
-        <li><a href={localizedPath(lang)}>{t("common.home")}</a></li>
+        <li><a href={localizedPath(lang)}>{translate("common.home")}</a></li>
         {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
       </ul>
     </nav>
     <div class="site-footer__meta fine-print">
-      <p>{t("footer.dataDate", { date: formatDate(campaign.updated_on, lang) })}</p>
+      <p>{translate("footer.dataDate", { date: formatDate(campaign.updated_on, lang) })}</p>
       <p>
-        {t("footer.officialData", { source: "" })}
+        {translate("footer.officialData", { source: "" })}
         <a href={officialSnapshot.report.url} target="_blank" rel="noopener">{officialSourceName(officialSnapshot)}</a>
       </p>
-      <p>{t("footer.privacy")}</p>
+      <p>{translate("footer.privacy")}</p>
       <p hidden>
-        <button type="button" class="site-footer__consent" data-consent-reset>{t("footer.consent")}</button>
+        <button type="button" class="site-footer__consent" data-consent-reset>{translate("footer.consent")}</button>
       </p>
       {
         (campaign.instagram_url || campaign.contact_email) && (

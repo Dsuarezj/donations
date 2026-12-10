@@ -15,14 +15,14 @@ interface Props {
 }
 
 const { lang, alternates } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const pages = await getCollection("pages");
 const items = pages
   .filter((page) => page.data.nav)
   .sort((first, second) => first.data.nav!.order - second.data.nav!.order)
   .map((page) => ({ label: localize(page.data.nav!.label, lang), href: localizedPath(lang, page.data.path[lang]) }));
 const currentPath = Astro.url.pathname;
-const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: { donate: "monthly" as const } };
+const donate = { label: { en: translate("common.donate"), es: translate("common.donate") }, to: { donate: "monthly" as const } };
 ---
 
 <header class="site-header" data-theme="ink" data-site-header>
@@ -32,7 +32,7 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
       <span>{site.name[lang]}</span>
     </a>
 
-    <nav class="site-nav" id="site-nav" aria-label={t("nav.main")} data-site-nav>
+    <nav class="site-nav" id="site-nav" aria-label={translate("nav.main")} data-site-nav>
       <ul role="list">
         {
           items.map((item) => (
@@ -50,7 +50,7 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
     </nav>
 
     <div class="site-header__tools">
-      <div class="language-switch" role="group" aria-label={t("nav.language")}>
+      <nav class="language-switch" aria-label={translate("nav.language")}>
         {
           languages.map((code) => (
             <a
@@ -59,18 +59,18 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
               lang={code}
               data-language={code}
               aria-current={code === lang ? "true" : undefined}
-              aria-label={code === lang ? languageInfo[code].name : t("nav.switchTo", { language: languageInfo[code].name })}
+              aria-label={code === lang ? languageInfo[code].name : translate("nav.switchTo", { language: languageInfo[code].name })}
             >
               {languageInfo[code].short}
             </a>
           ))
         }
-      </div>
+      </nav>
       <div class="site-header__donate">
-        <ActionLink action={donate} lang={lang} />
+        <ActionLink action={donate} lang={lang} small />
       </div>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-        <span class="visually-hidden">{t("nav.menu")}</span>
+        <span class="visually-hidden">{translate("nav.menu")}</span>
         <Icon name="menu" class="menu-toggle__open" />
         <Icon name="close" class="menu-toggle__close" />
       </button>
@@ -83,7 +83,7 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(6, 18, 31, 0.94);
+    background: color-mix(in srgb, var(--ink) 94%, transparent);
     color: var(--fg);
     backdrop-filter: blur(10px);
   }
@@ -169,12 +169,6 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
     opacity: 1;
   }
 
-  .site-header__donate :global(.btn) {
-    min-height: 2.6rem;
-    padding: 0.4rem 1.1rem;
-    font-size: var(--step--1);
-  }
-
   .menu-toggle {
     display: grid;
     place-items: center;
@@ -214,7 +208,7 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
   .site-nav a:not(:global(.btn)):hover,
   .site-nav a[aria-current="page"] {
     color: var(--fg);
-    background: rgba(255, 255, 255, 0.09);
+    background: color-mix(in srgb, var(--white) 9%, transparent);
   }
 
   .site-nav__donate {
@@ -233,7 +227,7 @@ const donate = { label: { en: t("common.donate"), es: t("common.donate") }, to: 
       padding: 1rem var(--gutter) 1.5rem;
       background: var(--ink);
       border-bottom: 1px solid var(--line);
-      box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 40px -20px color-mix(in srgb, var(--black) 60%, transparent);
     }
 
     .site-nav[data-open] {

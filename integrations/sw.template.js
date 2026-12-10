@@ -48,7 +48,7 @@ async function isNetworkAvailable() {
       signal: abortController.signal
     });
     networkStatus = response.ok;
-  } catch (networkError) {
+  } catch {
     networkStatus = false;
   } finally {
     clearTimeout(timeoutId);

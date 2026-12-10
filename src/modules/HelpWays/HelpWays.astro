@@ -16,7 +16,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
 <Block module={module}>
@@ -31,8 +31,8 @@ const t = useTranslations(lang);
           <h3>{localize(way.title, lang)}</h3>
           <p>{localize(way.text, lang)}</p>
           <div class="help-ways__cta">
-            {way.action && <ActionLink action={way.action} lang={lang} variant={index === 0 ? undefined : "ghost"} block />}
-            {way.share && <Share lang={lang} text={t("share.text")} compact />}
+            {way.action && <ActionLink action={way.action} lang={lang} variant={index === 0 ? "light" : "ghost"} block />}
+            {way.share && <Share lang={lang} text={translate("share.text")} compact />}
           </div>
         </li>
       ))
@@ -64,7 +64,7 @@ const t = useTranslations(lang);
   .help-ways__way--main {
     border-color: transparent;
     background: var(--coral);
-    color: #fff;
+    color: var(--white);
     box-shadow: var(--shadow);
   }
 
@@ -80,8 +80,8 @@ const t = useTranslations(lang);
   }
 
   .help-ways__way--main .help-ways__icon {
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
+    background: color-mix(in srgb, var(--white) 18%, transparent);
+    color: var(--white);
   }
 
   .help-ways__icon :global(svg) {
@@ -99,22 +99,13 @@ const t = useTranslations(lang);
   }
 
   .help-ways__way--main p {
-    color: rgba(255, 255, 255, 0.9);
+    color: color-mix(in srgb, var(--white) 90%, transparent);
   }
 
   .help-ways__cta {
     align-self: stretch;
     margin-top: auto;
     padding-top: 0.75rem;
-  }
-
-  .help-ways__way--main .help-ways__cta :global(.btn--donate) {
-    background: #fff;
-    color: var(--coral-deep);
-  }
-
-  .help-ways__way--main .help-ways__cta :global(.btn--donate:hover) {
-    background: var(--sand);
   }
 
   @media (max-width: 47.99rem) {

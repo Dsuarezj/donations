@@ -30,8 +30,8 @@ describe("localize", () => {
 
 describe("useTranslations", () => {
   it("fills placeholders and keeps unknown keys visible", () => {
-    const t = useTranslations("es");
-    expect(t("common.asOf", { date: "6 dic 2026" })).toBe("al 6 dic 2026");
-    expect(t("missing.key")).toBe("missing.key");
+    const translate = useTranslations("es");
+    expect(translate("common.asOf", { date: "6 dic 2026" })).toBe("al 6 dic 2026");
+    expect(translate("missing.key")).toBe("missing.key");
   });
 });

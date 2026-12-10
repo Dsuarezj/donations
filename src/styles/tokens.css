@@ -12,6 +12,32 @@
   --coral-deep: #b9321a;
   --leaf: #23704f;
   --amber: #9a5b00;
+  --white: #ffffff;
+  --black: #000000;
+  --text: #17222d;
+  --text-muted: #505c68;
+
+  --chip-critical-bg: #fde3dc;
+  --chip-critical-fg: #8f2410;
+  --chip-high-bg: #ffedc2;
+  --chip-high-fg: #6b4300;
+  --chip-medium-bg: #e1eef2;
+  --chip-medium-fg: #0f4960;
+  --chip-ok-bg: #dcf1e6;
+  --chip-ok-fg: #17573b;
+
+  --severity-critical: #ff5a3c;
+  --severity-critical-text: #c2341b;
+  --severity-high: #f5a524;
+  --severity-high-strong: #e08a00;
+  --severity-high-text: #8f5400;
+  --severity-moderate: #7cc4dc;
+
+  --map-sea: #0f4a68;
+  --map-land: var(--sand);
+  --map-land-edge: #d9c9ad;
+  --map-neighbour: #1b5c7c;
+  --map-neighbour-edge: #2a6d8d;
 
   --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
   --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -35,8 +61,8 @@
 
 [data-theme="paper"] {
   --bg: var(--paper);
-  --fg: #17222d;
-  --fg-muted: #505c68;
+  --fg: var(--text);
+  --fg-muted: var(--text-muted);
   --card: #ffffff;
   --line: rgba(6, 18, 31, 0.13);
   --accent: var(--tide);
@@ -45,7 +71,7 @@
 
 [data-theme="sand"] {
   --bg: var(--sand);
-  --fg: #17222d;
+  --fg: var(--text);
   --fg-muted: #4f5a63;
   --card: #ffffff;
   --line: rgba(6, 18, 31, 0.14);

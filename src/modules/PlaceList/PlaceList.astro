@@ -18,7 +18,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place: currentPlace } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const places = await Promise.all(
   (await getPlaces())
     .filter((place) => place.id !== currentPlace?.id)
@@ -39,9 +39,9 @@ const places = await Promise.all(
                 <strong>{pick(place, "name", lang)}</strong>
                 <span>
                   {pick(place, "region", lang)}
-                  {place.people_affected && ` · ${formatNumber(place.people_affected, lang)} ${t("place.people")}`}
+                  {place.people_affected && ` · ${formatNumber(place.people_affected, lang)} ${translate("place.people")}`}
                 </span>
-                <span class="visually-hidden">{t(`severity.${place.severity}`)}</span>
+                <span class="visually-hidden">{translate(`severity.${place.severity}`)}</span>
               </span>
               <Icon name="arrow" class="place-link__arrow" />
             </a>
@@ -54,18 +54,18 @@ const places = await Promise.all(
           <li>
             <a class="card place-card" href={href}>
               <div class="place-card__body">
-                <span class:list={["chip", `chip--${place.severity}`]}>{t(`severity.${place.severity}`)}</span>
+                <span class:list={["chip", `chip--${place.severity}`]}>{translate(`severity.${place.severity}`)}</span>
                 <h3>{pick(place, "name", lang)}</h3>
                 <p class="fine-print">{pick(place, "region", lang)}</p>
                 <p>{pick(place, "headline", lang)}</p>
                 {place.people_affected && (
                   <p class="place-card__figure">
-                    <strong>{formatNumber(place.people_affected, lang)}</strong> {t("place.people")}
+                    <strong>{formatNumber(place.people_affected, lang)}</strong> {translate("place.people")}
                   </p>
                 )}
                 <ContactBadge confirmed={place.field_contact} lang={lang} />
                 <span class="text-link">
-                  {t("common.learnMore")}
+                  {translate("common.learnMore")}
                   <Icon name="arrow" />
                 </span>
               </div>
@@ -112,7 +112,7 @@ const places = await Promise.all(
   }
 
   .place-link:hover {
-    border-color: rgba(255, 255, 255, 0.35);
+    border-color: color-mix(in srgb, var(--white) 35%, transparent);
   }
 
   .place-link__dot {
@@ -120,18 +120,18 @@ const places = await Promise.all(
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 50%;
-    background: #7cc4dc;
-    box-shadow: 0 0 0 4px rgba(124, 196, 220, 0.2);
+    background: var(--severity-moderate);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-moderate) 20%, transparent);
   }
 
   .place-link__dot--critical {
-    background: #ff5a3c;
-    box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.22);
+    background: var(--severity-critical);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-critical) 22%, transparent);
   }
 
   .place-link__dot--high {
-    background: #f5a524;
-    box-shadow: 0 0 0 4px rgba(245, 165, 36, 0.22);
+    background: var(--severity-high);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--severity-high) 22%, transparent);
   }
 
   .place-link__text {

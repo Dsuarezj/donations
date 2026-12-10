@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { lang, text, after } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
 <!--
@@ -22,12 +22,12 @@ const t = useTranslations(lang);
 -->
 <div class="floating-share" data-floating-share data-share-text={text} data-share-after={after} hidden>
   <div class="floating-share__panel" id="floating-share-panel" data-floating-share-panel hidden>
-    <p class="floating-share__title">{t("share.floating")}</p>
+    <p class="floating-share__title">{translate("share.floating")}</p>
     <Share lang={lang} text={text} />
   </div>
   <button type="button" class="floating-share__button" aria-controls="floating-share-panel" aria-expanded="false" data-floating-share-button>
     <Icon name="share" />
-    <span>{t("share.floating")}</span>
+    <span>{translate("share.floating")}</span>
   </button>
 </div>
 
@@ -48,7 +48,7 @@ const t = useTranslations(lang);
         navigator.share({ title: document.title, text, url: location.href }).catch(() => {});
         return;
       }
-      setOpen(panel.hidden);
+      setOpen(Boolean(panel.hidden));
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !panel.hidden) {
@@ -95,17 +95,17 @@ const t = useTranslations(lang);
     gap: 0.5rem;
     min-height: 3.25rem;
     padding: 0.7rem 1.2rem 0.7rem 1rem;
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    border: 2px solid color-mix(in srgb, var(--white) 90%, transparent);
     border-radius: 999px;
     background: var(--ink);
-    color: #fff;
+    color: var(--white);
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.15s ease, background 0.15s ease;
   }
 
   .floating-share__button:hover {
-    background: #000;
+    background: var(--black);
     transform: translateY(-1px);
   }
 
@@ -120,10 +120,10 @@ const t = useTranslations(lang);
     gap: 0.75rem;
     width: min(20rem, calc(100vw - 2rem));
     padding: 1rem;
-    border: 1px solid rgba(6, 18, 31, 0.12);
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
     border-radius: var(--radius);
-    background: #fff;
-    color: #17222d;
+    background: var(--white);
+    color: var(--text);
   }
 
   .floating-share__panel[hidden] {

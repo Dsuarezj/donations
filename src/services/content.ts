@@ -3,7 +3,13 @@ import type { Row, TableName } from "@content/tables";
 import type { SitrepSnapshot } from "@gateways/sngr-sitrep";
 import cantonCoordinates from "../data/official/cantons.json";
 import sitrep from "../data/official/sitrep.json";
-import { findOfficialAlerts, officialSourceName, withOfficialFigure, withOfficialPlaceFigures, type OfficialAlert } from "./official";
+import {
+  findOfficialAlerts,
+  type OfficialAlert,
+  officialSourceName,
+  withOfficialFigure,
+  withOfficialPlaceFigures
+} from "./official";
 import { SEVERITY_ORDER } from "./places";
 
 export const officialSnapshot = sitrep as SitrepSnapshot;

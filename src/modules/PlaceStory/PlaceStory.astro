@@ -18,7 +18,7 @@ const { lang, place } = context;
 if (!place) {
   throw new Error('The "place-story" module only works on pages with template "place".');
 }
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const story = paragraphs(pick(place, "story", lang) || pick(place, "summary", lang));
 const sources = await getPlaceSources(place);
 ---
@@ -34,7 +34,7 @@ const sources = await getPlaceSources(place);
         <summary>
           <Icon name="link" />
           {localize(module.sourcesHeading, lang)} ({sources.length})
-          <span class="place-sources__updated">· {t("common.updated", { date: formatDate(place.updated_on, lang) })}</span>
+          <span class="place-sources__updated">· {translate("common.updated", { date: formatDate(place.updated_on, lang) })}</span>
           <Icon name="chevron" class="place-sources__chevron" />
         </summary>
         <ul role="list">

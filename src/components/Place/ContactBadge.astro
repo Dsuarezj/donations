@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { confirmed, lang } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
 <span class:list={["chip", confirmed && "chip--ok"]}>
   <Icon name={confirmed ? "check" : "clock"} />
-  {t(confirmed ? "place.contactYes" : "place.contactNo")}
+  {translate(confirmed ? "place.contactYes" : "place.contactNo")}
 </span>
 
 <style>

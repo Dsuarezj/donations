@@ -5,7 +5,9 @@ import es from "./ui/es.json";
 const dictionaries: Record<Lang, unknown> = { en, es };
 
 function readPath(dictionary: unknown, key: string): unknown {
-  return key.split(".").reduce<unknown>((node, segment) => (node as Record<string, unknown> | undefined)?.[segment], dictionary);
+  return key
+    .split(".")
+    .reduce<unknown>((node, segment) => (node as Record<string, unknown> | undefined)?.[segment], dictionary);
 }
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;

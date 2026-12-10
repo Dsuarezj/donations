@@ -1,0 +1,8 @@
+language css
+
+`$selector { $props }` where {
+  $props <: contains bubble `$property: $value` as $declaration where {
+    $value <: r"(?s).*\b(?:rgba?|hsla?)\(.*",
+    register_diagnostic(span=$declaration, message="Colour literal: use a token from src/styles/tokens.css (color-mix() for transparency). See docs/module-best-practices.md.")
+  }
+}

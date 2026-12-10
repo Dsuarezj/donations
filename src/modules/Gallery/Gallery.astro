@@ -21,7 +21,7 @@ const FULL_WIDTH = 1600;
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const places = await getPlaces();
 const rows = (await getRows("gallery"))
   .filter((photo) => photo.published && (!place || photo.location_id === place.id))
@@ -52,13 +52,13 @@ const photos = await Promise.all(
             <figure>
               <button type="button" data-gallery-open data-full={photo.full} data-alt={photo.alt}>
                 <Photo src={photo.image} alt={photo.alt} widths={[400, 700, 1000]} sizes="(min-width: 60rem) 33vw, (min-width: 36rem) 50vw, 100vw" />
-                <span class="visually-hidden">{t("gallery.open")}</span>
+                <span class="visually-hidden">{translate("gallery.open")}</span>
               </button>
               <figcaption>
                 {photo.where && <strong>{photo.where}</strong>}
                 {photo.caption && <span data-gallery-caption>{photo.caption}</span>}
                 <span class="fine-print">
-                  {t("gallery.photoBy", { credit: photo.credit })}
+                  {translate("gallery.photoBy", { credit: photo.credit })}
                   {photo.license && (
                     <>
                       {" · "}
@@ -75,7 +75,7 @@ const photos = await Promise.all(
                     <>
                       {" · "}
                       <a href={photo.source_url} target="_blank" rel="noopener">
-                        {t("common.source")}
+                        {translate("common.source")}
                       </a>
                     </>
                   )}
@@ -86,9 +86,9 @@ const photos = await Promise.all(
         ))}
       </ul>
 
-      <dialog class="lightbox" data-gallery-lightbox>
+      <dialog class="lightbox" data-gallery-lightbox data-theme="ink">
         <button type="button" class="lightbox__close" data-gallery-close>
-          <span class="visually-hidden">{t("common.close")}</span>
+          <span class="visually-hidden">{translate("common.close")}</span>
           <Icon name="close" />
         </button>
         <img alt="" data-gallery-image />
@@ -213,19 +213,19 @@ const photos = await Promise.all(
     border: 0;
     border-radius: var(--radius);
     background: var(--ink);
-    color: #f4f1ea;
+    color: var(--fg);
     overflow: auto;
   }
 
   .lightbox::backdrop {
-    background: rgba(8, 19, 30, 0.88);
+    background: color-mix(in srgb, var(--ink) 88%, transparent);
   }
 
   .lightbox img {
     width: 100%;
     max-height: 78dvh;
     object-fit: contain;
-    background: #000;
+    background: var(--black);
   }
 
   .lightbox p {
@@ -242,8 +242,8 @@ const photos = await Promise.all(
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 999px;
-    background: rgba(6, 18, 31, 0.8);
-    color: #fff;
+    background: color-mix(in srgb, var(--ink) 80%, transparent);
+    color: var(--white);
     cursor: pointer;
   }
 </style>
