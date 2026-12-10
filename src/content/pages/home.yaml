@@ -140,6 +140,10 @@ modules:
     action:
       label: { es: "Ayudar a cubrir esta lista", en: "Help cover this list" }
       to: { donate: monthly }
+    placesLimit: 4
+    placesAction:
+      label: { es: "Ver todos los puntos del informe oficial", en: "See every point in the official report" }
+      to: { page: situation }
 
   - type: recurring
     anchor: monthly

@@ -101,7 +101,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
           </ul>
 
           <ul class="needs__places" role="list">
-            {withNeeds.map((group) => (
+            {withNeeds.slice(0, module.placesLimit).map((group) => (
               <li>
                 <a class="needs__place" href={group.href}>
                   <Icon name="pin" class="needs__place-pin" />
@@ -114,6 +114,11 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
               </li>
             ))}
           </ul>
+          {module.placesAction && (
+            <p class="needs__more">
+              <ActionLink action={module.placesAction} lang={lang} variant="text-contrast" />
+            </p>
+          )}
         </>
       ) : (
         <p class="needs__empty">
@@ -313,6 +318,10 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
 
   .needs__place:hover :global(.needs__place-arrow) {
     transform: translateX(3px);
+  }
+
+  .needs__more {
+    margin-top: 1.25rem;
   }
 
   .needs__empty {
