@@ -28,8 +28,7 @@ export async function getPlaceHref(placeId: string, lang: Lang): Promise<string>
 export async function resolveLink(link: Link, lang: Lang): Promise<ResolvedLink> {
   if ("donate" in link) {
     const campaign = await getCampaign();
-    const href = link.donate === "monthly" ? (campaign.donate_monthly_url ?? campaign.donate_url) : campaign.donate_url;
-    return { href, external: true, donate: true };
+    return { href: campaign.donate_url, external: true, donate: true };
   }
   if ("page" in link) {
     const href = await getPageHref(link.page, lang);

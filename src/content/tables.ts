@@ -70,7 +70,6 @@ export const tables = {
     id: text,
     status: z.enum(["starting", "active", "paused", "closed"]),
     donate_url: text,
-    donate_monthly_url: optionalText,
     donate_amount_param: optionalText,
     currency: text,
     raised: optionalNumber,
