@@ -8,7 +8,7 @@ import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getOfficialAlerts, getPlaces, getRows } from "@services/content";
-import { mostSevere, openNeeds, placesWithSeverity } from "@services/places";
+import { compareByImpact, mostSevere, openNeeds, placesWithSeverity } from "@services/places";
 import { formatDate, formatNumber } from "@utils/format";
 import CrisisAlerts from "./CrisisAlerts.astro";
 import type { MapAlert, PlaceWithNeeds } from "./CrisisMap.types";
@@ -43,18 +43,11 @@ const alerts: MapAlert[] = (module.alerts ? await getOfficialAlerts() : []).map(
   latest: translate("map.alertLatest", { date: formatDate(alert.date, lang, "short") })
 }));
 const split = module.layout === "split";
-// Split layout: the places ranked by severity, then by people affected, with a count per severity.
-const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, moderate: 2 };
-const ranked = [...places]
-  .sort(
-    (first, second) =>
-      (SEVERITY_RANK[first.place.severity] ?? 9) - (SEVERITY_RANK[second.place.severity] ?? 9) ||
-      (second.place.people_affected ?? 0) - (first.place.people_affected ?? 0)
-  )
-  .slice(0, module.limit);
-const severityCounts = module.severities
-  .map((severity) => ({ severity, count: places.filter(({ place }) => place.severity === severity).length }))
-  .filter(({ count }) => count > 0);
+const ranked = [...places].sort((first, second) => compareByImpact(first.place, second.place)).slice(0, module.limit);
+const severityCounts = module.severities.map((severity) => ({
+  severity,
+  count: places.filter(({ place }) => place.severity === severity).length
+}));
 const mapData = {
   attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
   // On desktop the split layout frames the affected coast, from Esmeraldas down to Milagro and inland to Riobamba; the Galápagos
@@ -90,14 +83,10 @@ const mapData = {
         </section>
         <ul class="crisis-map__legend" role="list">
           {
-            module.severities.map((severity) => (
+            severityCounts.map(({ severity, count }) => (
               <li>
                 <span class:list={["map-pin", `map-pin--${severity}`]} aria-hidden="true" />
-                {split && (
-                  <strong class:list={["crisis-map__legend-count", `crisis-map__legend-count--${severity}`]}>
-                    {places.filter(({ place }) => place.severity === severity).length}
-                  </strong>
-                )}
+                {split && <strong class:list={["crisis-map__legend-count", `crisis-map__legend-count--${severity}`]}>{count}</strong>}
                 {translate(`severity.${severity}`)}
               </li>
             ))
@@ -111,13 +100,15 @@ const mapData = {
       {
         split && (
           <ul class="crisis-map__counts" role="list">
-            {severityCounts.map(({ severity, count }) => (
-              <li class:list={["crisis-map__count", `crisis-map__count--${severity}`]}>
-                <span class:list={["severity-dot", `severity-dot--${severity}`]} aria-hidden="true" />
-                <strong>{count}</strong>
-                <span>{translate(`severity.${severity}`)}</span>
-              </li>
-            ))}
+            {severityCounts
+              .filter(({ count }) => count > 0)
+              .map(({ severity, count }) => (
+                <li class:list={["crisis-map__count", `crisis-map__count--${severity}`]}>
+                  <span class:list={["severity-dot", `severity-dot--${severity}`]} aria-hidden="true" />
+                  <strong>{count}</strong>
+                  <span>{translate(`severity.${severity}`)}</span>
+                </li>
+              ))}
           </ul>
         )
       }

@@ -8,6 +8,7 @@ Cada decisión con su motivo, para no reabrirlas sin contexto.
 | Nombre «Ayuda que Llega / Aid That Arrives» | Elegido por la responsable de la campaña |
 | No mencionar impuestos | Decisión de la responsable. Contexto: una recaudación de un particular en WhyDonate no desgrava en España ni en el resto de Europa; el sello ANBI de WhyDonate solo sirve a donantes de Países Bajos y exige IBAN neerlandés. Solo cambiaría si una ONG acogida a la Ley 49/2002 recibiera los fondos |
 | WhyDonate como única vía de donación | Sin comisión de plataforma en donaciones únicas, admite donación mensual y donantes de cualquier país |
+| URL de WhyDonate como constante `WHYDONATE_URL` en `src/config/site.ts` | Todos los botones de donar la usan a través de `ActionLink`; un solo enlace que no cambia no necesita estar en la hoja de datos |
 | Datos en JSON con salida preparada a Google Sheets | Empezar simple y poder delegar la actualización más adelante sin tocar código |
 | Cifras oficiales automáticas desde el PDF de la SNGR | Es la única fuente oficial con detalle por cantón |
 | Publicaciones de Instagram elegidas a mano | Instagram no ofrece feed por hashtag sin cuenta Business y revisión de Meta, y sus páginas de etiquetas piden iniciar sesión. Lo gratuito es incrustar publicaciones una a una en `stream.json` |

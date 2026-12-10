@@ -7,6 +7,7 @@ import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getPlaceSources } from "@services/content";
 import { formatDate } from "@utils/format";
+import { withPlaceName } from "@utils/text";
 
 interface Props {
   module: ModuleOf<"place-story">;
@@ -25,7 +26,7 @@ const sources = await getPlaceSources(place);
 
 <Block module={module} narrow>
   <div class="prose place-story">
-    <h2>{localize(module.heading, lang).replace("{place}", pick(place, "name", lang))}</h2>
+    <h2>{withPlaceName(localize(module.heading, lang), pick(place, "name", lang))}</h2>
     {story.map((paragraph) => <p>{paragraph}</p>)}
   </div>
   {

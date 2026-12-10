@@ -14,6 +14,13 @@ export function mostSevere(places: Row<"locations">[], limit: number): Row<"loca
     .slice(0, limit);
 }
 
+export function compareByImpact(first: Row<"locations">, second: Row<"locations">): number {
+  return (
+    SEVERITY_ORDER[first.severity] - SEVERITY_ORDER[second.severity] ||
+    (second.people_affected ?? 0) - (first.people_affected ?? 0)
+  );
+}
+
 export const URGENCY_ORDER: Record<Row<"needs">["urgency"], number> = { critical: 0, high: 1, medium: 2 };
 
 export function openNeeds(needs: Row<"needs">[], locationId?: string): Row<"needs">[] {

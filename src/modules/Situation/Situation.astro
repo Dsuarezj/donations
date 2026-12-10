@@ -1,7 +1,7 @@
 ---
 import Icon from "@components/Icon/Icon.astro";
 import SectionHead from "@components/SectionHead.astro";
-import { localize } from "@i18n/localize";
+import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
@@ -22,7 +22,7 @@ const shown = await getFigures(module.figures.map((ref) => ref.id));
 const stats = module.figures.map((ref, index) => ({
   value: formatNumber(shown[index].value, lang),
   highlight: ref.highlight,
-  label: localize(ref.label, lang) || shown[index][`label_${lang}`] || shown[index].label_en
+  label: localize(ref.label, lang) || pick(shown[index], "label", lang)
 }));
 
 // One line of sources for every number in the section, in the order they first appear.

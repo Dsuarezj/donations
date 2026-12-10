@@ -6,7 +6,6 @@ interface MapData {
   attribution: string;
   places: { id: string; name: string; lat: number; lng: number; severity: string }[];
   alerts: { name: string; lat: number; lng: number; summary: string; latest: string }[];
-  /** Extra room around the places when the map first fits them, in pixels: [top-left, bottom-right]. */
   /** South-west and north-east corners the view must also include, e.g. the whole country. */
   frame?: [[number, number], [number, number]];
 }

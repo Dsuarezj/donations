@@ -69,7 +69,6 @@ export const tables = {
   campaign: z.object({
     id: text,
     status: z.enum(["starting", "active", "paused", "closed"]),
-    donate_url: text,
     donate_amount_param: optionalText,
     currency: text,
     raised: optionalNumber,

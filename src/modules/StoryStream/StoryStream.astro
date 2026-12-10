@@ -7,6 +7,7 @@ import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getRows } from "@services/content";
+import { withPlaceName } from "@utils/text";
 
 interface Props {
   module: ModuleOf<"story-stream">;
@@ -17,7 +18,7 @@ const { module, context } = Astro.props;
 const { lang, place } = context;
 const translate = useTranslations(lang);
 const placeName = place ? pick(place, "name", lang) : "";
-const fill = (text: string | undefined) => text?.replaceAll("{place}", placeName);
+const fill = (text: string) => withPlaceName(text, placeName);
 const allPosts = (await getRows("stream"))
   .filter((post) => post.published)
   .sort((first, second) => (second.added_on ?? "").localeCompare(first.added_on ?? ""));
@@ -35,7 +36,7 @@ const posts = place
     <Block module={module} class="stream-block">
       <SectionHead
         eyebrow={fill(localize(module.eyebrow, lang))}
-        heading={fill(localize(module.heading, lang)) ?? ""}
+        heading={fill(localize(module.heading, lang))}
         lead={fill(localize(module.lead, lang))}
       />
       <div class="stream" data-story-stream>

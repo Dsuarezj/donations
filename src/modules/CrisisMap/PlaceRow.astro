@@ -3,6 +3,7 @@ import Icon from "@components/Icon/Icon.astro";
 import type { Lang } from "@i18n/config";
 import { pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
+import { needIcon } from "@services/places";
 import { formatDate, formatNumber } from "@utils/format";
 import type { PlaceWithNeeds } from "./CrisisMap.types";
 
@@ -44,7 +45,7 @@ const translate = useTranslations(lang);
       <span class="place-row__needs">
         {needs.slice(0, 2).map((need) => (
           <span class="place-row__need">
-            <Icon name={need.category} />
+            <Icon name={needIcon(need)} />
             {pick(need, "item", lang)}
           </span>
         ))}

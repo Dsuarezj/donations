@@ -2,6 +2,7 @@
 import ActionLink from "@components/ActionLink.astro";
 import type { Lang } from "@i18n/config";
 import { useTranslations } from "@i18n/ui";
+import { DONATE_ACTION } from "@services/links";
 
 interface Props {
   lang: Lang;
@@ -9,12 +10,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const translate = useTranslations(lang);
-const donate = { label: { en: translate("common.donate"), es: translate("common.donate") }, to: { donate: "once" as const } };
 ---
 
 <aside class="sticky-donate" data-sticky-donate hidden>
   <p>{translate("sticky.text")}</p>
-  <ActionLink action={donate} lang={lang} small />
+  <ActionLink action={DONATE_ACTION} lang={lang} small />
 </aside>
 
 <style>

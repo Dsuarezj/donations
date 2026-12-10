@@ -2,7 +2,7 @@
 import { getImage } from "astro:assets";
 import ActionLink from "@components/ActionLink.astro";
 import FloatingShare from "@components/Share/FloatingShare.astro";
-import { localize } from "@i18n/localize";
+import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
@@ -62,9 +62,9 @@ const mobileImage = mobilePhoto ? await responsive(mobilePhoto, [480, 750, 1080]
     {
       pill && (
         <a class="hero__pill" href="#situation">
-          <strong>{formatNumber(pill.value, lang)}</strong> {localize(module.pillLabel, lang) || pill[`label_${lang}`] || pill.label_en}
+          <strong>{formatNumber(pill.value, lang)}</strong> {localize(module.pillLabel, lang) || pick(pill, "label", lang)}
           <span class="visually-hidden">
-            ({pill[`label_${lang}`] ?? pill.label_en}. {translate("common.source")}: {pill.source_name}, {translate("common.asOf", { date: formatDate(pill.as_of, lang, "short") })})
+            ({pick(pill, "label", lang)}. {translate("common.source")}: {pill.source_name}, {translate("common.asOf", { date: formatDate(pill.as_of, lang, "short") })})
           </span>
         </a>
       )

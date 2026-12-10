@@ -53,7 +53,7 @@ Para volver a JSON, borra la variable `DATA_SOURCE`.
 
 | Pestaña | Columnas |
 | :-- | :-- |
-| `campaign` | `id`, `status`, `donate_url`, `currency`, `raised`, `donors`, `monthly_donors`, `goal`, `started_on`, `updated_on`, `instagram_url`, `contact_email` |
+| `campaign` | `id`, `status`, `currency`, `raised`, `donors`, `monthly_donors`, `goal`, `started_on`, `updated_on`, `instagram_url`, `contact_email` |
 | `figures` | `id`, `value`, `approximate`, `as_of`, `source_name`, `source_url`, `order`, `official_key`, `label_en`, `label_es` |
 | `locations` | `id`, `published`, `order`, `lat`, `lng`, `severity`, `event_date`, `latest_event_on`, `people_affected`, `families_affected`, `homes_affected`, `sheltered`, `deaths`, `figures_as_of`, `field_contact`, `official_province`, `official_cantons`, `official_figures`, `hashtags`, `image`, `image_credit`, `updated_on`, `name_en`, `name_es`, `region_en`, `region_es`, `headline_en`, `headline_es`, `summary_en`, `summary_es`, `story_en`, `story_es`, `figures_note_en`, `figures_note_es`, `image_alt_en`, `image_alt_es` |
 | `sources` | `id`, `location_id`, `title`, `publisher`, `url`, `date` |

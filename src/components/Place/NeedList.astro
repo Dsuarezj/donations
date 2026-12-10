@@ -1,5 +1,6 @@
 ---
 import Icon from "@components/Icon/Icon.astro";
+import NeedChip from "@components/Place/NeedChip.astro";
 import type { Row } from "@content/tables";
 import type { Lang } from "@i18n/config";
 import { pick } from "@i18n/localize";
@@ -32,9 +33,7 @@ const translate = useTranslations(lang);
             </p>
           )}
         </div>
-        <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
-          {need.status === "partial" ? translate("needStatus.partial") : translate(`urgency.${need.urgency}`)}
-        </span>
+        <NeedChip need={need} lang={lang} />
       </li>
     ))
   }
@@ -76,7 +75,7 @@ const translate = useTranslations(lang);
     color: var(--fg-muted);
   }
 
-  .chip {
+  .need-list :global(.chip) {
     white-space: nowrap;
   }
 
@@ -85,7 +84,7 @@ const translate = useTranslations(lang);
       grid-template-columns: auto 1fr;
     }
 
-    .chip {
+    .need-list :global(.chip) {
       grid-column: 2;
       justify-self: start;
     }

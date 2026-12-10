@@ -7,3 +7,7 @@ export function escapeHtml(text: string): string {
 export function emphasize(text: string): string {
   return escapeHtml(text).replace(/\*(.+?)\*/g, "<em>$1</em>");
 }
+
+export function withPlaceName(text: string, placeName: string): string {
+  return text.replaceAll("{place}", placeName);
+}

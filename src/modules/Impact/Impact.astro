@@ -9,7 +9,7 @@ import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getCampaign, getPlaces, getRows } from "@services/content";
 import { summarizeLedger } from "@services/ledger";
-import { openNeeds } from "@services/places";
+import { needIcon, openNeeds } from "@services/places";
 import { formatDate, formatMoney, formatNumber } from "@utils/format";
 
 interface Props {
@@ -60,7 +60,7 @@ const stats = [
             <ul role="list">
               {firstNeeds.map((need) => (
                 <li>
-                  <Icon name={need.category} />
+                  <Icon name={needIcon(need)} />
                   {pick(need, "item", lang)}
                 </li>
               ))}

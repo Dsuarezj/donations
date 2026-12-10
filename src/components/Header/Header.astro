@@ -8,6 +8,7 @@ import { languageInfo, languages, type Lang } from "@i18n/config";
 import { localize } from "@i18n/localize";
 import { localizedPath } from "@i18n/paths";
 import { useTranslations } from "@i18n/ui";
+import { DONATE_ACTION } from "@services/links";
 
 interface Props {
   lang: Lang;
@@ -22,7 +23,6 @@ const items = pages
   .sort((first, second) => first.data.nav!.order - second.data.nav!.order)
   .map((page) => ({ label: localize(page.data.nav!.label, lang), href: localizedPath(lang, page.data.path[lang]) }));
 const currentPath = Astro.url.pathname;
-const donate = { label: { en: translate("common.donate"), es: translate("common.donate") }, to: { donate: "monthly" as const } };
 ---
 
 <header class="site-header" data-theme="ink" data-site-header>
@@ -45,7 +45,7 @@ const donate = { label: { en: translate("common.donate"), es: translate("common.
         }
       </ul>
       <div class="site-nav__donate">
-        <ActionLink action={donate} lang={lang} block />
+        <ActionLink action={DONATE_ACTION} lang={lang} block />
       </div>
     </nav>
 
@@ -67,7 +67,7 @@ const donate = { label: { en: translate("common.donate"), es: translate("common.
         }
       </nav>
       <div class="site-header__donate">
-        <ActionLink action={donate} lang={lang} small />
+        <ActionLink action={DONATE_ACTION} lang={lang} small />
       </div>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
         <span class="visually-hidden">{translate("nav.menu")}</span>

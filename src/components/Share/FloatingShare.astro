@@ -32,6 +32,8 @@ const translate = useTranslations(lang);
 </div>
 
 <script>
+  import { canShareNatively, shareNatively } from "@components/Share/share-link";
+
   for (const root of document.querySelectorAll<HTMLElement>("[data-floating-share]")) {
     const button = root.querySelector<HTMLButtonElement>("[data-floating-share-button]");
     const panel = root.querySelector<HTMLElement>("[data-floating-share-panel]");
@@ -44,8 +46,8 @@ const translate = useTranslations(lang);
     };
 
     button.addEventListener("click", () => {
-      if (typeof navigator.share === "function") {
-        navigator.share({ title: document.title, text, url: location.href }).catch(() => {});
+      if (canShareNatively()) {
+        shareNatively(text, location.href);
         return;
       }
       setOpen(Boolean(panel.hidden));

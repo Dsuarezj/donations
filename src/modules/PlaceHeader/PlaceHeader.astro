@@ -4,13 +4,14 @@ import Icon from "@components/Icon/Icon.astro";
 import Photo from "@components/Photo/Photo.astro";
 import ContactBadge from "@components/Place/ContactBadge.astro";
 import PlaceFigures from "@components/Place/PlaceFigures.astro";
+import PlaceMeta from "@components/Place/PlaceMeta.astro";
+import SeverityBadge from "@components/Place/SeverityBadge.astro";
 import FloatingShare from "@components/Share/FloatingShare.astro";
 import { pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getPageHref, PLACES_PAGE_ID } from "@services/links";
-import { formatDate } from "@utils/format";
 
 interface Props {
   module: ModuleOf<"place-header">;
@@ -40,27 +41,11 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
       {translate("place.all")}
     </a>
     <div class="place-header__chips">
-      <span class="place-header__severity">
-        <span class:list={["severity-dot", `severity-dot--${place.severity}`]} aria-hidden="true" />
-        {translate(`severity.${place.severity}`)}
-      </span>
+      <SeverityBadge severity={place.severity} lang={lang} />
       <ContactBadge confirmed={place.field_contact} lang={lang} />
     </div>
     <h1>{pick(place, "name", lang)}</h1>
-    <p class="place-header__meta">
-      <span>
-        <Icon name="pin" />
-        {pick(place, "region", lang)}
-      </span>
-      {
-        place.event_date && (
-          <span>
-            <Icon name="clock" />
-            {translate("place.since", { date: formatDate(place.event_date, lang) })}
-          </span>
-        )
-      }
-    </p>
+    <PlaceMeta place={place} lang={lang} />
     <p class="place-header__headline">{pick(place, "headline", lang)}</p>
     <PlaceFigures place={place} lang={lang} compact cards pulse />
     <div class="place-header__action">
@@ -142,19 +127,6 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     gap: 0.5rem;
   }
 
-  /* Same severity marker as the map drawer: a glowing dot and a label. */
-  .place-header__severity {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem 0.25rem 0.6rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--white) 10%, transparent);
-    font-size: var(--step--1);
-    font-weight: 700;
-    color: var(--white);
-  }
-
   .place-header__chips :global(.chip:not(.chip--ok)) {
     background: color-mix(in srgb, var(--white) 10%, transparent);
     color: var(--white);
@@ -163,27 +135,6 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
   h1 {
     font-size: var(--step-4);
     line-height: 1;
-  }
-
-  .place-header__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.1rem;
-    font-size: var(--step--1);
-    font-weight: 600;
-    color: var(--fg-muted);
-  }
-
-  .place-header__meta span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .place-header__meta :global(svg) {
-    flex: none;
-    width: 1rem;
-    height: 1rem;
   }
 
   .place-header__headline {
