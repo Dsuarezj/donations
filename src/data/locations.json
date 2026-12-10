@@ -807,31 +807,23 @@
     "deaths": 3,
     "figures_as_of": "2026-12-09",
     "field_contact": false,
-    "hashtags": [
-      "Guayaquil",
-      "Guayas"
-    ],
-    "image": "",
-    "image_credit": "",
-    "updated_on": "2026-12-09",
-    "name_es": "Guayaquil",
-    "name_en": "Guayaquil",
-    "region_es": "Guayas",
-    "region_en": "Guayas province",
-    "headline_es": "Emergencia por lluvias en Guayaquil: 3 personas fallecidas según el informe oficial.",
-    "headline_en": "Rain emergency in Guayaquil: 3 deaths according to the official report.",
-    "summary_es": "El informe de situación n.º 135 de la SNGR registra deslizamiento en Guayaquil (Guayas) con último evento el 2026-12-09. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "summary_en": "SNGR Situation Report No. 135 records rain-related events in Guayaquil (Guayas), most recently on 2026-12-09. We are still looking for a trusted local contact there to confirm specific needs.",
-    "story_es": "",
-    "story_en": "",
-    "figures_note_es": "",
-    "figures_note_en": "",
-    "image_alt_es": "",
-    "image_alt_en": "",
     "official_province": "Guayas",
     "official_cantons": [
       "Guayaquil"
     ],
-    "official_figures": "canton"
+    "official_figures": "canton",
+    "hashtags": [
+      "Guayaquil",
+      "Guayas"
+    ],
+    "updated_on": "2026-12-09",
+    "name_en": "Guayaquil",
+    "name_es": "Guayaquil",
+    "region_en": "Guayas province",
+    "region_es": "Guayas",
+    "headline_en": "Rain emergency in Guayaquil: 3 deaths according to the official report.",
+    "headline_es": "Emergencia por lluvias en Guayaquil: 3 personas fallecidas según el informe oficial.",
+    "summary_en": "SNGR Situation Report No. 135 records rain-related events in Guayaquil (Guayas), most recently on 2026-12-09. We are still looking for a trusted local contact there to confirm specific needs.",
+    "summary_es": "El informe de situación n.º 135 de la SNGR registra deslizamiento en Guayaquil (Guayas) con último evento el 2026-12-09. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   }
 ]
