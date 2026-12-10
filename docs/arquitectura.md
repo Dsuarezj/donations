@@ -75,7 +75,7 @@ Las tablas son listas de filas planas, pensadas para poder vivir en una hoja de 
 
 ## PWA
 
-Basada en el repositorio `london-countdown`: misma estrategia de service worker (red primero, caché si no hay conexión) y mismo aviso de instalación. Aquí `sw.js` se genera al construir, con la lista de archivos del build, y los recursos con huella de `/_astro/` van primero a caché.
+Basada en el repositorio `london-countdown`: misma estrategia de service worker (red primero, caché si no hay conexión). Aquí `sw.js` se genera al construir, con la lista de archivos del build, y los recursos con huella de `/_astro/` van primero a caché.
 
 ## Ampliar el sitio
 

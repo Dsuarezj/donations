@@ -145,11 +145,6 @@
   "testimonial": {
     "anonymous": "Testimonio anónimo"
   },
-  "install": {
-    "invite": "Añade esta página a tu teléfono para seguir cada entrega.",
-    "action": "Instalar",
-    "iosHint": "Para añadirla: pulsa Compartir y después «Añadir a pantalla de inicio»."
-  },
   "footer": {
     "tagline": "Ayudamos a que tu dinero llegue a donde hace falta.",
     "volunteers": "Iniciativa voluntaria e independiente, sin ánimo de lucro.",

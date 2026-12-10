@@ -145,11 +145,6 @@
   "testimonial": {
     "anonymous": "Anonymous testimony"
   },
-  "install": {
-    "invite": "Add this page to your phone to follow every delivery.",
-    "action": "Install",
-    "iosHint": "To add it: tap Share, then “Add to Home Screen”."
-  },
   "footer": {
     "tagline": "We help your money reach the places where it is needed.",
     "volunteers": "An independent, non-profit volunteer initiative.",
