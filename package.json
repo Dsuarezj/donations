@@ -8,11 +8,11 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "rm -f .astro/data-store.json && astro dev",
     "start": "astro dev",
     "check": "astro check",
     "test": "vitest run",
-    "build": "astro check && astro build",
+    "build": "rm -f .astro/data-store.json && astro check && astro build",
     "preview": "astro preview",
     "sync:official": "node scripts/sync-official.ts",
     "export:sheets": "node scripts/export-sheets-csv.ts",
