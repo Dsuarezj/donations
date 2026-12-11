@@ -5,7 +5,7 @@ Cada decisión con su motivo, para no reabrirlas sin contexto.
 | Decisión | Motivo |
 | :-- | :-- |
 | Astro estático, sin backend | Gratis, rápido, sin cuentas de pago; se despliega en GitHub Pages o Vercel |
-| Nombre «Ayuda que Llega / Aid That Arrives» | Elegido por la responsable de la campaña |
+| Nombre «Ayuda a Ecuador / Help Ecuador» | Elegido por la responsable de la campaña (alineado con el dominio `helpecuadorelnino.com`) |
 | No mencionar impuestos | Decisión de la responsable. Contexto: una recaudación de un particular en WhyDonate no desgrava en España ni en el resto de Europa; el sello ANBI de WhyDonate solo sirve a donantes de Países Bajos y exige IBAN neerlandés. Solo cambiaría si una ONG acogida a la Ley 49/2002 recibiera los fondos |
 | WhyDonate como única vía de donación | Sin comisión de plataforma en donaciones únicas, admite donación mensual y donantes de cualquier país |
 | URL de WhyDonate como constante `WHYDONATE_URL` en `src/config/site.ts` | Todos los botones de donar la usan a través de `ActionLink`; un solo enlace que no cambia no necesita estar en la hoja de datos |

@@ -18,7 +18,7 @@ import {
 const MEDIA_API =
   "https://www.gestionderiesgos.gob.ec/wp-json/wp/v2/media?search=SitRep_No&per_page=100&orderby=date&order=desc&_fields=title,source_url";
 const GEOCODER = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ec&q=";
-const USER_AGENT = "ayuda-que-llega/0.1 (volunteer relief website; official figures sync)";
+const USER_AGENT = "help-ecuador/0.1 (volunteer relief website; official figures sync)";
 const SNAPSHOT_FILE = new URL("../src/data/official/sitrep.json", import.meta.url);
 const CANTONS_FILE = new URL("../src/data/official/cantons.json", import.meta.url);
 const LOCATIONS_FILE = new URL("../src/data/locations.json", import.meta.url);

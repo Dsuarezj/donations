@@ -1,9 +1,9 @@
 {
-  "name": "ayuda-que-llega",
+  "name": "help-ecuador",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ayuda que Llega / Aid That Arrives: sitio de la campaña de ayuda por El Niño en Ecuador.",
+  "description": "Ayuda a Ecuador / Help Ecuador: sitio de la campaña de ayuda por El Niño en Ecuador.",
   "engines": {
     "node": ">=22.18"
   },

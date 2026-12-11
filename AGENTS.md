@@ -6,7 +6,7 @@ Punto de entrada para quien continúe este proyecto, sea una persona o un agente
 
 ## Qué es esto
 
-**Ayuda que Llega / Aid That Arrives** es el sitio de una campaña voluntaria y, por ahora, anónima. Recauda dinero fuera de Ecuador y lo convierte en compras concretas para los lugares afectados por el fenómeno de El Niño de 2026.
+**Ayuda a Ecuador / Help Ecuador** es el sitio de una campaña voluntaria y, por ahora, anónima. Recauda dinero fuera de Ecuador y lo convierte en compras concretas para los lugares afectados por el fenómeno de El Niño de 2026.
 
 - **Audiencia:** personas fuera de Ecuador, sobre todo en Europa, que van a donar dinero. La distribución de ayuda en especie ya la hacen las redes locales.
 - **Promesa central:** «ayudamos a que tu dinero llegue a donde hace falta». Todo el sitio existe para demostrar eso: qué pasa, qué falta, qué se compró, dónde se entregó.

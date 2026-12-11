@@ -1,4 +1,4 @@
-const CACHE_NAME = "ayuda-que-llega-__CACHE_VERSION__";
+const CACHE_NAME = "help-ecuador-__CACHE_VERSION__";
 const APP_SHELL = __APP_SHELL__;
 const NETWORK_PROBE_TIMEOUT_MS = 350;
 const NETWORK_PROBE_TTL_MS = 5000;

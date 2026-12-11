@@ -1,4 +1,4 @@
-# Ayuda que Llega · Aid That Arrives
+# Ayuda a Ecuador · Help Ecuador
 
 Sitio de una campaña voluntaria de ayuda para las familias afectadas por el fenómeno de El Niño en Ecuador (2026). Muestra qué está pasando, qué hace falta en cada lugar, a dónde llega cada donación y cómo ayudar. Está en español e inglés, es una PWA y se genera como sitio estático.
 

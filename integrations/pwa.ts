@@ -26,7 +26,7 @@ export function toShellUrl(file: string): string {
 
 export function pwa(): AstroIntegration {
   return {
-    name: "ayuda-que-llega:pwa",
+    name: "help-ecuador:pwa",
     hooks: {
       "astro:build:done": async ({ dir, logger }) => {
         const outputDirectory = fileURLToPath(dir);
