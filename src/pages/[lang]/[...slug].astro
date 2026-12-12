@@ -48,8 +48,9 @@ const alternates = Object.fromEntries(
 ) as Record<Lang, string>;
 const title = place ? `${pick(place, "name", lang)}, ${pick(place, "region", lang)}` : localize(page.title, lang);
 const description = place ? pick(place, "summary", lang) : localize(page.description, lang);
+const shareText = place ? `${pick(place, "name", lang)}: ${pick(place, "headline", lang)}` : undefined;
 ---
 
-<BaseLayout lang={lang} title={title} description={description} alternates={alternates} isHome={pageId === "home"}>
+<BaseLayout lang={lang} title={title} description={description} alternates={alternates} isHome={pageId === "home"} shareText={shareText}>
   <MingaBody modules={page.modules} context={{ lang, pageId, place }} />
 </BaseLayout>

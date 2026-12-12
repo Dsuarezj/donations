@@ -1,7 +1,6 @@
 ---
 import { getImage } from "astro:assets";
 import ActionLink from "@components/ActionLink.astro";
-import FloatingShare from "@components/Share/FloatingShare.astro";
 import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
@@ -77,8 +76,6 @@ const mobileImage = mobilePhoto ? await responsive(mobilePhoto, [480, 750, 1080]
     </div>
   </div>
 </section>
-
-<FloatingShare lang={lang} text={translate("share.text")} after="[data-hero]" />
 
 <style>
   .hero {
