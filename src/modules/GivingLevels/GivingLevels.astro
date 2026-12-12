@@ -17,7 +17,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const estimates = (await getRows("estimates")).sort((first, second) => first.amount - second.amount);
 ---
 
@@ -30,16 +30,16 @@ const estimates = (await getRows("estimates")).sort((first, second) => first.amo
           <Icon name={estimate.category} />
           <p class="giving__amount">{formatMoney(estimate.amount, estimate.currency, lang)}</p>
           <p>
-            <span class="giving__verb">{t("giving.could")}</span> {pick(estimate, "text", lang)}
+            <span class="giving__verb">{translate("giving.could")}</span> {pick(estimate, "text", lang)}
           </p>
         </li>
       ))
     }
   </ul>
   <div class="giving__footer">
-    <ActionLink action={module.action} lang={lang} large />
+    <ActionLink action={module.action} lang={lang} large track="giving-levels" />
     <p class="fine-print">
-      <strong>{t("giving.disclaimerLabel")}:</strong>
+      <strong>{translate("giving.disclaimerLabel")}:</strong>
       {localize(module.disclaimer, lang)}
     </p>
   </div>

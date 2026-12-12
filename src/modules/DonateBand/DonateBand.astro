@@ -20,8 +20,8 @@ const { lang } = context;
       {module.text && <p>{localize(module.text, lang)}</p>}
     </div>
     <div class="actions">
-      <ActionLink action={module.action} lang={lang} large />
-      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+      <ActionLink action={module.action} lang={lang} large track="donate-band-primary" />
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" track="donate-band-secondary" />}
     </div>
   </div>
 </section>

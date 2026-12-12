@@ -1,0 +1,54 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import type { Row } from "@content/tables";
+import type { Lang } from "@i18n/config";
+import { pick } from "@i18n/localize";
+import { useTranslations } from "@i18n/ui";
+import { formatDate } from "@utils/format";
+
+interface Props {
+  place: Row<"locations">;
+  lang: Lang;
+}
+
+const { place, lang } = Astro.props;
+const translate = useTranslations(lang);
+---
+
+<p class="place-meta">
+  <span>
+    <Icon name="pin" />
+    {pick(place, "region", lang)}
+  </span>
+  {
+    place.event_date && (
+      <span>
+        <Icon name="clock" />
+        {translate("place.since", { date: formatDate(place.event_date, lang) })}
+      </span>
+    )
+  }
+</p>
+
+<style>
+  .place-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  .place-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .place-meta :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+</style>

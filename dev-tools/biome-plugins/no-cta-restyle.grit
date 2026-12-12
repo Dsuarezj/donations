@@ -1,0 +1,10 @@
+language css
+
+`$selector { $props }` where {
+  $selector <: r"(?s).*:global\(\.(?:btn|text-link).*",
+  not $selector <: r"(?s).*:not\(:global\(\.(?:btn|text-link).*",
+  $props <: contains bubble `$property: $value` as $declaration where {
+    not $property <: r"^(?:width|min-width|max-width|flex|flex-basis|flex-grow|flex-shrink|order|margin|margin-[a-z-]+|justify-self|align-self|place-self|grid-[a-z-]+)$",
+    register_diagnostic(span=$declaration, message="Do not restyle a CTA from outside: only layout properties are allowed. Add a variant to ActionLink and global.css. See docs/module-best-practices.md.")
+  }
+}

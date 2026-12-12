@@ -29,7 +29,7 @@ Cada necesidad lleva su propio `icon`, porque la portada las muestra todas junta
 - Cuando algo se cubre, cambia `status` a `partial` o `covered` en lugar de borrar la fila. Las `covered` dejan de mostrarse.
 - Actualiza `updated_on` cada vez que confirmes que sigue vigente.
 
-En la portada, bajo los iconos, salen los lugares con necesidades abiertas: primero 8 y un botón «Ver más lugares» que muestra 8 más cada vez. Sin JavaScript se ven todos.
+En la portada, bajo los iconos, salen los lugares con necesidades abiertas: primero los que diga `placesLimit` en `home.yaml` (8) y un botón «Ver más lugares» que muestra otros tantos cada vez. Sin JavaScript se ven todos.
 
 ## Compras y entregas
 

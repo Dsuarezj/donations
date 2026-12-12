@@ -1,0 +1,170 @@
+/* Markup that Leaflet renders at runtime, so it cannot use the module's scoped styles. */
+
+/* The small Galápagos map in the corner of the crisis map. */
+.map-inset {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 800;
+  width: 8rem;
+  height: 6rem;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--white) 85%, transparent);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--ink) 45%, transparent);
+  cursor: default;
+}
+
+.map-inset__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.map-inset__label {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.45rem;
+  z-index: 800;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+@media (min-width: 62rem) {
+  .map-inset {
+    bottom: 1.25rem;
+    left: max(1.25rem, calc((100vw - var(--wrap)) / 2));
+    width: 14rem;
+    height: 10rem;
+  }
+
+  .map-inset__label {
+    font-size: 0.78rem;
+  }
+}
+
+.map-pin {
+  display: block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--tide);
+}
+
+.map-pin--critical {
+  background: var(--coral);
+}
+
+.map-pin--high {
+  background: var(--severity-high);
+}
+
+.map-pin--moderate {
+  background: var(--tide);
+}
+
+.map-dot {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.leaflet-marker-icon.map-marker {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+
+.leaflet-marker-icon.map-marker .map-pin {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+}
+
+.leaflet-marker-icon.map-marker--moderate .map-pin {
+  color: var(--tide);
+}
+
+/*
+ * Ripples: soft rings that grow out of the pin and fade. Critical places
+ * send two rings, one after the other; high-impact places one slower,
+ * fainter ring.
+ */
+.leaflet-marker-icon.map-marker--critical .map-pin::before,
+.leaflet-marker-icon.map-marker--critical .map-pin::after,
+.leaflet-marker-icon.map-marker--high .map-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: -1;
+  background: currentColor;
+  pointer-events: none;
+  animation: map-ripple 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.leaflet-marker-icon.map-marker--critical .map-pin {
+  color: var(--coral);
+}
+
+.leaflet-marker-icon.map-marker--critical .map-pin::after {
+  animation-delay: 1.4s;
+}
+
+.leaflet-marker-icon.map-marker--high .map-pin {
+  color: var(--severity-high);
+}
+
+.leaflet-marker-icon.map-marker--high .map-pin::before {
+  animation-duration: 3.6s;
+  --ripple-opacity: 0.3;
+  --ripple-scale: 2.6;
+}
+
+@keyframes map-ripple {
+  0% {
+    opacity: var(--ripple-opacity, 0.45);
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(var(--ripple-scale, 3.4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-marker-icon.map-marker .map-pin::before,
+  .leaflet-marker-icon.map-marker .map-pin::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--foam);
+}
+
+.map-area {
+  stroke: var(--white);
+  stroke-width: 1;
+  fill-opacity: 1;
+}
+
+.map-area--province {
+  fill: var(--sand-deep);
+}
+
+.map-area--neighbour {
+  fill: var(--sand);
+  stroke: var(--sand-deep);
+}

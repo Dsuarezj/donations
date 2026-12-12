@@ -19,12 +19,12 @@ interface Props {
 }
 
 const { place, lang, compact = false, cards = false, pulse = false } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const figures = [
-  { value: place.people_affected, label: t("place.people"), icon: "users" },
-  { value: place.families_affected, label: t("place.families"), icon: "heart" },
-  { value: place.homes_affected, label: t("place.homes"), icon: "home" },
-  { value: place.sheltered, label: t("place.sheltered"), icon: "mattress" }
+  { value: place.people_affected, label: translate("place.people"), icon: "users" },
+  { value: place.families_affected, label: translate("place.families"), icon: "heart" },
+  { value: place.homes_affected, label: translate("place.homes"), icon: "home" },
+  { value: place.sheltered, label: translate("place.sheltered"), icon: "mattress" }
 ].filter((figure): figure is { value: number; label: string; icon: string } => Boolean(figure.value));
 const note = pick(place, "figures_note", lang);
 const isOfficial = Boolean(place.official_figures) && place.figures_as_of === officialSnapshot.report.publishedOn;
@@ -49,7 +49,7 @@ const isOfficial = Boolean(place.official_figures) && place.figures_as_of === of
   {
     place.figures_as_of && (
       <p class="fine-print">
-        {t("place.figuresAsOf", { date: formatDate(place.figures_as_of, lang) })}.{note && ` ${note}`}
+        {translate("place.figuresAsOf", { date: formatDate(place.figures_as_of, lang) })}.{note && ` ${note}`}
         {isOfficial && (
           <>
             {" "}
@@ -124,7 +124,7 @@ const isOfficial = Boolean(place.official_figures) && place.figures_as_of === of
     height: 2.4rem;
     border-radius: 50%;
     color: var(--figure-icon, var(--coral));
-    background: var(--figure-icon-bg, rgba(46, 125, 50, 0.1));
+    background: var(--figure-icon-bg, color-mix(in srgb, var(--coral) 10%, transparent));
   }
 
   /*

@@ -1,5 +1,6 @@
 ---
 import Icon from "@components/Icon/Icon.astro";
+import NeedChip from "@components/Place/NeedChip.astro";
 import type { Row } from "@content/tables";
 import type { Lang } from "@i18n/config";
 import { pick } from "@i18n/localize";
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const { needs, lang, detailed = false } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
 <ul role="list" class="need-list">
@@ -27,14 +28,12 @@ const t = useTranslations(lang);
           {detailed && pick(need, "note", lang) && <p class="need-list__note">{pick(need, "note", lang)}</p>}
           {detailed && (
             <p class="fine-print">
-              {pick(need, "reported_by", lang) && `${t("place.reportedBy", { who: pick(need, "reported_by", lang) })} · `}
+              {pick(need, "reported_by", lang) && `${translate("place.reportedBy", { who: pick(need, "reported_by", lang) })} · `}
               {formatDate(need.updated_on, lang, "short")}
             </p>
           )}
         </div>
-        <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
-          {need.status === "partial" ? t("needStatus.partial") : t(`urgency.${need.urgency}`)}
-        </span>
+        <NeedChip need={need} lang={lang} />
       </li>
     ))
   }
@@ -76,7 +75,7 @@ const t = useTranslations(lang);
     color: var(--fg-muted);
   }
 
-  .chip {
+  .need-list :global(.chip) {
     white-space: nowrap;
   }
 
@@ -85,7 +84,7 @@ const t = useTranslations(lang);
       grid-template-columns: auto 1fr;
     }
 
-    .chip {
+    .need-list :global(.chip) {
       grid-column: 2;
       justify-self: start;
     }

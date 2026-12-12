@@ -15,7 +15,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 
 const from = localize(module.flow.from, lang);
 const to = localize(module.flow.to, lang);
@@ -71,13 +71,13 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
                 <p class="recurring__outcome">{outcome}</p>
                 <p class="recurring__detail">{pick(estimate, "text", lang)}</p>
                 <p class="recurring__amount">
-                  {formatMoney(estimate.amount, estimate.currency, lang)} {t("recurring.perMonth")}
+                  {formatMoney(estimate.amount, estimate.currency, lang)} {translate("recurring.perMonth")}
                 </p>
               </li>
             ))}
           </ul>
           <p class="fine-print">
-            <strong>{t("giving.disclaimerLabel")}:</strong>
+            <strong>{translate("giving.disclaimerLabel")}:</strong>
             {localize(module.levels.disclaimer, lang)}
           </p>
         </div>
@@ -85,8 +85,8 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     }
 
     <div class="recurring__cta">
-      <ActionLink action={module.action} lang={lang} large />
-      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text" />}
+      <ActionLink action={module.action} lang={lang} large track="recurring-primary" />
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text" track="recurring-secondary" />}
       {
         module.reassurance && (
           <p class="recurring__reassurance">
@@ -102,8 +102,8 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
 <style>
   /* White accents only in this section: the steady, calm feel comes from white on navy. */
   .recurring {
-    --accent: #ffffff;
-    --number: #ffffff;
+    --accent: var(--white);
+    --number: var(--white);
     --flow-time: 12s;
   }
 
@@ -119,7 +119,7 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
   }
 
   .recurring__head .eyebrow {
-    color: rgba(255, 255, 255, 0.75);
+    color: color-mix(in srgb, var(--white) 75%, transparent);
   }
 
   h2 {
@@ -157,7 +157,7 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     height: 4.25rem;
     border-radius: 50%;
     color: var(--ink);
-    background: #fff;
+    background: var(--white);
   }
 
   .flow__badge :global(svg) {
@@ -174,7 +174,7 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     content: "";
     position: absolute;
     inset: 0;
-    border: 2px solid #fff;
+    border: 2px solid var(--white);
     border-radius: 50%;
     animation: flow-ripple calc(var(--flow-time) / var(--n)) ease-out infinite;
   }
@@ -183,7 +183,7 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     font-size: 0.85rem;
     font-weight: 600;
     line-height: 1.3;
-    color: #fff;
+    color: var(--white);
   }
 
   .flow__track {
@@ -197,7 +197,7 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     right: 0;
     left: 0;
     height: 2px;
-    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 8px, transparent 8px 16px);
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 55%, transparent) 0 8px, transparent 8px 16px);
     background-size: 16px 2px;
     animation: flow-dash 0.8s linear infinite;
   }
@@ -210,9 +210,9 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 2px solid #fff;
+    border: 2px solid var(--white);
     border-radius: 50%;
-    color: #fff;
+    color: var(--white);
     background: var(--ink);
     transform: translate(-50%, -50%);
     animation: flow-move var(--flow-time) linear infinite;
@@ -307,9 +307,9 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     place-items: center;
     width: 3rem;
     height: 3rem;
-    border: 2px solid #fff;
+    border: 2px solid var(--white);
     border-radius: 50%;
-    color: #fff;
+    color: var(--white);
   }
 
   .recurring__icon :global(svg) {
@@ -322,7 +322,7 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     font-size: var(--step-2);
     font-weight: 600;
     line-height: 1.15;
-    color: #fff;
+    color: var(--white);
   }
 
   .recurring__detail {
@@ -335,10 +335,10 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     justify-self: start;
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--white) 10%, transparent);
     font-size: 0.85rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--white);
   }
 
   .recurring__levels .fine-print {
@@ -353,10 +353,6 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     justify-content: center;
     gap: 0.75rem 1.5rem;
     text-align: center;
-  }
-
-  .recurring__cta :global(.text-link) {
-    color: #fff;
   }
 
   .recurring__reassurance {
@@ -453,10 +449,7 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     .recurring__levels ul {
       grid-template-columns: repeat(3, 1fr);
     }
-  }
 
-  /* On wide screens the flow gets a full row of its own, so it reads as the centre of the section. */
-  @media (min-width: 48rem) {
     .flow {
       gap: 1.25rem;
       width: 100%;

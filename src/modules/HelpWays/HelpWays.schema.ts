@@ -6,5 +6,15 @@ export const helpWaysSchema = moduleBase.extend({
   eyebrow: localized.optional(),
   heading: localized,
   lead: localized.optional(),
-  ways: z.array(z.object({ title: localized, text: localized, icon: z.string().default("heart"), action: action.optional(), share: z.boolean().default(false) })).min(1)
+  ways: z
+    .array(
+      z.object({
+        title: localized,
+        text: localized,
+        icon: z.string().default("heart"),
+        action: action.optional(),
+        share: z.boolean().default(false)
+      })
+    )
+    .min(1)
 });

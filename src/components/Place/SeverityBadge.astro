@@ -1,0 +1,32 @@
+---
+import type { Row } from "@content/tables";
+import type { Lang } from "@i18n/config";
+import { useTranslations } from "@i18n/ui";
+
+interface Props {
+  severity: Row<"locations">["severity"];
+  lang: Lang;
+}
+
+const { severity, lang } = Astro.props;
+const translate = useTranslations(lang);
+---
+
+<span class="severity-badge">
+  <span class:list={["severity-dot", `severity-dot--${severity}`]} aria-hidden="true"></span>
+  {translate(`severity.${severity}`)}
+</span>
+
+<style>
+  .severity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--white) 10%, transparent);
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--white);
+  }
+</style>

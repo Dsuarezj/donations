@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import type { Row } from "@content/tables";
+import { describe, expect, it } from "vitest";
 import { newestFirst, summarizeLedger } from "./ledger";
 
 function purchase(overrides: Partial<Row<"purchases">>): Row<"purchases"> {
@@ -24,7 +24,13 @@ describe("summarizeLedger", () => {
       purchase({ quantity: 45, families_reached: 45, location_id: "chone" }),
       purchase({ quantity: 120, status: "in_transit", location_id: "esmeraldas" })
     ]);
-    expect(summary).toMatchObject({ purchases: 3, deliveries: 2, itemsDelivered: 105, familiesReached: 105, placesReached: 2 });
+    expect(summary).toMatchObject({
+      purchases: 3,
+      deliveries: 2,
+      itemsDelivered: 105,
+      familiesReached: 105,
+      placesReached: 2
+    });
   });
 
   it("adds dollar purchases using their euro equivalent", () => {

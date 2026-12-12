@@ -1,4 +1,4 @@
-import { languageInfo, type Lang } from "@i18n/config";
+import { type Lang, languageInfo } from "@i18n/config";
 
 export function formatNumber(value: number, lang: Lang): string {
   return new Intl.NumberFormat(languageInfo[lang].locale, { useGrouping: "always" }).format(value);

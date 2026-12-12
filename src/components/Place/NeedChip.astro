@@ -1,0 +1,18 @@
+---
+import type { Row } from "@content/tables";
+import type { Lang } from "@i18n/config";
+import { useTranslations } from "@i18n/ui";
+
+interface Props {
+  need: Row<"needs">;
+  lang: Lang;
+}
+
+const { need, lang } = Astro.props;
+const translate = useTranslations(lang);
+const isPartial = need.status === "partial";
+---
+
+<span class:list={["chip", `chip--${isPartial ? "medium" : need.urgency}`]}>
+  {isPartial ? translate("needStatus.partial") : translate(`urgency.${need.urgency}`)}
+</span>

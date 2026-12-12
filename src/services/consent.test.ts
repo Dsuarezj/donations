@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import { requiresConsent } from "@services/consent";
+import { describe, expect, it } from "vitest";
 
 describe("requiresConsent", () => {
   it("should require consent when the time zone is in Europe", () => {

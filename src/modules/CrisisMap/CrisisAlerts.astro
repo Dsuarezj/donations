@@ -1,0 +1,70 @@
+---
+import type { Lang } from "@i18n/config";
+import { useTranslations } from "@i18n/ui";
+import { officialSnapshot } from "@services/content";
+import { officialSourceName } from "@services/official";
+import { formatDate } from "@utils/format";
+import CrisisAlertList from "./CrisisAlertList.astro";
+import type { MapAlert } from "./CrisisMap.types";
+
+interface Props {
+  alerts: MapAlert[];
+  lang: Lang;
+}
+
+const VISIBLE_ALERTS = 6;
+
+const { alerts, lang } = Astro.props;
+const translate = useTranslations(lang);
+const hiddenAlerts = alerts.slice(VISIBLE_ALERTS);
+---
+
+<section class="crisis-alerts">
+  <h3>{translate("map.alertsHeading")}</h3>
+  <p class="fine-print">
+    {
+      translate("map.alertsLead", {
+        source: officialSourceName(officialSnapshot),
+        date: formatDate(officialSnapshot.report.publishedOn, lang)
+      })
+    }{" "}
+    <a href={officialSnapshot.report.url} target="_blank" rel="noopener">
+      {translate("map.openReport")}
+    </a>
+  </p>
+  <CrisisAlertList alerts={alerts.slice(0, VISIBLE_ALERTS)} />
+  {
+    hiddenAlerts.length > 0 && (
+      <details class="crisis-alerts__more">
+        <summary>+{hiddenAlerts.length}</summary>
+        <CrisisAlertList alerts={hiddenAlerts} />
+      </details>
+    )
+  }
+</section>
+
+<style>
+  .crisis-alerts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .crisis-alerts h3 {
+    font-size: var(--step-2);
+  }
+
+  .crisis-alerts > .fine-print {
+    max-width: 44rem;
+  }
+
+  .crisis-alerts__more summary {
+    width: fit-content;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>

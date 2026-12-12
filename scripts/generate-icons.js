@@ -8,7 +8,10 @@ const MASKABLE_SAFE_ZONE = 0.8;
 const source = await readFile(new URL("icon.svg", ICONS_DIRECTORY));
 
 for (const size of [180, 192, 512]) {
-  await sharp(source, { density: 300 }).resize(size, size).png().toFile(new URL(`icon-${size}.png`, ICONS_DIRECTORY).pathname);
+  await sharp(source, { density: 300 })
+    .resize(size, size)
+    .png()
+    .toFile(new URL(`icon-${size}.png`, ICONS_DIRECTORY).pathname);
 }
 
 const maskableSize = 512;

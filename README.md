@@ -1,4 +1,4 @@
-# Ayuda que Llega · Aid That Arrives
+# Ayuda a Ecuador · Help Ecuador
 
 Sitio de una campaña voluntaria de ayuda para las familias afectadas por el fenómeno de El Niño en Ecuador (2026). Muestra qué está pasando, qué hace falta en cada lugar, a dónde llega cada donación y cómo ayudar. Está en español e inglés, es una PWA y se genera como sitio estático.
 
@@ -31,9 +31,8 @@ Abre <http://localhost:4321/>. La raíz redirige a `/es/` o `/en/` según el idi
 
 ## Antes de lanzar
 
-1. Pon el enlace real de WhyDonate en `src/data/campaign.json` (`donate_url`). Hoy es un marcador de posición.
-2. Revisa las estimaciones de `src/data/estimates.json`: son precios aproximados, no recibos.
-3. Lee la lista completa en [docs/pendientes.md](docs/pendientes.md).
+1. Revisa las estimaciones de `src/data/estimates.json`: son precios aproximados, no recibos.
+2. Lee la lista completa en [docs/pendientes.md](docs/pendientes.md).
 
 ## Despliegue
 

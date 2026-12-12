@@ -9,7 +9,7 @@ import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getCampaign, getPlaces, getRows } from "@services/content";
 import { summarizeLedger } from "@services/ledger";
-import { openNeeds } from "@services/places";
+import { needIcon, openNeeds } from "@services/places";
 import { formatDate, formatMoney, formatNumber } from "@utils/format";
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const campaign = await getCampaign();
 const ledger = summarizeLedger(await getRows("purchases"));
 const isStarting = campaign.status === "starting" && ledger.purchases === 0;
@@ -28,13 +28,13 @@ const firstPlace = (await getPlaces()).find((place) => place.field_contact);
 const firstNeeds = firstPlace ? openNeeds(await getRows("needs"), firstPlace.id).slice(0, 5) : [];
 
 const stats = [
-  { value: formatMoney(campaign.raised ?? 0, campaign.currency, lang), label: t("impact.raised"), show: (campaign.raised ?? 0) > 0 },
-  { value: formatNumber(campaign.donors ?? 0, lang), label: t("impact.donors"), show: (campaign.donors ?? 0) > 0 },
-  { value: formatNumber(campaign.monthly_donors ?? 0, lang), label: t("impact.monthly"), show: (campaign.monthly_donors ?? 0) > 0 },
-  { value: formatMoney(ledger.spentEur, "EUR", lang), label: t("impact.spent"), show: ledger.spentEur > 0 },
-  { value: formatNumber(ledger.itemsDelivered, lang), label: t("impact.items"), show: ledger.itemsDelivered > 0 },
-  { value: formatNumber(ledger.familiesReached, lang), label: t("impact.families"), show: ledger.familiesReached > 0 },
-  { value: formatNumber(ledger.placesReached, lang), label: t("impact.places"), show: ledger.placesReached > 0 }
+  { value: formatMoney(campaign.raised ?? 0, campaign.currency, lang), label: translate("impact.raised"), show: (campaign.raised ?? 0) > 0 },
+  { value: formatNumber(campaign.donors ?? 0, lang), label: translate("impact.donors"), show: (campaign.donors ?? 0) > 0 },
+  { value: formatNumber(campaign.monthly_donors ?? 0, lang), label: translate("impact.monthly"), show: (campaign.monthly_donors ?? 0) > 0 },
+  { value: formatMoney(ledger.spentEur, "EUR", lang), label: translate("impact.spent"), show: ledger.spentEur > 0 },
+  { value: formatNumber(ledger.itemsDelivered, lang), label: translate("impact.items"), show: ledger.itemsDelivered > 0 },
+  { value: formatNumber(ledger.familiesReached, lang), label: translate("impact.families"), show: ledger.familiesReached > 0 },
+  { value: formatNumber(ledger.placesReached, lang), label: translate("impact.places"), show: ledger.placesReached > 0 }
 ].filter((stat) => stat.show);
 ---
 
@@ -49,8 +49,8 @@ const stats = [
           <p>{localize(module.startingText, lang)}</p>
           {(module.action || module.secondary) && (
             <div class="actions">
-              {module.action && <ActionLink action={module.action} lang={lang} />}
-              {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+              {module.action && <ActionLink action={module.action} lang={lang} track="impact-primary" />}
+              {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" track="impact-secondary" />}
             </div>
           )}
         </div>
@@ -60,7 +60,7 @@ const stats = [
             <ul role="list">
               {firstNeeds.map((need) => (
                 <li>
-                  <Icon name={need.category} />
+                  <Icon name={needIcon(need)} />
                   {pick(need, "item", lang)}
                 </li>
               ))}
@@ -78,17 +78,17 @@ const stats = [
             </div>
           ))}
         </dl>
-        {campaign.goal && <p class="impact-goal">{t("impact.goal", { amount: formatMoney(campaign.goal, campaign.currency, lang) })}</p>}
+        {campaign.goal && <p class="impact-goal">{translate("impact.goal", { amount: formatMoney(campaign.goal, campaign.currency, lang) })}</p>}
         {(module.action || module.secondary) && (
           <div class="actions">
-            {module.action && <ActionLink action={module.action} lang={lang} />}
-            {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+            {module.action && <ActionLink action={module.action} lang={lang} track="impact-primary" />}
+            {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" track="impact-secondary" />}
           </div>
         )}
       </>
     )
   }
-  <p class="fine-print impact-updated">{t("common.updated", { date: formatDate(campaign.updated_on, lang) })}</p>
+  <p class="fine-print impact-updated">{translate("common.updated", { date: formatDate(campaign.updated_on, lang) })}</p>
 </Block>
 
 <style>

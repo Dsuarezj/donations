@@ -26,6 +26,8 @@ describe("csvToRecords", () => {
 describe("toCsv", () => {
   it("round-trips through the parser", () => {
     const records = [{ id: "a", text: 'con "comillas", comas', tags: ["uno", "dos"] }];
-    expect(csvToRecords(toCsv(records, ["id", "text", "tags"]))).toEqual([{ id: "a", text: 'con "comillas", comas', tags: "uno, dos" }]);
+    expect(csvToRecords(toCsv(records, ["id", "text", "tags"]))).toEqual([
+      { id: "a", text: 'con "comillas", comas', tags: "uno, dos" }
+    ]);
   });
 });

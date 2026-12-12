@@ -4,7 +4,10 @@ import { fallbackLang, languages } from "../i18n/config.ts";
 const isBlank = (value: unknown) => value === undefined || value === null || String(value).trim() === "";
 
 const text = z.preprocess((value) => (isBlank(value) ? undefined : String(value).trim()), z.string());
-const optionalText = z.preprocess((value) => (isBlank(value) ? undefined : String(value).trim()), z.string().optional());
+const optionalText = z.preprocess(
+  (value) => (isBlank(value) ? undefined : String(value).trim()),
+  z.string().optional()
+);
 
 function toNumber(value: unknown) {
   if (isBlank(value)) {
@@ -18,7 +21,14 @@ const optionalNumber = z.preprocess(toNumber, z.number().optional());
 
 const TRUE_WORDS = ["true", "1", "yes", "si", "sí", "x", "verdadero"];
 const flag = z.preprocess(
-  (value) => (typeof value === "boolean" ? value : TRUE_WORDS.includes(String(value ?? "").trim().toLowerCase())),
+  (value) =>
+    typeof value === "boolean"
+      ? value
+      : TRUE_WORDS.includes(
+          String(value ?? "")
+            .trim()
+            .toLowerCase()
+        ),
   z.boolean()
 );
 
@@ -34,7 +44,10 @@ const list = z.preprocess(
 );
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const date = z.preprocess((value) => (isBlank(value) ? undefined : String(value).trim()), z.string().regex(ISO_DATE, "Use YYYY-MM-DD"));
+const date = z.preprocess(
+  (value) => (isBlank(value) ? undefined : String(value).trim()),
+  z.string().regex(ISO_DATE, "Use YYYY-MM-DD")
+);
 const optionalDate = z.preprocess(
   (value) => (isBlank(value) ? undefined : String(value).trim()),
   z.string().regex(ISO_DATE, "Use YYYY-MM-DD").optional()
@@ -56,8 +69,6 @@ export const tables = {
   campaign: z.object({
     id: text,
     status: z.enum(["starting", "active", "paused", "closed"]),
-    donate_url: text,
-    donate_monthly_url: optionalText,
     donate_amount_param: optionalText,
     currency: text,
     raised: optionalNumber,
@@ -101,7 +112,10 @@ export const tables = {
     field_contact: flag,
     official_province: optionalText,
     official_cantons: list,
-    official_figures: z.preprocess((value) => (isBlank(value) ? undefined : value), z.enum(["province", "canton"]).optional()),
+    official_figures: z.preprocess(
+      (value) => (isBlank(value) ? undefined : value),
+      z.enum(["province", "canton"]).optional()
+    ),
     hashtags: list,
     image: optionalText,
     image_credit: optionalText,

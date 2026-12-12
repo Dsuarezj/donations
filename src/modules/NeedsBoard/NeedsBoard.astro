@@ -1,6 +1,7 @@
 ---
 import ActionLink from "@components/ActionLink.astro";
 import Icon from "@components/Icon/Icon.astro";
+import NeedChip from "@components/Place/NeedChip.astro";
 import SectionHead from "@components/SectionHead.astro";
 import { localize, pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
@@ -11,6 +12,7 @@ import { getPlaces, getRows } from "@services/content";
 import { getPlaceHref } from "@services/links";
 import { distinctNeeds, needIcon, openNeeds } from "@services/places";
 import { formatDate } from "@utils/format";
+import { withPlaceName } from "@utils/text";
 
 interface Props {
   module: ModuleOf<"needs-board">;
@@ -19,7 +21,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const needs = await getRows("needs");
 const places = place ? [place] : await getPlaces();
 const groups = await Promise.all(
@@ -33,13 +35,7 @@ const withNeeds = groups.filter((group) => group.needs.length > 0).sort((first, 
 // Every open need across the places shown, once each.
 const shownIds = new Set(withNeeds.map((group) => group.place.id));
 const allNeeds = distinctNeeds(needs.filter((need) => shownIds.has(need.location_id)));
-// One place: its open needs, most urgent first, and one line saying who reported them and when.
-const URGENCY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2 };
-const placeNeeds = place
-  ? [...(withNeeds[0]?.needs ?? [])].sort((a, b) => (URGENCY_RANK[a.urgency] ?? 9) - (URGENCY_RANK[b.urgency] ?? 9))
-  : [];
-// Places listed at first on the home page; "Load more" shows the next batch.
-const PLACES_SHOWN = 8;
+const placeNeeds = place ? (withNeeds[0]?.needs ?? []) : [];
 const reporters = [...new Set(placeNeeds.map((need) => pick(need, "reported_by", lang)).filter(Boolean))];
 const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
 ---
@@ -50,7 +46,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
       <SectionHead
         eyebrow={localize(module.eyebrow, lang)}
         heading={
-          placeNeeds.length > 0 ? localize(module.heading, lang).replace("{place}", pick(place, "name", lang)) : t("place.needsHeading")
+          placeNeeds.length > 0 ? withPlaceName(localize(module.heading, lang), pick(place, "name", lang)) : translate("place.needsHeading")
         }
         lead={placeNeeds.length > 0 ? localize(module.lead, lang) : undefined}
       />
@@ -63,23 +59,21 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
                   <Icon name={needIcon(need)} />
                 </span>
                 <span class="needs-place__name">{pick(need, "item", lang)}</span>
-                <span class:list={["chip", `chip--${need.status === "partial" ? "medium" : need.urgency}`]}>
-                  {need.status === "partial" ? t("needStatus.partial") : t(`urgency.${need.urgency}`)}
-                </span>
+                <NeedChip need={need} lang={lang} />
               </li>
             ))}
           </ul>
           <p class="fine-print needs-place__source">
-            {t("place.reportedBy", { who: reporters.join(" · ") })}
+            {translate("place.reportedBy", { who: reporters.join(" · ") })}
             {latest && ` · ${formatDate(latest, lang)}`}
           </p>
         </>
       ) : (
-        <p>{t("place.noNeeds")}</p>
+        <p>{translate("place.noNeeds")}</p>
       )}
       {module.action && placeNeeds.length > 0 && (
         <div class="needs-place__action">
-          <ActionLink action={module.action} lang={lang} large block />
+          <ActionLink action={module.action} lang={lang} large block track="needs-place" />
         </div>
       )}
     </Block>
@@ -87,7 +81,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
     <Block module={module} class="needs">
       <div class="needs__top">
         <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
-        {module.action && <ActionLink action={module.action} lang={lang} large />}
+        {module.action && <ActionLink action={module.action} lang={lang} large track="needs-primary" />}
       </div>
 
       {allNeeds.length > 0 ? (
@@ -106,32 +100,37 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
             })}
           </ul>
 
-          <ul class="needs__places" role="list" data-needs-places>
+          <ul class="needs__places" role="list" data-needs-places data-batch={module.placesLimit}>
             {withNeeds.map((group) => (
               <li data-needs-place>
                 <a class="needs__place" href={group.href}>
                   <Icon name="pin" class="needs__place-pin" />
                   <span class="needs__place-text">
                     <strong>{pick(group.place, "name", lang)}</strong>
-                    <span>{t("place.viewShort")}</span>
+                    <span>{translate("place.viewShort")}</span>
                   </span>
                   <Icon name="arrow" class="needs__place-arrow" />
                 </a>
               </li>
             ))}
           </ul>
-          {withNeeds.length > PLACES_SHOWN && (
-            <div class="needs__more">
-              <button type="button" class="btn btn--ghost" data-needs-more hidden>
-                {t("place.loadMore")}
+          {module.placesLimit && withNeeds.length > module.placesLimit && (
+            <div class="needs__load">
+              <button type="button" class="btn btn--ghost" data-needs-more data-goatcounter-click={`cta/${lang}/needs-places-load-more`} hidden>
+                {translate("place.loadMore")}
               </button>
             </div>
+          )}
+          {module.placesAction && (
+            <p class="needs__more">
+              <ActionLink action={module.placesAction} lang={lang} variant="text-contrast" track="needs-places-more" />
+            </p>
           )}
         </>
       ) : (
         <p class="needs__empty">
           <Icon name="clock" />
-          <span>{t("place.noNeeds")}</span>
+          <span>{translate("place.noNeeds")}</span>
         </p>
       )}
     </Block>
@@ -139,21 +138,23 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
 }
 
 <script>
-  // Shows the first 8 places and a "Load more" button for the next 8. Without
-  // JavaScript every place stays visible.
-  const BATCH = 8;
+  // Shows the first `placesLimit` places and a "Load more" button that shows
+  // as many again on each click. Without JavaScript every place stays visible.
   for (const list of document.querySelectorAll<HTMLElement>("[data-needs-places]")) {
+    const batch = Number(list.dataset.batch);
     const items = [...list.querySelectorAll<HTMLElement>("[data-needs-place]")];
     const button = list.parentElement?.querySelector<HTMLButtonElement>("[data-needs-more]");
-    if (!button || items.length <= BATCH) continue;
-    let shown = BATCH;
+    if (!button || !batch || items.length <= batch) continue;
+    let shown = batch;
     const update = () => {
-      items.forEach((item, index) => (item.hidden = index >= shown));
+      for (const [index, item] of items.entries()) {
+        item.hidden = index >= shown;
+      }
       button.hidden = shown >= items.length;
     };
     button.addEventListener("click", () => {
       const next = items[shown];
-      shown += BATCH;
+      shown += batch;
       update();
       next?.querySelector("a")?.focus();
     });
@@ -162,7 +163,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
 </script>
 
 <style>
-  .needs__more {
+  .needs__load {
     display: flex;
     justify-content: center;
     margin-top: 1.25rem;
@@ -210,7 +211,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
     height: 1.4rem;
   }
 
-  .needs-place__item .chip {
+  .needs-place__item :global(.chip) {
     font-size: 0.72rem;
     white-space: nowrap;
   }
@@ -315,7 +316,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
     padding: 0.7rem 1rem;
     border-radius: var(--radius-small);
     background: var(--ink);
-    color: #fff;
+    color: var(--white);
     font-weight: 700;
     line-height: 1.25;
     text-decoration: none;
@@ -343,7 +344,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
   .needs__place-text span {
     font-size: var(--step--1);
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.72);
+    color: color-mix(in srgb, var(--white) 72%, transparent);
   }
 
   .needs__place :global(.needs__place-arrow) {
@@ -355,6 +356,10 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
 
   .needs__place:hover :global(.needs__place-arrow) {
     transform: translateX(3px);
+  }
+
+  .needs__more {
+    margin-top: 1.25rem;
   }
 
   .needs__empty {

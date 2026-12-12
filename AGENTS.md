@@ -6,7 +6,7 @@ Punto de entrada para quien continúe este proyecto, sea una persona o un agente
 
 ## Qué es esto
 
-**Ayuda que Llega / Aid That Arrives** es el sitio de una campaña voluntaria y, por ahora, anónima. Recauda dinero fuera de Ecuador y lo convierte en compras concretas para los lugares afectados por el fenómeno de El Niño de 2026.
+**Ayuda a Ecuador / Help Ecuador** es el sitio de una campaña voluntaria y, por ahora, anónima. Recauda dinero fuera de Ecuador y lo convierte en compras concretas para los lugares afectados por el fenómeno de El Niño de 2026.
 
 - **Audiencia:** personas fuera de Ecuador, sobre todo en Europa, que van a donar dinero. La distribución de ayuda en especie ya la hacen las redes locales.
 - **Promesa central:** «ayudamos a que tu dinero llegue a donde hace falta». Todo el sitio existe para demostrar eso: qué pasa, qué falta, qué se compró, dónde se entregó.
@@ -19,7 +19,9 @@ Punto de entrada para quien continúe este proyecto, sea una persona o un agente
 npm install            # dependencias
 npm run dev            # servidor local en http://localhost:4321
 npm test               # tests unitarios (vitest)
-npm run build          # astro check + build en dist/
+npm run lint           # Biome: lint, formato y reglas del proyecto
+npm run lint:write     # aplica los arreglos seguros de Biome
+npm run build          # Biome + astro check + build en dist/
 npm run preview        # sirve dist/ con el service worker activo
 npm run sync:official  # actualiza las cifras oficiales desde la SNGR
 npm run export:sheets  # exporta las tablas a CSV para Google Sheets
@@ -37,6 +39,7 @@ Antes de dar un cambio por terminado: `npm test` y `npm run build` sin errores, 
 | Saber de dónde salen las fotos, su licencia y qué se descartó | [docs/imagenes.md](docs/imagenes.md) |
 | Entender por qué algo está hecho así | [docs/decisiones.md](docs/decisiones.md) |
 | Crear un módulo, una página o un idioma; entender el código | [docs/arquitectura.md](docs/arquitectura.md) |
+| Seguir las buenas prácticas de módulos, botones (CTA) y estilos | [docs/module-best-practices.md](docs/module-best-practices.md) |
 | Pasar los datos a Google Sheets | [docs/google-sheets.md](docs/google-sheets.md) |
 | Ver qué falta antes de lanzar | [docs/pendientes.md](docs/pendientes.md) |
 
@@ -61,3 +64,4 @@ src/i18n/                  Idiomas y textos de interfaz
 7. **El contenido va en datos, no en código:** textos de página en `src/content/pages/`, datos en `src/data/`.
 8. **Un cambio no está terminado** hasta que `npm test` y `npm run build` pasan y se ha revisado en móvil y escritorio.
 9. **Mantener la documentación al día:** si cambia una fuente, una decisión o una foto, se actualiza su documento en `docs/`.
+10. **Seguir [docs/module-best-practices.md](docs/module-best-practices.md):** CTAs con `ActionLink`, colores solo desde `tokens.css`, nombres explícitos y sin `await import`. Biome lo comprueba en el build.

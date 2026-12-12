@@ -16,7 +16,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 
 // Same treatment as the home page hero: a real photo of the emergency behind the text.
 const photo = module.image ? findLocalPhoto(module.image) : undefined;
@@ -52,7 +52,7 @@ const image = photo
   <div class="wrap page-header__content">
     <a class="page-header__back" href={localizedPath(lang)}>
       <Icon name="arrow-left" />
-      {t("common.home")}
+      {translate("common.home")}
     </a>
     {module.eyebrow && <p class="page-header__eyebrow">{localize(module.eyebrow, lang)}</p>}
     <h1 set:html={emphasize(localize(module.title, lang))} />
@@ -65,7 +65,7 @@ const image = photo
     position: relative;
     padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem);
     background: linear-gradient(160deg, var(--ocean), var(--ink) 75%);
-    color: #fff;
+    color: var(--white);
     isolation: isolate;
   }
 
@@ -97,10 +97,10 @@ const image = photo
     inset: 0;
     background: linear-gradient(
       90deg,
-      rgba(8, 19, 30, 0.92) 0%,
-      rgba(8, 19, 30, 0.86) 40%,
-      rgba(8, 19, 30, 0.5) 60%,
-      rgba(8, 19, 30, 0.1) 80%
+      color-mix(in srgb, var(--ink) 92%, transparent) 0%,
+      color-mix(in srgb, var(--ink) 86%, transparent) 40%,
+      color-mix(in srgb, var(--ink) 50%, transparent) 60%,
+      color-mix(in srgb, var(--ink) 10%, transparent) 80%
     );
   }
 
@@ -112,8 +112,8 @@ const image = photo
     max-width: calc(100% - 1rem);
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
-    background: rgba(8, 19, 30, 0.78);
-    color: #fff;
+    background: color-mix(in srgb, var(--ink) 78%, transparent);
+    color: var(--white);
     font-size: 0.7rem;
     line-height: 1.4;
   }
@@ -132,11 +132,11 @@ const image = photo
     font-size: var(--step--1);
     font-weight: 700;
     text-decoration: none;
-    color: #e9eef2;
+    color: var(--fg);
   }
 
   .page-header__back:hover {
-    color: #fff;
+    color: var(--white);
   }
 
   .page-header__back :global(svg) {
@@ -168,7 +168,7 @@ const image = photo
     max-width: 38rem;
     font-size: var(--step-0);
     line-height: 1.5;
-    color: #e9eef2;
+    color: var(--fg);
   }
 
   /* On phones the whole photo is darkened from the bottom, where the text is. */
@@ -181,9 +181,9 @@ const image = photo
     .page-header__media::after {
       background: linear-gradient(
         180deg,
-        rgba(8, 19, 30, 0.35) 0%,
-        rgba(8, 19, 30, 0.82) 35%,
-        rgba(8, 19, 30, 0.94) 60%
+        color-mix(in srgb, var(--ink) 35%, transparent) 0%,
+        color-mix(in srgb, var(--ink) 82%, transparent) 35%,
+        color-mix(in srgb, var(--ink) 94%, transparent) 60%
       );
     }
 

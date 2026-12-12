@@ -15,7 +15,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
 <Block module={module}>
@@ -32,7 +32,7 @@ const t = useTranslations(lang);
           <span class="journey__dot" aria-hidden="true" />
           <div class="journey__body">
             <p class="journey__kicker journey__mask">
-              <span>{t("common.step", { n: String(index + 1) })}</span>
+              <span>{translate("common.step", { n: String(index + 1) })}</span>
             </p>
             <h3 class="journey__mask">
               <span>{localize(step.title, lang)}</span>
@@ -49,7 +49,7 @@ const t = useTranslations(lang);
   {
     module.action && (
       <div class="actions journey__action">
-        <ActionLink action={module.action} lang={lang} variant="text" />
+        <ActionLink action={module.action} lang={lang} variant="text-contrast" track="steps" />
       </div>
     )
   }
@@ -157,11 +157,6 @@ const t = useTranslations(lang);
 
   .journey__action {
     margin-top: 2rem;
-  }
-
-  .journey__action :global(.text-link) {
-    color: var(--fg);
-    text-decoration-color: var(--sun);
   }
 
   /*

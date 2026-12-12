@@ -7,18 +7,18 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 ---
 
-<aside class="consent" aria-label={t("consent.title")} data-consent-banner data-theme="paper" hidden>
+<aside class="consent" aria-label={translate("consent.title")} data-consent-banner data-theme="paper" hidden>
   <div class="consent__inner">
     <div class="consent__text">
-      <strong>{t("consent.title")}</strong>
-      <p>{t("consent.text")}</p>
+      <strong>{translate("consent.title")}</strong>
+      <p>{translate("consent.text")}</p>
     </div>
     <div class="consent__actions">
-      <button type="button" class="btn btn--solid" data-consent-accept>{t("consent.accept")}</button>
-      <button type="button" class="btn btn--ghost" data-consent-deny>{t("consent.deny")}</button>
+      <button type="button" class="btn btn--solid" data-consent-accept>{translate("consent.accept")}</button>
+      <button type="button" class="btn btn--ghost" data-consent-deny>{translate("consent.deny")}</button>
     </div>
   </div>
 </aside>

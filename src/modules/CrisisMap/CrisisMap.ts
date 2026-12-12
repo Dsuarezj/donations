@@ -1,12 +1,11 @@
 import "leaflet/dist/leaflet.css";
-import type { Map as LeafletMap } from "leaflet";
 import basemapUrl from "@assets/maps/ecuador.json?url";
+import leaflet, { type Map as LeafletMap } from "leaflet";
 
 interface MapData {
   attribution: string;
   places: { id: string; name: string; lat: number; lng: number; severity: string }[];
   alerts: { name: string; lat: number; lng: number; summary: string; latest: string }[];
-  /** Extra room around the places when the map first fits them, in pixels: [top-left, bottom-right]. */
   /** South-west and north-east corners the view must also include, e.g. the whole country. */
   frame?: [[number, number], [number, number]];
 }
@@ -17,7 +16,10 @@ const INITIAL_MAX_ZOOM = 8;
 // Places west of this longitude are in the Galápagos, about 1,000 km off the coast. Fitting them on the
 // same map as the coast shrinks the mainland to a strip, so they get their own small map in a corner.
 const GALAPAGOS_LNG = -85;
-const GALAPAGOS_FRAME: [[number, number], [number, number]] = [[-1.45, -91.7], [0.65, -89.2]];
+const GALAPAGOS_FRAME: [[number, number], [number, number]] = [
+  [-1.45, -91.7],
+  [0.65, -89.2]
+];
 const MARKER_PRIORITY: Record<string, number> = { critical: 1500, high: 1000, moderate: 500 };
 
 function mountDrawer(): (placeId: string) => void {
@@ -50,7 +52,6 @@ function mountDrawer(): (placeId: string) => void {
 
 async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: string) => void) {
   const status = canvas.querySelector<HTMLElement>("[data-map-status]");
-  const leaflet = await import("leaflet");
   let basemap: GeoJSON.FeatureCollection;
   try {
     basemap = await (await fetch(basemapUrl)).json();
@@ -95,7 +96,7 @@ async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: 
     title.textContent = alert.name;
     popup.append(title, document.createElement("br"), alert.summary, document.createElement("br"), alert.latest);
     leaflet
-      .circleMarker([alert.lat, alert.lng], { radius: 6, color: "#06121f", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
+      .circleMarker([alert.lat, alert.lng], { radius: 6, weight: 2, fillOpacity: 1, className: "map-alert" })
       .bindPopup(popup)
       .addTo(map);
   }
@@ -114,7 +115,12 @@ async function drawMap(canvas: HTMLElement, data: MapData, openPlace: (placeId: 
         iconSize: [36, 36]
       });
       const marker = leaflet
-        .marker([place.lat, place.lng], { icon, title: place.name, alt: place.name, zIndexOffset: MARKER_PRIORITY[place.severity] ?? 500 })
+        .marker([place.lat, place.lng], {
+          icon,
+          title: place.name,
+          alt: place.name,
+          zIndexOffset: MARKER_PRIORITY[place.severity] ?? 500
+        })
         .on("click", () => openPlace(place.id))
         .addTo(target);
       const pin = marker.getElement();

@@ -17,7 +17,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const points = (await getRows("collection_points"))
   .filter((point) => point.active && point.verification !== "pending")
   .sort((first, second) => Number(second.verification === "verified") - Number(first.verification === "verified"));
@@ -33,11 +33,11 @@ const points = (await getRows("collection_points"))
       <ul class="collection" role="list">
         {points.map((point) => (
           <li class="card">
-            {point.image && <Photo src={point.image} alt={t("collection.poster", { name: point.name })} widths={[400, 700]} sizes="(min-width: 48rem) 24rem, 100vw" />}
+            {point.image && <Photo src={point.image} alt={translate("collection.poster", { name: point.name })} widths={[400, 700]} sizes="(min-width: 48rem) 24rem, 100vw" />}
             <div class="collection__body">
               <span class:list={["chip", point.verification === "verified" && "chip--ok"]}>
                 <Icon name={point.verification === "verified" ? "check" : "shield"} />
-                {t(`collection.${point.verification}`)}
+                {translate(`collection.${point.verification}`)}
               </span>
               <h3>{point.name}</h3>
               <p class="collection__city">
@@ -47,31 +47,31 @@ const points = (await getRows("collection_points"))
               <dl>
                 {point.address && (
                   <div>
-                    <dt>{t("collection.address")}</dt>
+                    <dt>{translate("collection.address")}</dt>
                     <dd>{point.address}</dd>
                   </div>
                 )}
                 {pick(point, "hours", lang) && (
                   <div>
-                    <dt>{t("collection.hours")}</dt>
+                    <dt>{translate("collection.hours")}</dt>
                     <dd>{pick(point, "hours", lang)}</dd>
                   </div>
                 )}
                 {pick(point, "accepts", lang) && (
                   <div>
-                    <dt>{t("collection.accepts")}</dt>
+                    <dt>{translate("collection.accepts")}</dt>
                     <dd>{pick(point, "accepts", lang)}</dd>
                   </div>
                 )}
               </dl>
               {pick(point, "note", lang) && <p>{pick(point, "note", lang)}</p>}
               <p class="fine-print">
-                {point.verified_on && t("collection.checkedOn", { date: formatDate(point.verified_on, lang) })}
+                {point.verified_on && translate("collection.checkedOn", { date: formatDate(point.verified_on, lang) })}
                 {point.source_url && (
                   <>
                     {" · "}
                     <a href={point.source_url} target="_blank" rel="noopener">
-                      {t("collection.announcement")}
+                      {translate("collection.announcement")}
                     </a>
                   </>
                 )}

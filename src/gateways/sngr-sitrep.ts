@@ -40,7 +40,14 @@ export interface SitrepShelter {
 
 export interface SitrepSnapshot {
   report: { number: number; publishedOn: string; publishedAt: string; url: string };
-  national: SitrepProvince & { provinces: number; cantons: number; parishes: number; shelters: number; shelteredFamilies: number; shelteredPeople: number };
+  national: SitrepProvince & {
+    provinces: number;
+    cantons: number;
+    parishes: number;
+    shelters: number;
+    shelteredFamilies: number;
+    shelteredPeople: number;
+  };
   provinces: SitrepProvince[];
   events: SitrepEvent[];
   shelters: SitrepShelter[];
@@ -78,7 +85,20 @@ const PROVINCE_ALIASES: Record<string, string> = {
   "santo domingo": "Santo Domingo de los Tsáchilas"
 };
 
-const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const MONTHS = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre"
+];
 
 const TABLE_VALUE = "(?:\\d[\\d.,]*|-)";
 const PROVINCE_ROW = new RegExp(`^(\\d{1,2}) ([^\\d]+?) ((?:${TABLE_VALUE} ){21}${TABLE_VALUE})$`);
@@ -107,7 +127,11 @@ function titleCase(name: string): string {
   return name
     .trim()
     .split(/\s+/)
-    .map((word) => (/^(de|del|la|las|los|el|y)$/i.test(word) ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()))
+    .map((word) =>
+      /^(de|del|la|las|los|el|y)$/i.test(word)
+        ? word.toLowerCase()
+        : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+    )
     .join(" ")
     .replace(/^./, (first) => first.toUpperCase());
 }
@@ -123,8 +147,31 @@ function parseCount(value: string): number {
 }
 
 function toProvince(name: string, values: number[]): SitrepProvince {
-  const [events, deaths, injured, impacted, affected, displaced, familiesAffected, familiesDisplaced, homesAffected, homesDestroyed] = values;
-  return { name, events, deaths, injured, impacted, affected, displaced, familiesAffected, familiesDisplaced, homesAffected, homesDestroyed };
+  const [
+    events,
+    deaths,
+    injured,
+    impacted,
+    affected,
+    displaced,
+    familiesAffected,
+    familiesDisplaced,
+    homesAffected,
+    homesDestroyed
+  ] = values;
+  return {
+    name,
+    events,
+    deaths,
+    injured,
+    impacted,
+    affected,
+    displaced,
+    familiesAffected,
+    familiesDisplaced,
+    homesAffected,
+    homesDestroyed
+  };
 }
 
 function parseProvinceTable(lines: string[]) {
@@ -173,7 +220,11 @@ function parseEvents(lines: string[]): SitrepEvent[] {
         affected: metric("personas afectadas directamente", "personas afectadas directamente (evacuadas)"),
         displaced: metric("personas damnificadas"),
         estimated: metric("personas en zona afectada (estimación inicial / por evaluar)", "personas estimadas"),
-        families: metric("familias afectadas directamente", "familias afectadas directamente (evacuadas)", "familias damnificadas"),
+        families: metric(
+          "familias afectadas directamente",
+          "familias afectadas directamente (evacuadas)",
+          "familias damnificadas"
+        ),
         homesAffected: metric("viviendas afectadas"),
         homesDestroyed: metric("viviendas destruidas"),
         deaths: metric("personas fallecidas", "persona fallecida"),
@@ -248,16 +299,26 @@ export function parseSitrep(rawText: string, url: string): SitrepSnapshot {
   const lines = text.split("\n").map((line) => line.replace(/\s+/g, " ").trim());
   const flat = lines.join(" ");
 
-  const published = flat.match(/Fecha y hora de publicación: [^,]+, (\d{1,2}) de (\p{L}+) de (\d{4})\s*- (\d{2}):(\d{2})/u);
+  const published = flat.match(
+    /Fecha y hora de publicación: [^,]+, (\d{1,2}) de (\p{L}+) de (\d{4})\s*- (\d{2}):(\d{2})/u
+  );
   const month = published ? MONTHS.indexOf(published[2].toLowerCase()) + 1 : 0;
-  const publishedOn = published && month > 0 ? `${published[3]}-${String(month).padStart(2, "0")}-${published[1].padStart(2, "0")}` : "";
+  const publishedOn =
+    published && month > 0 ? `${published[3]}-${String(month).padStart(2, "0")}-${published[1].padStart(2, "0")}` : "";
   const scope = flat.match(/afect(?:ando|ado) a (\d+) provincias, ([\d.]+) cantones y ([\d.]+) parroquias/i);
   const shelterCount = flat.match(/se han activado (\d+) alojamientos temporales/);
   const shelterStart = lines.findIndex((line) => line.includes("Alojamientos Temporales Abiertos"));
-  const shelterTotals = shelterStart < 0 ? undefined : lines.slice(shelterStart).find((line) => SHELTER_TOTALS.test(line))?.match(SHELTER_TOTALS);
+  const shelterTotals =
+    shelterStart < 0
+      ? undefined
+      : lines
+          .slice(shelterStart)
+          .find((line) => SHELTER_TOTALS.test(line))
+          ?.match(SHELTER_TOTALS);
 
   const { provinces, total } = parseProvinceTable(lines);
-  const sum = (field: keyof Omit<SitrepProvince, "name">) => provinces.reduce((result, province) => result + province[field], 0);
+  const sum = (field: keyof Omit<SitrepProvince, "name">) =>
+    provinces.reduce((result, province) => result + province[field], 0);
   const totals =
     total ??
     toProvince("Total", [
@@ -310,13 +371,17 @@ export function findSnapshotProblems(snapshot: SitrepSnapshot): string[] {
     problems.push("national total of people impacted not found");
   }
   const provinceSum = snapshot.provinces.reduce((result, province) => result + province.impacted, 0);
-  if (snapshot.national.impacted > 0 && Math.abs(provinceSum - snapshot.national.impacted) > snapshot.national.impacted * 0.02) {
+  if (
+    snapshot.national.impacted > 0 &&
+    Math.abs(provinceSum - snapshot.national.impacted) > snapshot.national.impacted * 0.02
+  ) {
     problems.push(`province rows add up to ${provinceSum}, but the national total is ${snapshot.national.impacted}`);
   }
   return problems;
 }
 
-const NATIONAL_REPORT_NAME = /^SitRep_No_(\d+)_Lluvias_\d{8}_al_(\d{2})(\d{2})(\d{4})_(\d{2})h(\d{2})(?:[\s._-].*|[a-z]+)?$/i;
+const NATIONAL_REPORT_NAME =
+  /^SitRep_No_(\d+)_Lluvias_\d{8}_al_(\d{2})(\d{2})(\d{4})_(\d{2})h(\d{2})(?:[\s._-].*|[a-z]+)?$/i;
 
 export interface ReportCandidate {
   number: number;
@@ -329,9 +394,21 @@ export function rankReportCandidates(media: { title: string; url: string }[]): R
     .flatMap(({ title, url }) => {
       const name = title.trim().match(NATIONAL_REPORT_NAME);
       return name
-        ? [{ number: Number(name[1]), stamp: `${name[4]}${name[3]}${name[2]}${name[5]}${name[6]}`, revised: /\brv\b/i.test(title), url }]
+        ? [
+            {
+              number: Number(name[1]),
+              stamp: `${name[4]}${name[3]}${name[2]}${name[5]}${name[6]}`,
+              revised: /\brv\b/i.test(title),
+              url
+            }
+          ]
         : [];
     })
-    .sort((first, second) => second.number - first.number || second.stamp.localeCompare(first.stamp) || Number(second.revised) - Number(first.revised))
+    .sort(
+      (first, second) =>
+        second.number - first.number ||
+        second.stamp.localeCompare(first.stamp) ||
+        Number(second.revised) - Number(first.revised)
+    )
     .map(({ number, stamp, url }) => ({ number, stamp, url }));
 }

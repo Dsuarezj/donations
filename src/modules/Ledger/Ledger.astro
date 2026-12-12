@@ -18,7 +18,7 @@ interface Props {
 
 const { module, context } = Astro.props;
 const { lang, place } = context;
-const t = useTranslations(lang);
+const translate = useTranslations(lang);
 const places = await getPlaces();
 const allPurchases = (await getRows("purchases")).filter((purchase) => !place || purchase.location_id === place.id);
 const purchases = newestFirst(allPurchases).slice(0, module.limit);
@@ -27,7 +27,7 @@ const placeName = (id: string) => {
   const match = places.find((candidate) => candidate.id === id);
   return match ? pick(match, "name", lang) : id;
 };
-const columns = ["date", "item", "quantity", "amount", "place", "status", "receipt"].map((column) => t(`ledger.${column}`));
+const columns = ["date", "item", "quantity", "amount", "place", "status", "receipt"].map((column) => translate(`ledger.${column}`));
 ---
 
 <Block module={module}>
@@ -56,20 +56,20 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
         <div class="ledger-summary">
           <p class="ledger-summary__total">
             <strong>{formatMoney(summary.spentEur, "EUR", lang)}</strong>
-            {t("ledger.total")}
+            {translate("ledger.total")}
           </p>
-          <ul role="list" aria-label={t("ledger.byCategory")}>
+          <ul role="list" aria-label={translate("ledger.byCategory")}>
             {summary.byCategory.map((entry) => (
               <li>
                 <span>
-                  {t(`categories.${entry.category}`)} · {formatMoney(entry.spentEur, "EUR", lang)}
+                  {translate(`categories.${entry.category}`)} · {formatMoney(entry.spentEur, "EUR", lang)}
                 </span>
                 <span class="ledger-summary__bar" style={`--share: ${Math.round(entry.share * 100)}%`} />
               </li>
             ))}
           </ul>
         </div>
-        <div class="ledger-table" role="region" aria-label={localize(module.heading, lang)} tabindex="0">
+        <section class="ledger-table" aria-label={localize(module.heading, lang)} tabindex="0">
           <table>
             <thead>
               <tr>
@@ -92,22 +92,22 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
                   <td data-label={columns[3]}>{formatMoney(purchase.amount, purchase.currency, lang)}</td>
                   <td data-label={columns[4]}>{placeName(purchase.location_id)}</td>
                   <td data-label={columns[5]}>
-                    <span class:list={["chip", purchase.status === "delivered" && "chip--ok"]}>{t(`purchaseStatus.${purchase.status}`)}</span>
+                    <span class:list={["chip", purchase.status === "delivered" && "chip--ok"]}>{translate(`purchaseStatus.${purchase.status}`)}</span>
                   </td>
                   <td data-label={columns[6]}>
                     {purchase.receipt_url ? (
                       <a href={purchase.receipt_url} target="_blank" rel="noopener">
-                        {t("ledger.viewReceipt")}
+                        {translate("ledger.viewReceipt")}
                       </a>
                     ) : (
-                      t("ledger.noReceipt")
+                      translate("ledger.noReceipt")
                     )}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </section>
       </>
     )
   }
@@ -115,7 +115,7 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
   {
     module.action && (
       <div class="actions ledger-action">
-        <ActionLink action={module.action} lang={lang} variant="text" />
+        <ActionLink action={module.action} lang={lang} variant="text" track="ledger" />
       </div>
     )
   }
@@ -138,7 +138,7 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
     height: 3rem;
     border-radius: 50%;
     color: var(--coral);
-    background: rgba(46, 125, 50, 0.1);
+    background: color-mix(in srgb, var(--coral) 10%, transparent);
   }
 
   .ledger-empty__icon :global(svg) {

@@ -1,0 +1,59 @@
+---
+import type { MapAlert } from "./CrisisMap.types";
+
+interface Props {
+  alerts: MapAlert[];
+}
+
+const { alerts } = Astro.props;
+---
+
+<ul role="list" class="crisis-alert-list">
+  {
+    alerts.map((alert) => (
+      <li class="card">
+        <strong>{alert.canton}</strong>
+        <span class="fine-print">{alert.province}</span>
+        <span>{alert.summary}</span>
+        <span class="fine-print">
+          {alert.kinds.join(", ")} · {alert.latest}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .crisis-alert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .crisis-alert-list li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 47.99rem) {
+    .crisis-alert-list {
+      position: relative;
+      display: flex;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .crisis-alert-list li {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+    }
+  }
+</style>

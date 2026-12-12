@@ -2,8 +2,6 @@
   {
     "id": "main",
     "status": "starting",
-    "donate_url": "https://whydonate.com/fundraising/PLACEHOLDER",
-    "donate_monthly_url": "",
     "donate_amount_param": "",
     "currency": "EUR",
     "raised": 0,

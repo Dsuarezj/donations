@@ -1,20 +1,22 @@
 {
-  "name": "ayuda-que-llega",
+  "name": "help-ecuador",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ayuda que Llega / Aid That Arrives: sitio de la campaña de ayuda por El Niño en Ecuador.",
+  "description": "Ayuda a Ecuador / Help Ecuador: sitio de la campaña de ayuda por El Niño en Ecuador.",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "rm -f .astro/data-store.json && astro dev",
     "start": "astro dev",
     "check": "astro check",
+    "lint": "biome check .",
+    "lint:write": "biome check . --write --reporter=summary",
     "test": "vitest run",
-    "build": "astro check && astro build",
+    "build": "rm -f .astro/data-store.json && biome check . && astro check && astro build",
     "preview": "astro preview",
-    "sync:official": "node scripts/sync-official.ts",
+    "sync:official": "node scripts/sync-official.ts && biome format --write src/data",
     "export:sheets": "node scripts/export-sheets-csv.ts",
     "icons": "node scripts/generate-icons.js"
   },
@@ -28,6 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "2.6.5",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^26.6.11",
     "typescript": "~6.0.0",

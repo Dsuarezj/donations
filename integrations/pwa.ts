@@ -12,7 +12,9 @@ async function listFiles(directory: string, root = directory): Promise<string[]>
   const nested = await Promise.all(
     entries.map((entry) => {
       const fullPath = path.join(directory, entry.name);
-      return entry.isDirectory() ? listFiles(fullPath, root) : [path.relative(root, fullPath).split(path.sep).join("/")];
+      return entry.isDirectory()
+        ? listFiles(fullPath, root)
+        : [path.relative(root, fullPath).split(path.sep).join("/")];
     })
   );
   return nested.flat().sort();
@@ -24,7 +26,7 @@ export function toShellUrl(file: string): string {
 
 export function pwa(): AstroIntegration {
   return {
-    name: "ayuda-que-llega:pwa",
+    name: "help-ecuador:pwa",
     hooks: {
       "astro:build:done": async ({ dir, logger }) => {
         const outputDirectory = fileURLToPath(dir);
