@@ -1,9 +1,6 @@
 const CACHE_NAME = "help-ecuador-__CACHE_VERSION__";
 const APP_SHELL = __APP_SHELL__;
-const NETWORK_PROBE_TIMEOUT_MS = 350;
-const NETWORK_PROBE_TTL_MS = 5000;
-let networkStatus;
-let networkStatusCheckedAt = 0;
+const NETWORK_TIMEOUT_MS = 3000;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -31,43 +28,12 @@ async function matchCached(cache, request) {
   return cache.match("./");
 }
 
-async function isNetworkAvailable() {
-  if (!self.navigator.onLine) {
-    networkStatus = false;
-    return false;
-  }
-  if (Date.now() - networkStatusCheckedAt < NETWORK_PROBE_TTL_MS) {
-    return networkStatus;
-  }
-
-  const abortController = new AbortController();
-  const timeoutId = setTimeout(() => abortController.abort(), NETWORK_PROBE_TIMEOUT_MS);
-  try {
-    const response = await fetch(`./manifest.webmanifest?ping=${Date.now()}`, {
-      cache: "no-store",
-      signal: abortController.signal
-    });
-    networkStatus = response.ok;
-  } catch {
-    networkStatus = false;
-  } finally {
-    clearTimeout(timeoutId);
-    networkStatusCheckedAt = Date.now();
-  }
-  return networkStatus;
-}
-
 async function networkFirst(request, event) {
   const cache = await caches.open(CACHE_NAME);
-  if (!(await isNetworkAvailable())) {
-    const cachedResponse = await matchCached(cache, request);
-    if (cachedResponse) {
-      return cachedResponse;
-    }
-  }
-
+  const abortController = new AbortController();
+  const timeoutId = setTimeout(() => abortController.abort(), NETWORK_TIMEOUT_MS);
   try {
-    const freshResponse = await fetch(request, { cache: "no-store" });
+    const freshResponse = await fetch(request, { cache: "no-store", signal: abortController.signal });
     if (freshResponse.ok) {
       event.waitUntil(cache.put(request, freshResponse.clone()));
     }
@@ -78,6 +44,8 @@ async function networkFirst(request, event) {
       throw networkError;
     }
     return cachedResponse;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -97,7 +65,7 @@ async function cacheFirst(request, event) {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin || url.searchParams.has("ping")) {
+  if (request.method !== "GET" || url.origin !== self.location.origin) {
     return;
   }
   const isFingerprinted = url.pathname.includes("/_astro/");
