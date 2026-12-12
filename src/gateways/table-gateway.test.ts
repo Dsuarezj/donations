@@ -16,30 +16,38 @@ function fakeFetch(body: string, init: { status?: number; contentType?: string }
 const sheets = { DATA_SOURCE: "sheets", SHEETS_ID: "sheet-123" };
 
 describe("readTable", () => {
-  it("reads the local JSON table by default", async () => {
+  it("should read the local JSON table by default", async () => {
     const rows = await readTable("campaign", {});
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ id: "main" });
   });
 
-  it("reads a spreadsheet tab by name and skips rows without id", async () => {
-    const { fetcher, calls } = fakeFetch('id,item_es,_notas\nsv-soap,"Jabón, champú",ok\n,,\n');
-    expect(await readTable("needs", sheets, fetcher)).toEqual([{ id: "sv-soap", item_es: "Jabón, champú" }]);
-    expect(calls).toEqual([sheetTableUrl("sheet-123", "needs")]);
-    expect(calls[0]).toContain("sheet=needs");
+  it("should read purchases and updates from Google Sheets when DATA_SOURCE is sheets", async () => {
+    const { fetcher, calls } = fakeFetch('id,item_es,_notas\np1,"Toallas, cobijas",ok\n,,\n');
+    expect(await readTable("purchases", sheets, fetcher)).toEqual([{ id: "p1", item_es: "Toallas, cobijas" }]);
+    expect(calls).toEqual([sheetTableUrl("sheet-123", "purchases")]);
+    expect(calls[0]).toContain("sheet=purchases");
   });
 
-  it("explains how to share the spreadsheet when Google answers with a login page", async () => {
+  it("should keep reading non-sheet tables from local JSON even when DATA_SOURCE is sheets", async () => {
+    const { fetcher, calls } = fakeFetch("id,item_es\nunused,unused\n");
+    const rows = await readTable("campaign", sheets, fetcher);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ id: "main" });
+    expect(calls).toEqual([]);
+  });
+
+  it("should explain how to share the spreadsheet when Google answers with a login page", async () => {
     const { fetcher } = fakeFetch("<html>Sign in</html>", { contentType: "text/html" });
-    await expect(readTable("needs", sheets, fetcher)).rejects.toThrow(/Anyone with the link/);
+    await expect(readTable("purchases", sheets, fetcher)).rejects.toThrow(/Anyone with the link/);
   });
 
-  it("fails when the tab has no id column, which is what a wrong tab name looks like", async () => {
+  it("should fail when the tab has no id column", async () => {
     const { fetcher } = fakeFetch("nombre,valor\na,1\n");
-    await expect(readTable("needs", sheets, fetcher)).rejects.toThrow(/"id" column/);
+    await expect(readTable("updates", sheets, fetcher)).rejects.toThrow(/"id" column/);
   });
 
-  it("requires the spreadsheet id", async () => {
-    await expect(readTable("needs", { DATA_SOURCE: "sheets" })).rejects.toThrow(/SHEETS_ID/);
+  it("should require the spreadsheet id when reading a sheet table", async () => {
+    await expect(readTable("purchases", { DATA_SOURCE: "sheets" })).rejects.toThrow(/SHEETS_ID/);
   });
 });

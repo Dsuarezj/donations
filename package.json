@@ -17,6 +17,7 @@
     "build": "rm -f .astro/data-store.json && biome check . && astro check && astro build",
     "preview": "astro preview",
     "sync:official": "node scripts/sync-official.ts && biome format --write src/data",
+    "sync:whydonate": "node scripts/sync-whydonate.ts && biome format --write src/data",
     "export:sheets": "node scripts/export-sheets-csv.ts",
     "icons": "node scripts/generate-icons.js"
   },

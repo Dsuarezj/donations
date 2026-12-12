@@ -36,6 +36,9 @@ jobs:
       - name: Refresh official figures from SNGR
         run: npm run sync:official
 
+      - name: Refresh campaign totals from WhyDonate
+        run: npm run sync:whydonate
+
       - name: Save refreshed data
         run: |
           git add src/data

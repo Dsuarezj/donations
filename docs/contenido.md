@@ -33,17 +33,20 @@ Cada necesidad lleva su propio `icon`, porque la portada las muestra todas junta
 
 Tabla `purchases`: una fila por compra.
 
-1. Al comprar: `date`, `location_id`, `category`, `item_*`, `quantity`, `unit_*`, `amount`, `currency`, `status: purchased` y `receipt_url`.
-2. Si la moneda no es el euro, rellena `amount_eur` para que entre en los totales.
-3. Al entregar: `status: delivered`, `delivered_on` y `families_reached`.
+Se rellena en la pestaña `purchases` de la hoja de Google (ver [google-sheets.md](google-sheets.md)). Una fila por producto comprado: si un mismo producto tiene varios recibos, van todos en la misma fila.
 
-Los totales, las barras por categoría y las cifras de impacto se calculan solos (`src/services/ledger.ts`). Sube el recibo a un lugar público y pon su dirección en `receipt_url`. Tacha datos personales del recibo antes de subirlo.
+1. Al comprar: `date`, `location_id`, `category`, `item_*`, `quantity`, `unit_*`, `amount` (total del recibo con IVA), `currency`, `status: purchased` o `in_transit` y `receipt_url`.
+2. `receipt_url` y `photo` admiten varios enlaces separados por comas. Cada recibo sale como un icono que abre el enlace; cada foto, como una miniatura que se amplía al tocarla. Los enlaces de archivo de Google Drive (`drive.google.com/file/d/…`) funcionan si el archivo se comparte con «Cualquier persona con el enlace».
+3. `amount_eur` es opcional. Si ninguna compra lo tiene, los totales se muestran en la moneda de las compras (dólares).
+4. Al entregar: `status: delivered`, `delivered_on`, `families_reached` y, si tienes permiso para publicarlo, `delivered_to` (organización o persona que recibe).
 
-Cuando haya dinero recaudado, actualiza en `campaign`: `status: active`, `raised`, `donors`, `monthly_donors` y `updated_on`.
+Los totales, las barras por categoría y las cifras de impacto se calculan solos (`src/services/ledger.ts`). Antes de subir un recibo o una foto: tacha datos personales (nombres, correos, cédulas, tarjetas) y quita la ubicación GPS de la foto. Las fotos de compras van solo en la tabla, no en la galería.
+
+Lo recaudado en WhyDonate (`raised`, `donors`, `goal`, `currency` y `status: active`) se actualiza solo en cada build con `npm run sync:whydonate`. `monthly_donors` no lo publica WhyDonate y se mantiene a mano.
 
 ## Bitácora
 
-Tabla `updates`: entradas cortas con fecha, `kind` (`campaign`, `purchase`, `delivery`, `field`) y, si aplica, `location_id`. Una entrada por hecho relevante. Es lo que demuestra que la campaña está viva.
+Pestaña `updates` de la hoja de Google: una fila nueva por entrada, con `id` único (por ejemplo `2026-12-10-first-purchase`), fecha, `kind` (`campaign`, `purchase`, `delivery`, `field`) y, si aplica, `location_id`. Una entrada por hecho relevante. Es lo que demuestra que la campaña está viva.
 
 ## Testimonios
 

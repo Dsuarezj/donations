@@ -100,9 +100,13 @@
     "amount": "Importe",
     "place": "Destino",
     "status": "Estado",
+    "deliveredTo": "Entregado a",
     "receipt": "Recibo",
     "viewReceipt": "Ver recibo",
     "noReceipt": "Pendiente",
+    "photo": "Foto",
+    "viewPhoto": "Ver foto",
+    "noPhoto": "—",
     "total": "Total convertido en ayuda",
     "byCategory": "En qué se ha gastado"
   },

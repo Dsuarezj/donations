@@ -31,7 +31,7 @@ const stats = [
   { value: formatMoney(campaign.raised ?? 0, campaign.currency, lang), label: translate("impact.raised"), show: (campaign.raised ?? 0) > 0 },
   { value: formatNumber(campaign.donors ?? 0, lang), label: translate("impact.donors"), show: (campaign.donors ?? 0) > 0 },
   { value: formatNumber(campaign.monthly_donors ?? 0, lang), label: translate("impact.monthly"), show: (campaign.monthly_donors ?? 0) > 0 },
-  { value: formatMoney(ledger.spentEur, "EUR", lang), label: translate("impact.spent"), show: ledger.spentEur > 0 },
+  { value: formatMoney(ledger.spent, ledger.currency, lang), label: translate("impact.spent"), show: ledger.spent > 0 },
   { value: formatNumber(ledger.itemsDelivered, lang), label: translate("impact.items"), show: ledger.itemsDelivered > 0 },
   { value: formatNumber(ledger.familiesReached, lang), label: translate("impact.families"), show: ledger.familiesReached > 0 },
   { value: formatNumber(ledger.placesReached, lang), label: translate("impact.places"), show: ledger.placesReached > 0 }

@@ -24,7 +24,8 @@ npm run lint:write     # aplica los arreglos seguros de Biome
 npm run build          # Biome + astro check + build en dist/
 npm run preview        # sirve dist/ con el service worker activo
 npm run sync:official  # actualiza las cifras oficiales desde la SNGR
-npm run export:sheets  # exporta las tablas a CSV para Google Sheets
+npm run sync:whydonate # actualiza lo recaudado y los donantes desde WhyDonate
+npm run export:sheets  # exporta purchases y updates a CSV para Google Sheets
 npm run icons          # regenera los iconos PNG
 ```
 

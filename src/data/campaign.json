@@ -1,17 +1,17 @@
 [
   {
     "id": "main",
-    "status": "starting",
+    "status": "active",
     "donate_amount_param": "",
-    "currency": "EUR",
-    "raised": 0,
-    "donors": 0,
+    "currency": "USD",
+    "raised": 100,
+    "donors": 3,
     "monthly_donors": 0,
-    "goal": 500,
+    "goal": 5000,
     "goal_title_es": "Primera compra para San Vicente",
     "goal_title_en": "First purchase for San Vicente",
-    "started_on": "2026-12-08",
-    "updated_on": "2026-12-08",
+    "started_on": "2026-12-10",
+    "updated_on": "2026-12-12",
     "instagram_url": "",
     "contact_email": ""
   }
