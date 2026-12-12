@@ -34,7 +34,8 @@ jobs:
         run: npm ci
 
       - name: Refresh official figures from SNGR
-        run: npm run sync:official
+        continue-on-error: true
+        run: node scripts/sync-official.ts --strict && npx biome format --write src/data
 
       - name: Refresh campaign totals from WhyDonate
         run: npm run sync:whydonate

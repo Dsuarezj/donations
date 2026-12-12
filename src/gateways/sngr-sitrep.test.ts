@@ -90,6 +90,68 @@ describe("parseSitrep", () => {
   });
 });
 
+describe("parseSitrep with the layout introduced in report 137", () => {
+  const latestSnapshot = parseSitrep(
+    readFileSync("tests/fixtures/sngr-sitrep-140.txt", "utf8"),
+    "https://example.org/sitrep-140.pdf"
+  );
+
+  it("should read national totals when the total row has an extra column and a new label", () => {
+    expect(latestSnapshot.national).toMatchObject({
+      events: 3030,
+      deaths: 60,
+      impacted: 225132,
+      affected: 112051,
+      displaced: 113081,
+      homesAffected: 61056,
+      homesDestroyed: 281,
+      provinces: 24,
+      cantons: 190,
+      shelters: 26,
+      shelteredFamilies: 505,
+      shelteredPeople: 1640
+    });
+  });
+
+  it("should read every province row when the table has an extra column", () => {
+    expect(latestSnapshot.provinces).toHaveLength(24);
+    expect(latestSnapshot.provinces.find((province) => province.name === "Manabí")).toMatchObject({
+      events: 308,
+      deaths: 11,
+      impacted: 27572,
+      homesDestroyed: 137
+    });
+    expect(latestSnapshot.provinces.find((province) => province.name === "Zamora Chinchipe")?.impacted).toBe(114);
+  });
+
+  it("should read canton events when the bullet is on its own line", () => {
+    const sanVicente = latestSnapshot.events.find(
+      (event) => event.canton === "San Vicente" && event.date === "2026-12-05"
+    );
+    expect(sanVicente).toMatchObject({
+      province: "Manabí",
+      kind: "Inundación",
+      affected: 4364,
+      displaced: 4938,
+      families: 3445,
+      homesAffected: 6725,
+      homesDestroyed: 60,
+      deaths: 6,
+      missing: 1
+    });
+    expect(latestSnapshot.events).toHaveLength(15);
+  });
+
+  it("should read open shelters when their totals row starts with Total", () => {
+    expect(latestSnapshot.shelters).toHaveLength(26);
+    expect(latestSnapshot.shelters.reduce((people, shelter) => people + shelter.people, 0)).toBe(1640);
+  });
+
+  it("should pass validation", () => {
+    expect(findSnapshotProblems(latestSnapshot)).toEqual([]);
+  });
+});
+
 describe("findSnapshotProblems", () => {
   it("rejects a document that is not a national report", () => {
     expect(findSnapshotProblems(parseSitrep("Informe provincial sin tabla", "")).length).toBeGreaterThan(0);

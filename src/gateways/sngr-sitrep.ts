@@ -101,13 +101,14 @@ const MONTHS = [
 ];
 
 const TABLE_VALUE = "(?:\\d[\\d.,]*|-)";
-const PROVINCE_ROW = new RegExp(`^(\\d{1,2}) ([^\\d]+?) ((?:${TABLE_VALUE} ){21}${TABLE_VALUE})$`);
+const PROVINCE_ROW = new RegExp(`^(\\d{1,2}) ([^\\d]+?) ((?:${TABLE_VALUE} ){21,}${TABLE_VALUE})$`);
 const ROW_START = /^\d{1,2} [^\d]+$/;
 const EVENT_HEADER = /^• (.+?) \/ (.+?) \/ (.+?) \/ (.*)$/;
 const EVENT_KIND = /^(.+?) • (\d{4}-\d{2}-\d{2}) \d{1,2}:\d{2}$/;
 const EVENT_METRIC = /^- ([\d.,]+) (.+?)\.?$/;
 const SHELTER_ROW = /^\d+ (.+?) (?:Albergue|Refugio) temporal .+ (\d{4}-\d{2}-\d{2}) (\d+) (\d+)$/;
-const SHELTER_TOTALS = /^- ([\d.]+) ([\d.]+)$/;
+const SHELTER_TOTALS = /^(?:-|Total) ([\d.]+) ([\d.]+)$/;
+const LONE_BULLET = /^•\n/gm;
 
 export function placeKey(name: string): string {
   return name
@@ -189,7 +190,7 @@ function parseProvinceTable(lines: string[]) {
       continue;
     }
     const values = row[3].split(" ").map(parseCount);
-    if (placeKey(row[2]) === "total general") {
+    if (placeKey(row[2]).startsWith("total")) {
       total = toProvince("Total", values);
       continue;
     }
@@ -262,29 +263,38 @@ function parseEvents(lines: string[]): SitrepEvent[] {
   return events;
 }
 
-function parseShelters(lines: string[]): SitrepShelter[] {
+function findLeadingProvinceName(text: string): string | undefined {
+  const textKey = placeKey(text);
+  return [...PROVINCES, ...Object.keys(PROVINCE_ALIASES)].find((name) => textKey.startsWith(`${placeKey(name)} `));
+}
+
+function groupOpenShelterRows(lines: string[]): string[] {
   const start = lines.findIndex((line) => line.includes("Alojamientos Temporales Abiertos"));
   const rows: string[] = [];
   for (const line of start < 0 ? [] : lines.slice(start + 1)) {
     if (SHELTER_TOTALS.test(line)) {
       break;
     }
-    const startsRow = PROVINCES.some((province) => new RegExp(`^\\d+ ${province} `).test(line));
+    const startsRow = /^\d+ /.test(line) && findLeadingProvinceName(line.replace(/^\d+ /, "")) !== undefined;
     if (startsRow) {
       rows.push(line);
     } else if (rows.length > 0) {
       rows[rows.length - 1] += ` ${line}`;
     }
   }
+  return rows;
+}
 
+function parseShelters(lines: string[]): SitrepShelter[] {
   const shelters: SitrepShelter[] = [];
-  for (const line of rows) {
+  for (const line of groupOpenShelterRows(lines)) {
     const row = line.match(SHELTER_ROW);
-    const province = row && PROVINCES.find((candidate) => row[1].startsWith(`${candidate} `));
-    if (row && province) {
+    const provinceName = row && findLeadingProvinceName(row[1]);
+    const province = provinceName && canonicalProvince(provinceName);
+    if (row && provinceName && province) {
       shelters.push({
         province,
-        place: row[1].slice(province.length).trim(),
+        place: row[1].slice(provinceName.length).trim(),
         openedOn: row[2],
         families: Number(row[3]),
         people: Number(row[4])
@@ -295,7 +305,10 @@ function parseShelters(lines: string[]): SitrepShelter[] {
 }
 
 export function parseSitrep(rawText: string, url: string): SitrepSnapshot {
-  const text = rawText.replace(/\u2060/g, "").replace(/\u00a0/g, " ");
+  const text = rawText
+    .replace(/\u2060/g, "")
+    .replace(/\u00a0/g, " ")
+    .replace(LONE_BULLET, "• ");
   const lines = text.split("\n").map((line) => line.replace(/\s+/g, " ").trim());
   const flat = lines.join(" ");
 
