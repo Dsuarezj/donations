@@ -171,9 +171,10 @@ export const tables = {
     amount_eur: optionalNumber,
     status: z.enum(["purchased", "in_transit", "delivered"]),
     delivered_on: optionalDate,
+    delivered_to: optionalText,
     families_reached: optionalNumber,
-    receipt_url: optionalText,
-    photo: optionalText,
+    receipt_url: list,
+    photo: list,
     ...translated("item"),
     ...translated("unit", false),
     ...translated("note", false)

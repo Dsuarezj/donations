@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { csvToRecords } from "../utils/csv";
+import { csvToRecords } from "../utils/csv.ts";
 
 export type TableRow = Record<string, unknown>;
 
@@ -8,6 +8,8 @@ export const DataSource = Object.freeze({
   LOCAL: "local",
   SHEETS: "sheets"
 });
+
+export const SHEET_TABLES = new Set(["purchases", "updates"]);
 
 type Environment = Record<string, string | undefined>;
 
@@ -56,7 +58,7 @@ export function readTable(
   environment: Environment = process.env,
   fetcher: typeof fetch = fetch
 ): Promise<TableRow[]> {
-  if (environment.DATA_SOURCE === DataSource.SHEETS) {
+  if (environment.DATA_SOURCE === DataSource.SHEETS && SHEET_TABLES.has(table)) {
     return readSheetTable(table, environment.SHEETS_ID, fetcher);
   }
   return readLocalTable(table);

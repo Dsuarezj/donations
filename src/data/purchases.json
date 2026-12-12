@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "2026-12-10-san-vicente-repellent",
+    "date": "2026-12-10",
+    "location_id": "san-vicente",
+    "category": "health",
+    "quantity": 25,
+    "amount": 73.09,
+    "currency": "USD",
+    "status": "in_transit",
+    "receipt_url": [
+      "https://drive.google.com/file/d/1tHOowPbrrQGvbfKdwyVa_AbyF5Canxw5/view",
+      "https://drive.google.com/file/d/1_D26wbxY9I-4zTNypzFbk1FTq7tOg2yc/view"
+    ],
+    "photo": [],
+    "item_es": "Repelente de mosquitos",
+    "item_en": "Mosquito repellent",
+    "unit_es": "frascos de 120 ml",
+    "unit_en": "120 ml bottles"
+  },
+  {
+    "id": "2026-12-10-san-vicente-pads",
+    "date": "2026-12-10",
+    "location_id": "san-vicente",
+    "category": "hygiene",
+    "quantity": 40,
+    "amount": 27.2,
+    "currency": "USD",
+    "status": "in_transit",
+    "receipt_url": ["https://drive.google.com/file/d/141WsDiqKLUUU1B777yMJUvDT8na1JPRX/view"],
+    "photo": [],
+    "item_es": "Toallas sanitarias",
+    "item_en": "Sanitary pads",
+    "unit_es": "paquetes de 10",
+    "unit_en": "packs of 10"
+  }
+]

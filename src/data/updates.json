@@ -1,7 +1,18 @@
 [
   {
-    "id": "2026-12-08-start",
-    "date": "2026-12-08",
+    "id": "2026-12-10-first-purchase",
+    "date": "2026-12-10",
+    "kind": "purchase",
+    "location_id": "san-vicente",
+    "image": "",
+    "title_es": "Lanzamos la campaña y hacemos la primera compra",
+    "title_en": "We launched the campaign and made the first purchase",
+    "body_es": "El 10 de diciembre lanzamos la campaña y, con las primeras donaciones, hicimos la primera compra: 25 frascos de repelente de mosquitos y 40 paquetes de toallas sanitarias, por 100,29 $. El primer envío ya va camino a San Vicente. Los recibos están en el registro de compras.",
+    "body_en": "On 10 December we launched the campaign and, with the first donations, made the first purchase: 25 bottles of mosquito repellent and 40 packs of sanitary pads, for $100.29. The first shipment is already on its way to San Vicente. The receipts are in the purchase log."
+  },
+  {
+    "id": "2026-12-10-start",
+    "date": "2026-12-10",
     "kind": "campaign",
     "location_id": "san-vicente",
     "image": "",

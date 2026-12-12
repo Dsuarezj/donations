@@ -8,7 +8,7 @@ import Block from "@minga/Block.astro";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
 import { getPlaces, getRows } from "@services/content";
-import { newestFirst, summarizeLedger } from "@services/ledger";
+import { newestFirst, photoPreviewUrl, summarizeLedger } from "@services/ledger";
 import { formatDate, formatMoney, formatNumber } from "@utils/format";
 
 interface Props {
@@ -27,7 +27,9 @@ const placeName = (id: string) => {
   const match = places.find((candidate) => candidate.id === id);
   return match ? pick(match, "name", lang) : id;
 };
-const columns = ["date", "item", "quantity", "amount", "place", "status", "receipt"].map((column) => translate(`ledger.${column}`));
+const columns = ["date", "amount", "item", "place", "status", "deliveredTo", "receipt", "photo"].map((column) =>
+  translate(`ledger.${column}`)
+);
 ---
 
 <Block module={module}>
@@ -55,14 +57,14 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
       <>
         <div class="ledger-summary">
           <p class="ledger-summary__total">
-            <strong>{formatMoney(summary.spentEur, "EUR", lang)}</strong>
+            <strong>{formatMoney(summary.spent, summary.currency, lang)}</strong>
             {translate("ledger.total")}
           </p>
           <ul role="list" aria-label={translate("ledger.byCategory")}>
             {summary.byCategory.map((entry) => (
               <li>
                 <span>
-                  {translate(`categories.${entry.category}`)} · {formatMoney(entry.spentEur, "EUR", lang)}
+                  {translate(`categories.${entry.category}`)} · {formatMoney(entry.spent, summary.currency, lang)}
                 </span>
                 <span class="ledger-summary__bar" style={`--share: ${Math.round(entry.share * 100)}%`} />
               </li>
@@ -82,25 +84,59 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
               {purchases.map((purchase) => (
                 <tr>
                   <td data-label={columns[0]}>{formatDate(purchase.date, lang, "short")}</td>
-                  <td data-label={columns[1]}>
-                    <strong>{pick(purchase, "item", lang)}</strong>
-                    {pick(purchase, "note", lang) && <span class="fine-print">{pick(purchase, "note", lang)}</span>}
+                  <td data-label={columns[1]} class="ledger-amount">
+                    {formatMoney(purchase.amount, purchase.currency, lang)}
                   </td>
                   <td data-label={columns[2]}>
-                    {formatNumber(purchase.quantity, lang)} {pick(purchase, "unit", lang)}
+                    <div>
+                      <strong>{pick(purchase, "item", lang)}</strong>
+                      <span class="fine-print">
+                        {formatNumber(purchase.quantity, lang)} {pick(purchase, "unit", lang)}
+                      </span>
+                      {pick(purchase, "note", lang) && <span class="fine-print">{pick(purchase, "note", lang)}</span>}
+                    </div>
                   </td>
-                  <td data-label={columns[3]}>{formatMoney(purchase.amount, purchase.currency, lang)}</td>
-                  <td data-label={columns[4]}>{placeName(purchase.location_id)}</td>
-                  <td data-label={columns[5]}>
+                  <td data-label={columns[3]}>{placeName(purchase.location_id)}</td>
+                  <td data-label={columns[4]}>
                     <span class:list={["chip", purchase.status === "delivered" && "chip--ok"]}>{translate(`purchaseStatus.${purchase.status}`)}</span>
                   </td>
+                  <td data-label={columns[5]}>{purchase.delivered_to ?? "—"}</td>
                   <td data-label={columns[6]}>
-                    {purchase.receipt_url ? (
-                      <a href={purchase.receipt_url} target="_blank" rel="noopener">
-                        {translate("ledger.viewReceipt")}
-                      </a>
+                    {purchase.receipt_url.length > 0 ? (
+                      <div class="ledger-media">
+                        {purchase.receipt_url.map((url, index) => (
+                          <a
+                            class="ledger-tile"
+                            href={url}
+                            target="_blank"
+                            rel="noopener"
+                            aria-label={`${translate("ledger.viewReceipt")} ${index + 1}`}
+                          >
+                            <Icon name="receipt" />
+                          </a>
+                        ))}
+                      </div>
                     ) : (
                       translate("ledger.noReceipt")
+                    )}
+                  </td>
+                  <td data-label={columns[7]}>
+                    {purchase.photo.length > 0 ? (
+                      <div class="ledger-media">
+                        {purchase.photo.map((url, index) => (
+                          <button
+                            type="button"
+                            class="ledger-tile ledger-tile--photo"
+                            data-ledger-photo={photoPreviewUrl(url)}
+                            data-ledger-caption={`${pick(purchase, "item", lang)} — ${placeName(purchase.location_id)}`}
+                            aria-label={`${translate("ledger.viewPhoto")} ${index + 1}`}
+                          >
+                            <img src={photoPreviewUrl(url)} alt={`${pick(purchase, "item", lang)} ${index + 1}`} loading="lazy" decoding="async" />
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      translate("ledger.noPhoto")
                     )}
                   </td>
                 </tr>
@@ -108,6 +144,14 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
             </tbody>
           </table>
         </section>
+
+        <dialog class="ledger-lightbox" data-theme="ink" data-ledger-lightbox aria-label={translate("ledger.photo")}>
+          <button type="button" class="ledger-lightbox__close" data-ledger-close aria-label={translate("common.close")}>
+            ×
+          </button>
+          <img alt="" />
+          <p class="fine-print" />
+        </dialog>
       </>
     )
   }
@@ -121,6 +165,30 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
   }
 </Block>
 
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-ledger-lightbox]");
+  const image = dialog?.querySelector<HTMLImageElement>("img");
+  const caption = dialog?.querySelector<HTMLParagraphElement>("p");
+
+  if (dialog && image && caption) {
+    document.querySelectorAll<HTMLButtonElement>("[data-ledger-photo]").forEach((button) => {
+      button.addEventListener("click", () => {
+        image.src = button.dataset.ledgerPhoto ?? "";
+        image.alt = button.dataset.ledgerCaption ?? "";
+        caption.textContent = button.dataset.ledgerCaption ?? "";
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector("[data-ledger-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  }
+</script>
+
 <style>
   .ledger-empty {
     display: grid;
@@ -130,7 +198,6 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
     border-width: 2px;
   }
 
-  /* The same coral icon circle used across the site. */
   .ledger-empty__icon {
     display: grid;
     place-items: center;
@@ -234,6 +301,86 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
 
   td .fine-print {
     display: block;
+  }
+
+  .ledger-amount {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ledger-media {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .ledger-tile {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--card);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+
+  .ledger-tile:hover {
+    border-color: var(--accent);
+  }
+
+  .ledger-tile :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .ledger-tile--photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ledger-lightbox {
+    max-width: min(92vw, 60rem);
+    padding: 1rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .ledger-lightbox::backdrop {
+    background: color-mix(in srgb, var(--ink) 80%, transparent);
+  }
+
+  .ledger-lightbox img {
+    max-height: 75vh;
+    width: auto;
+    margin-inline: auto;
+    border-radius: var(--radius-small);
+  }
+
+  .ledger-lightbox p {
+    margin-top: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .ledger-lightbox__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
   }
 
   .ledger-action {

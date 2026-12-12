@@ -101,9 +101,13 @@
     "amount": "Amount",
     "place": "Destination",
     "status": "Status",
+    "deliveredTo": "Delivered to",
     "receipt": "Receipt",
     "viewReceipt": "View receipt",
     "noReceipt": "Pending",
+    "photo": "Photo",
+    "viewPhoto": "View photo",
+    "noPhoto": "—",
     "total": "Total turned into aid",
     "byCategory": "What it was spent on"
   },
