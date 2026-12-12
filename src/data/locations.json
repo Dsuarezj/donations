@@ -463,6 +463,7 @@
     "people_affected": 576,
     "families_affected": 222,
     "homes_affected": 137,
+    "sheltered": 43,
     "deaths": 2,
     "figures_as_of": "2026-12-12",
     "field_contact": false,
@@ -478,8 +479,7 @@
     "headline_en": "Rain emergency in Caluma: 274 people affected and 2 deaths according to the official report.",
     "headline_es": "Emergencia por lluvias en Caluma: 274 personas afectadas y 2 personas fallecidas según el informe oficial.",
     "summary_en": "SNGR Situation Report No. 134 records rain-related events in Caluma (Bolívar), most recently on 2026-11-23. We are still looking for a trusted local contact there to confirm specific needs.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Caluma (Bolívar) con último evento el 2026-11-23. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "sheltered": 43
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra inundación en Caluma (Bolívar) con último evento el 2026-11-23. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "mocache",
@@ -552,6 +552,7 @@
     "people_affected": 146,
     "families_affected": 63,
     "homes_affected": 55,
+    "sheltered": 20,
     "deaths": 5,
     "figures_as_of": "2026-12-12",
     "field_contact": false,
@@ -567,8 +568,7 @@
     "headline_en": "Rain emergency in Santo Domingo: 173 people affected and 5 deaths according to the official report.",
     "headline_es": "Emergencia por lluvias en Santo Domingo: 173 personas afectadas y 5 personas fallecidas según el informe oficial.",
     "summary_en": "SNGR Situation Report No. 134 records rain-related events in Santo Domingo (Santo Domingo de los Tsáchilas), most recently on 2026-12-05. We are still looking for a trusted local contact there to confirm specific needs.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, inundación en Santo Domingo (Santo Domingo de los Tsáchilas) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
-    "sheltered": 20
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra deslizamiento, inundación en Santo Domingo (Santo Domingo de los Tsáchilas) con último evento el 2026-12-05. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
   },
   {
     "id": "riobamba",
