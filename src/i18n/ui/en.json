@@ -69,6 +69,7 @@
     "since": "Emergency since {date}",
     "view": "See what is happening in {name}",
     "viewShort": "See what is happening",
+    "loadMore": "Load more places",
     "all": "All places",
     "needsHeading": "What is needed here",
     "noNeeds": "We are confirming needs with people helping in the area.",

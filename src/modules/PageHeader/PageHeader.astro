@@ -1,10 +1,13 @@
 ---
+import { getImage } from "astro:assets";
 import Icon from "@components/Icon/Icon.astro";
 import { localize } from "@i18n/localize";
 import { localizedPath } from "@i18n/paths";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
 import type { ModuleOf } from "@minga/schema";
+import { findLocalPhoto } from "@services/photos";
+import { emphasize } from "@utils/text";
 
 interface Props {
   module: ModuleOf<"page-header">;
@@ -14,28 +17,108 @@ interface Props {
 const { module, context } = Astro.props;
 const { lang } = context;
 const t = useTranslations(lang);
+
+// Same treatment as the home page hero: a real photo of the emergency behind the text.
+const photo = module.image ? findLocalPhoto(module.image) : undefined;
+const image = photo
+  ? await getImage({
+      src: photo,
+      widths: [...new Set([640, 1080, 1600, 2200].filter((width) => width < photo.width).concat(photo.width))],
+      sizes: "100vw",
+      format: "webp"
+    })
+  : undefined;
 ---
 
-<section id={module.anchor} class="page-header" data-theme="ink" data-module="page-header">
-  <div class="wrap">
+<section id={module.anchor} class:list={["page-header", image && "page-header--photo"]} data-theme="ink" data-module="page-header">
+  {
+    image && photo && (
+      <figure class="page-header__media">
+        <img
+          src={image.src}
+          srcset={image.srcSet.attribute}
+          sizes="100vw"
+          width={photo.width}
+          height={photo.height}
+          alt={localize(module.imageAlt, lang) ?? ""}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        {module.credit && <figcaption class="page-header__credit">{module.credit}</figcaption>}
+      </figure>
+    )
+  }
+  <div class="wrap page-header__content">
     <a class="page-header__back" href={localizedPath(lang)}>
       <Icon name="arrow-left" />
       {t("common.home")}
     </a>
-    {module.eyebrow && <p class="eyebrow">{localize(module.eyebrow, lang)}</p>}
-    <h1>{localize(module.title, lang)}</h1>
+    {module.eyebrow && <p class="page-header__eyebrow">{localize(module.eyebrow, lang)}</p>}
+    <h1 set:html={emphasize(localize(module.title, lang))} />
     {module.lead && <p class="page-header__lead">{localize(module.lead, lang)}</p>}
   </div>
 </section>
 
 <style>
   .page-header {
+    position: relative;
     padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem);
     background: linear-gradient(160deg, var(--ocean), var(--ink) 75%);
-    color: var(--fg);
+    color: #fff;
+    isolation: isolate;
   }
 
-  .page-header .wrap {
+  .page-header--photo {
+    display: grid;
+    align-items: end;
+    min-height: min(62svh, 36rem);
+    background: var(--ink);
+  }
+
+  .page-header__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    margin: 0;
+  }
+
+  .page-header__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+
+  /* As in the hero: dark where the text sits, the photo bright elsewhere. */
+  .page-header__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(8, 19, 30, 0.92) 0%,
+      rgba(8, 19, 30, 0.86) 40%,
+      rgba(8, 19, 30, 0.5) 60%,
+      rgba(8, 19, 30, 0.1) 80%
+    );
+  }
+
+  .page-header__credit {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 1;
+    max-width: calc(100% - 1rem);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(8, 19, 30, 0.78);
+    color: #fff;
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .page-header__content {
     display: grid;
     justify-items: start;
     gap: 1rem;
@@ -49,11 +132,11 @@ const t = useTranslations(lang);
     font-size: var(--step--1);
     font-weight: 700;
     text-decoration: none;
-    color: var(--fg-muted);
+    color: #e9eef2;
   }
 
   .page-header__back:hover {
-    color: var(--fg);
+    color: #fff;
   }
 
   .page-header__back :global(svg) {
@@ -61,15 +144,52 @@ const t = useTranslations(lang);
     height: 1.1rem;
   }
 
+  .page-header__eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sun);
+  }
+
   h1 {
-    max-width: 20ch;
+    max-width: 18ch;
     font-size: var(--step-4);
+    line-height: 1.04;
+  }
+
+  h1 :global(em) {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--sun);
   }
 
   .page-header__lead {
-    max-width: 40rem;
-    font-size: var(--step-1);
-    line-height: 1.45;
-    color: var(--fg-muted);
+    max-width: 38rem;
+    font-size: var(--step-0);
+    line-height: 1.5;
+    color: #e9eef2;
+  }
+
+  /* On phones the whole photo is darkened from the bottom, where the text is. */
+  @media (max-width: 47.99rem) {
+    .page-header--photo {
+      min-height: 0;
+      padding-top: 9rem;
+    }
+
+    .page-header__media::after {
+      background: linear-gradient(
+        180deg,
+        rgba(8, 19, 30, 0.35) 0%,
+        rgba(8, 19, 30, 0.82) 35%,
+        rgba(8, 19, 30, 0.94) 60%
+      );
+    }
+
+    .page-header__credit {
+      top: 0.5rem;
+      bottom: auto;
+    }
   }
 </style>

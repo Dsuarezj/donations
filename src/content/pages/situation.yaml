@@ -9,10 +9,15 @@ nav:
 modules:
   - type: page-header
     eyebrow: { es: "Informe oficial", en: "Official report" }
-    title: { es: "Todos los puntos de la emergencia", en: "Every point of the emergency" }
+    title: { es: "Todos los puntos *de la emergencia*", en: "Every point *of the emergency*" }
     lead:
       es: "Aquí está todo lo que recoge el último informe de situación de la Secretaría Nacional de Gestión de Riesgos de Ecuador. Se actualiza solo con cada informe nuevo."
       en: "Here is everything in the latest situation report from Ecuador's National Secretariat for Risk Management. It updates itself with every new report."
+    image: esmeraldas-pianguapi-reflejo.jpg
+    imageAlt:
+      es: "Postes de luz reflejados en el agua que cubre el barrio."
+      en: "Electricity poles reflected in the water covering the neighbourhood."
+    credit: "Pianguapí, Esmeraldas, 14.10.2026 · ©UNICEF/ECU/2026/Arcos · CC BY 4.0"
   - type: crisis-map
     anchor: map
     theme: sand

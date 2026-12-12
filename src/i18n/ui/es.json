@@ -69,6 +69,7 @@
     "since": "Emergencia desde el {date}",
     "view": "Ver qué pasa en {name}",
     "viewShort": "Ver qué está pasando",
+    "loadMore": "Ver más lugares",
     "all": "Todos los lugares",
     "needsHeading": "Qué hace falta aquí",
     "noNeeds": "Estamos confirmando las necesidades con personas que ayudan en la zona.",

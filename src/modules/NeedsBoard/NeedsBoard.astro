@@ -38,6 +38,8 @@ const URGENCY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2 }
 const placeNeeds = place
   ? [...(withNeeds[0]?.needs ?? [])].sort((a, b) => (URGENCY_RANK[a.urgency] ?? 9) - (URGENCY_RANK[b.urgency] ?? 9))
   : [];
+// Places listed at first on the home page; "Load more" shows the next batch.
+const PLACES_SHOWN = 8;
 const reporters = [...new Set(placeNeeds.map((need) => pick(need, "reported_by", lang)).filter(Boolean))];
 const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
 ---
@@ -104,9 +106,9 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
             })}
           </ul>
 
-          <ul class="needs__places" role="list">
+          <ul class="needs__places" role="list" data-needs-places>
             {withNeeds.map((group) => (
-              <li>
+              <li data-needs-place>
                 <a class="needs__place" href={group.href}>
                   <Icon name="pin" class="needs__place-pin" />
                   <span class="needs__place-text">
@@ -118,6 +120,13 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
               </li>
             ))}
           </ul>
+          {withNeeds.length > PLACES_SHOWN && (
+            <div class="needs__more">
+              <button type="button" class="btn btn--ghost" data-needs-more hidden>
+                {t("place.loadMore")}
+              </button>
+            </div>
+          )}
         </>
       ) : (
         <p class="needs__empty">
@@ -129,7 +138,36 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
   )
 }
 
+<script>
+  // Shows the first 8 places and a "Load more" button for the next 8. Without
+  // JavaScript every place stays visible.
+  const BATCH = 8;
+  for (const list of document.querySelectorAll<HTMLElement>("[data-needs-places]")) {
+    const items = [...list.querySelectorAll<HTMLElement>("[data-needs-place]")];
+    const button = list.parentElement?.querySelector<HTMLButtonElement>("[data-needs-more]");
+    if (!button || items.length <= BATCH) continue;
+    let shown = BATCH;
+    const update = () => {
+      items.forEach((item, index) => (item.hidden = index >= shown));
+      button.hidden = shown >= items.length;
+    };
+    button.addEventListener("click", () => {
+      const next = items[shown];
+      shown += BATCH;
+      update();
+      next?.querySelector("a")?.focus();
+    });
+    update();
+  }
+</script>
+
 <style>
+  .needs__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+
   /* One place: the same icon tiles as the home page, with the priority under each name. */
   .needs-place__grid {
     display: grid;

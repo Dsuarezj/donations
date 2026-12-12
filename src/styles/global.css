@@ -279,13 +279,13 @@ button {
 }
 
 .chip--critical {
-  background: #fde3dc;
-  color: #8f2410;
+  background: #e3f4e3;
+  color: #1e5a22;
 }
 
 .chip--high {
-  background: #ffedc2;
-  color: #6b4300;
+  background: #dcecff;
+  color: #17457a;
 }
 
 .chip--medium,
@@ -295,8 +295,8 @@ button {
 }
 
 .chip--ok {
-  background: #dcf1e6;
-  color: #17573b;
+  background: #e8ebee;
+  color: #3f4a54;
 }
 
 .fine-print {

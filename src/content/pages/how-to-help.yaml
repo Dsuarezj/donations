@@ -9,10 +9,15 @@ nav:
 modules:
   - type: page-header
     eyebrow: { es: "Cómo ayudar", en: "How to help" }
-    title: { es: "Hay más de una forma de ayudar", en: "There is more than one way to help" }
+    title: { es: "Hay *más de una forma* de ayudar", en: "There is *more than one way* to help" }
     lead:
       es: "Si estás fuera de Ecuador, lo más útil es donar. Si tienes familia o amigos allí, también pueden llevar ayuda a un punto de acopio."
       en: "If you are outside Ecuador, the most useful thing is to donate. If you have family or friends there, they can also take aid to a collection point."
+    image: esmeraldas-pianguapi-casa.jpg
+    imageAlt:
+      es: "Una casa de madera sobre pilotes rodeada de agua estancada."
+      en: "A wooden house on stilts surrounded by stagnant water."
+    credit: "Pianguapí, Esmeraldas, 14.10.2026 · ©UNICEF/ECU/2026/Arcos · CC BY 4.0"
   - type: help-ways
     heading: { es: "Elige cómo quieres ayudar", en: "Choose how you want to help" }
     ways:

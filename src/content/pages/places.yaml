@@ -9,10 +9,15 @@ nav:
 modules:
   - type: page-header
     eyebrow: { es: "Dónde", en: "Where" }
-    title: { es: "Los lugares más golpeados", en: "The hardest-hit places" }
+    title: { es: "Los lugares *más golpeados*", en: "The *hardest-hit* places" }
     lead:
       es: "Estos son los puntos donde El Niño ha causado los mayores desastres desde agosto. La lista crece: añadimos lugares a medida que ocurren nuevas emergencias."
       en: "These are the points where El Niño has caused the worst disasters since August. The list grows: we add places as new emergencies happen."
+    image: esmeraldas-pianguapi-cruce.jpg
+    imageAlt:
+      es: "Una persona cruza a contraluz una calle inundada en el barrio Pianguapí."
+      en: "A person in silhouette crosses a flooded street in the Pianguapí neighbourhood."
+    credit: "Pianguapí, Esmeraldas, 14.10.2026 · ©UNICEF/ECU/2026/Arcos · CC BY 4.0"
   - type: crisis-map
     anchor: map
     theme: sand

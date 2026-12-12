@@ -9,10 +9,15 @@ nav:
 modules:
   - type: page-header
     eyebrow: { es: "Sobre la iniciativa", en: "About" }
-    title: { es: "Ayudamos a que tu dinero llegue a donde hace falta", en: "We help your money reach the places where it is needed" }
+    title: { es: "Ayudamos a que tu dinero llegue *a donde hace falta*", en: "We help your money reach *the places where it is needed*" }
     lead:
       es: "Una iniciativa voluntaria e independiente para canalizar ayuda desde fuera de Ecuador durante la emergencia de El Niño."
       en: "An independent volunteer initiative to channel aid from outside Ecuador during the El Niño emergency."
+    image: esmeraldas-pianguapi-solar.jpg
+    imageAlt:
+      es: "Un perro mira un solar inundado entre casas de bloque."
+      en: "A dog looks at a flooded lot between concrete-block houses."
+    credit: "Pianguapí, Esmeraldas, 14.10.2026 · ©UNICEF/ECU/2026/Arcos · CC BY 4.0"
   - type: prose
     heading: { es: "Qué hacemos", en: "What we do" }
     body:

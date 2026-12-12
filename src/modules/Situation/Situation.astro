@@ -139,7 +139,7 @@ const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).
   }
 
   .situation__stat--highlight dt {
-    color: #ff5a3c;
+    color: #5cb85c;
   }
 
   dd {
@@ -205,18 +205,18 @@ const sources = [...new Map(shown.map((figure) => [figure.source_url, figure])).
 
   /* The icon pulses like the live dot in the hero: this is still happening. */
   .situation__outlook-icon {
-    background: rgba(255, 90, 60, 0.16);
-    color: #ff5a3c;
-    box-shadow: 0 0 0 0 rgba(255, 90, 60, 0.55);
+    background: rgba(92, 184, 92, 0.16);
+    color: #5cb85c;
+    box-shadow: 0 0 0 0 rgba(92, 184, 92, 0.55);
     animation: outlook-pulse 2s infinite;
   }
 
   @keyframes outlook-pulse {
     70% {
-      box-shadow: 0 0 0 0.8rem rgba(255, 90, 60, 0);
+      box-shadow: 0 0 0 0.8rem rgba(92, 184, 92, 0);
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(255, 90, 60, 0);
+      box-shadow: 0 0 0 0 rgba(92, 184, 92, 0);
     }
   }
 
