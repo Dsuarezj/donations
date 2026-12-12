@@ -16,19 +16,19 @@
   --text: #17222d;
   --text-muted: #505c68;
 
-  --chip-critical-bg: #e3f4e3;
-  --chip-critical-fg: #1e5a22;
+  --chip-critical-bg: #fde3dc;
+  --chip-critical-fg: #8f2410;
   --chip-high-bg: color-mix(in srgb, var(--severity-high) 25%, var(--white));
   --chip-high-fg: var(--severity-high-text);
   --chip-medium-bg: #e1eef2;
   --chip-medium-fg: #0f4960;
-  --chip-ok-bg: #e8ebee;
-  --chip-ok-fg: #3f4a54;
+  --chip-ok-bg: #dcf1e6;
+  --chip-ok-fg: #17573b;
 
-  --severity-critical: #5cb85c;
-  --severity-critical-text: #2e7d32;
-  --severity-high: #3b8fe0;
-  --severity-high-text: #1d5fa8;
+  --severity-critical: #ff5a3c;
+  --severity-critical-text: #c2341b;
+  --severity-high: #f5a524;
+  --severity-high-text: #8f5400;
   --severity-moderate: #7cc4dc;
 
   --map-sea: #0f4a68;
