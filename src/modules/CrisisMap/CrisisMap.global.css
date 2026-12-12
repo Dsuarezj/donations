@@ -57,7 +57,7 @@
 }
 
 .map-pin--critical {
-  background: var(--coral);
+  background: var(--green);
 }
 
 .map-pin--high {
@@ -113,7 +113,7 @@
 }
 
 .leaflet-marker-icon.map-marker--critical .map-pin {
-  color: var(--coral);
+  color: var(--green);
 }
 
 .leaflet-marker-icon.map-marker--critical .map-pin::after {

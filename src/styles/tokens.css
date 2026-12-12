@@ -7,10 +7,10 @@
   --paper: #ffffff;
   --sand: #f6efe3;
   --sand-deep: #eadfcd;
-  --sun: #6ec1ff;
-  --coral: #2e7d32;
-  --coral-deep: #256628;
-  --leaf: #5f6b76;
+  --sky: #6ec1ff;
+  --green: #2e7d32;
+  --green-deep: #256628;
+  --slate: #5f6b76;
   --white: #ffffff;
   --black: #000000;
   --text: #17222d;
@@ -83,8 +83,8 @@
   --fg-muted: #b5c1cc;
   --card: var(--ink-soft);
   --line: rgba(255, 255, 255, 0.16);
-  --accent: var(--sun);
-  --number: var(--sun);
+  --accent: var(--sky);
+  --number: var(--sky);
 }
 
 [data-theme="ocean"] {
@@ -93,6 +93,6 @@
   --fg-muted: #c3d7de;
   --card: rgba(255, 255, 255, 0.08);
   --line: rgba(255, 255, 255, 0.2);
-  --accent: var(--sun);
-  --number: var(--sun);
+  --accent: var(--sky);
+  --number: var(--sky);
 }

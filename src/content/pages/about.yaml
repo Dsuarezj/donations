@@ -27,8 +27,8 @@ modules:
     theme: sand
     heading: { es: "Nuestros criterios", en: "Our principles" }
     body:
-      es: "Solo publicamos necesidades que nos confirma alguien en el lugar o que constan en una fuente pública, y decimos cuál.\n\nNo inventamos cifras. Si todavía no hay entregas, la página lo dice.\n\nNo publicamos fotos de niños identificables ni imágenes que quiten dignidad a nadie.\n\nNo compartimos datos personales de quienes ayudan en la zona sin su permiso."
-      en: "We only publish needs that someone on the ground confirms to us or that appear in a public source, and we say which.\n\nWe do not make up figures. If there are no deliveries yet, the site says so.\n\nWe do not publish photos of identifiable children or images that take away anyone's dignity.\n\nWe do not share personal details of the people helping in the area without their permission."
+      es: "Solo publicamos necesidades que nos confirma alguien en el lugar o que constan en una fuente pública, y decimos cuál.\n\nNo inventamos cifras. Publicamos cada compra con su recibo, qué se compró, para qué lugar y en qué estado está cada entrega.\n\nNo publicamos fotos de niños identificables ni imágenes que quiten dignidad a nadie.\n\nNo compartimos datos personales de quienes ayudan en la zona sin su permiso."
+      en: "We only publish needs that someone on the ground confirms to us or that appear in a public source, and we say which.\n\nWe do not make up figures. We publish every purchase with its receipt, what was bought, where it is going and the status of each delivery.\n\nWe do not publish photos of identifiable children or images that take away anyone's dignity.\n\nWe do not share personal details of the people helping in the area without their permission."
   - type: prose
     anchor: credits
     heading: { es: "Datos y fotografías", en: "Data and photographs" }
