@@ -9,10 +9,15 @@ nav:
 modules:
   - type: page-header
     eyebrow: { es: "Transparencia", en: "Transparency" }
-    title: { es: "Cada euro, a la vista", en: "Every euro, in plain sight" }
+    title: { es: "Cada euro, *a la vista*", en: "Every euro, *in plain sight*" }
     lead:
       es: "Aquí publicamos lo que entra, lo que se compra y lo que se entrega. Si algo no está aquí, es que todavía no ha pasado."
       en: "Here we publish what comes in, what is bought and what is delivered. If something is not here, it has not happened yet."
+    image: esmeraldas-pianguapi-charco.jpg
+    imageAlt:
+      es: "Agua estancada y lodo junto a un camino del barrio."
+      en: "Stagnant water and mud beside a path in the neighbourhood."
+    credit: "Pianguapí, Esmeraldas, 14.10.2026 · ©UNICEF/ECU/2026/Arcos · CC BY 4.0"
   - type: impact
     theme: ink
     heading: { es: "La campaña en cifras", en: "The campaign in numbers" }

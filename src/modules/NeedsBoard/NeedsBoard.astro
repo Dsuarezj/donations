@@ -100,9 +100,9 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
             })}
           </ul>
 
-          <ul class="needs__places" role="list">
-            {withNeeds.slice(0, module.placesLimit).map((group) => (
-              <li>
+          <ul class="needs__places" role="list" data-needs-places data-batch={module.placesLimit}>
+            {withNeeds.map((group) => (
+              <li data-needs-place>
                 <a class="needs__place" href={group.href}>
                   <Icon name="pin" class="needs__place-pin" />
                   <span class="needs__place-text">
@@ -114,6 +114,13 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
               </li>
             ))}
           </ul>
+          {module.placesLimit && withNeeds.length > module.placesLimit && (
+            <div class="needs__load">
+              <button type="button" class="btn btn--ghost" data-needs-more data-goatcounter-click={`cta/${lang}/needs-places-load-more`} hidden>
+                {translate("place.loadMore")}
+              </button>
+            </div>
+          )}
           {module.placesAction && (
             <p class="needs__more">
               <ActionLink action={module.placesAction} lang={lang} variant="text-contrast" track="needs-places-more" />
@@ -130,7 +137,19 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
   )
 }
 
+<script>
+  import { mountNeedsBoard } from "@modules/NeedsBoard/NeedsBoard";
+
+  mountNeedsBoard();
+</script>
+
 <style>
+  .needs__load {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+
   /* One place: the same icon tiles as the home page, with the priority under each name. */
   .needs-place__grid {
     display: grid;
@@ -241,8 +260,8 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
     width: 3.25rem;
     height: 3.25rem;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--coral) 12%, transparent);
-    color: var(--coral);
+    background: color-mix(in srgb, var(--green) 12%, transparent);
+    color: var(--green);
   }
 
   .needs__icon :global(svg) {
@@ -293,7 +312,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
     flex: none;
     width: 1.25rem;
     height: 1.25rem;
-    color: var(--sun);
+    color: var(--sky);
   }
 
   .needs__place-text {

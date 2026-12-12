@@ -6,7 +6,6 @@ import ContactBadge from "@components/Place/ContactBadge.astro";
 import PlaceFigures from "@components/Place/PlaceFigures.astro";
 import PlaceMeta from "@components/Place/PlaceMeta.astro";
 import SeverityBadge from "@components/Place/SeverityBadge.astro";
-import FloatingShare from "@components/Share/FloatingShare.astro";
 import { pick } from "@i18n/localize";
 import { useTranslations } from "@i18n/ui";
 import type { ModuleContext } from "@minga/context";
@@ -54,8 +53,6 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
   </div>
   {place.image_credit && <p class="place-header__credit">{place.image_credit}</p>}
 </section>
-
-<FloatingShare lang={lang} text={`${pick(place, "name", lang)}: ${pick(place, "headline", lang)}`} after="[data-module='place-header']" />
 
 <style>
   .place-header {

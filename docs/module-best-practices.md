@@ -40,7 +40,7 @@ Every link that looks like a button or a call to action goes through `ActionLink
 | :---------------- | :--------------------------------------------------------------- | :-------------------------------------------------- |
 | `variant`         | `donate` (default for donate links), `solid` (default otherwise) | Main action                                         |
 |                   | `ghost`                                                          | Secondary action next to a main one                 |
-|                   | `light`                                                          | Action on a coloured (coral) card                   |
+|                   | `light`                                                          | Action on a coloured (green) card                   |
 |                   | `text`                                                           | Inline link in the section's accent colour          |
 |                   | `text-contrast`                                                  | Inline link in the text colour with a sun underline |
 | `large` / `small` | boolean                                                          | Size. `small` is for the header and the sticky bar  |
@@ -61,7 +61,7 @@ Rules:
 - `src/styles/tokens.css` is the only place where colour values are written. No hex, `rgb()` or `rgba()` in modules or components.
 - Prefer the theme variables, which change with `data-theme` (`paper`, `sand`, `ink`, `ocean`):
   `--bg`, `--fg`, `--fg-muted`, `--card`, `--line`, `--accent`, `--number`.
-- Use palette tokens (`--ink`, `--coral`, `--sun`, `--white`...) only when the colour must not follow the theme.
+- Use palette tokens (`--ink`, `--green`, `--sky`, `--white`...) only when the colour must not follow the theme.
 - Severity always uses `--severity-critical`, `--severity-high`, `--severity-moderate` (plus their `-text` versions for text on light backgrounds). There is one colour per severity: derive tints with `color-mix()` instead of adding a new shade. Map colours use the `--map-*` tokens.
 - Transparency is a mix of a token, never a new value:
   `color-mix(in srgb, var(--white) 10%, transparent)`.

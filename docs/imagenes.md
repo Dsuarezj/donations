@@ -13,13 +13,13 @@ Siete fotos de **UNICEF Ecuador**, del álbum «Inundaciones en Esmeraldas» en 
 
 | Archivo en `src/assets/photos/` | Foto en Flickr (`flickr.com/photos/unicefecu/<id>/`) | Uso |
 | :-- | :-- | :-- |
-| `esmeraldas-pianguapi-cruce.jpg` | 55604483493 | Imagen al compartir, galería |
-| `esmeraldas-pianguapi-casa.jpg` | 55604483083 | Ficha de Atacames y Esmeraldas, galería |
+| `esmeraldas-pianguapi-cruce.jpg` | 55604483493 | Imagen al compartir, cabecera de «Lugares», galería |
+| `esmeraldas-pianguapi-casa.jpg` | 55604483083 | Ficha de Atacames y Esmeraldas, cabecera de «Cómo ayudar», galería |
 | `esmeraldas-pianguapi-calle.jpg` | 55604356761 | Portada, galería |
 | `esmeraldas-pianguapi-calle-movil.jpg` | 55604356761 | Portada en móvil: recorte 4:3 de la anterior (x 700–2000, y 250–1225) centrado en la casa y el agua |
-| `esmeraldas-pianguapi-solar.jpg` | 55603339937 | Galería |
-| `esmeraldas-pianguapi-reflejo.jpg` | 55604483558 | Galería |
-| `esmeraldas-pianguapi-charco.jpg` | 55604356861 | Galería |
+| `esmeraldas-pianguapi-solar.jpg` | 55603339937 | Cabecera de «Sobre la iniciativa», galería |
+| `esmeraldas-pianguapi-reflejo.jpg` | 55604483558 | Cabecera de «Situación», galería |
+| `esmeraldas-pianguapi-charco.jpg` | 55604356861 | Cabecera de «Transparencia», galería |
 | `esmeraldas-pianguapi-agua.jpg` | 55604356706 | Fondo de «Por qué cada mes» |
 
 Se descargaron en su tamaño «6k» y se redujeron a 2.000–2.400 px de ancho. Astro genera los tamaños y formatos finales.

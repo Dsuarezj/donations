@@ -57,7 +57,7 @@ to: { anchor: map }
 to: { url: "https://..." }
 ```
 
-Los títulos de `hero` y `closing` admiten `*texto*` para resaltar en cursiva amarilla.
+Los títulos de `hero` y `closing` admiten `*texto*` para resaltar en cursiva azul.
 
 ## Datos
 

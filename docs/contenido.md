@@ -29,6 +29,8 @@ Cada necesidad lleva su propio `icon`, porque la portada las muestra todas junta
 - Cuando algo se cubre, cambia `status` a `partial` o `covered` en lugar de borrar la fila. Las `covered` dejan de mostrarse.
 - Actualiza `updated_on` cada vez que confirmes que sigue vigente.
 
+En la portada, bajo los iconos, salen los lugares con necesidades abiertas: primero los que diga `placesLimit` en `home.yaml` (8) y un botón «Ver más lugares» que muestra otros tantos cada vez. Sin JavaScript se ven todos.
+
 ## Compras y entregas
 
 Tabla `purchases`: una fila por compra.
@@ -81,7 +83,7 @@ Tabla `collection_points`. Se añaden y se quitan a menudo:
 
 ## Cifras nacionales
 
-Tabla `figures`. Para una cifra nueva, añade la fila y úsala en `src/content/pages/home.yaml`: en el módulo `situation`, en la lista `figures` (cada una con `id`, si hace falta una etiqueta más corta en `label` y, para destacarla en naranja, `highlight: true`); en el `hero`, como `pill`. La línea de fuentes de la sección se genera sola a partir de las cifras que muestra. Bajo las cifras, el módulo `situation` explica la situación en `points` (cada uno con `icon`, `title` y `text`) y cierra con `outlook`, el aviso de lo que viene, con su fuente. En el título de una sección (`heading`), una palabra entre asteriscos, como `Son *cientos*`, sale subrayada en coral; márcala igual en los dos idiomas. Si la cifra existe en el informe oficial, rellena `official_key` y se actualizará sola.
+Tabla `figures`. Para una cifra nueva, añade la fila y úsala en `src/content/pages/home.yaml`: en el módulo `situation`, en la lista `figures` (cada una con `id`, si hace falta una etiqueta más corta en `label` y, para destacarla en verde, `highlight: true`); en el `hero`, como `pill`. La línea de fuentes de la sección se genera sola a partir de las cifras que muestra. Bajo las cifras, el módulo `situation` explica la situación en `points` (cada uno con `icon`, `title` y `text`) y cierra con `outlook`, el aviso de lo que viene, con su fuente. En el título de una sección (`heading`), una palabra entre asteriscos, como `Son *cientos*`, sale subrayada en verde; márcala igual en los dos idiomas. Si la cifra existe en el informe oficial, rellena `official_key` y se actualizará sola.
 
 ## Estimaciones de «lo que tu donación podría lograr»
 
@@ -90,6 +92,8 @@ Tabla `estimates`. Son aproximaciones y el sitio lo dice. Cuando haya recibos re
 ## Fotos
 
 Las reglas de uso, los créditos y los pasos para añadir una foto están en [imagenes.md](imagenes.md).
+
+Las páginas del menú abren con `page-header`, que imita la portada: en el título, las palabras entre asteriscos salen en cursiva azul (márcalas igual en los dos idiomas), y con `image`, `imageAlt` (en los dos idiomas) y `credit` lleva una foto de fondo con su crédito visible. Sin `image`, la cabecera queda en azul marino.
 
 ## Criterios editoriales
 
