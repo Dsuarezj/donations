@@ -115,7 +115,7 @@ const columns = ["date", "item", "quantity", "amount", "place", "status", "recei
   {
     module.action && (
       <div class="actions ledger-action">
-        <ActionLink action={module.action} lang={lang} variant="text" />
+        <ActionLink action={module.action} lang={lang} variant="text" track="ledger" />
       </div>
     )
   }

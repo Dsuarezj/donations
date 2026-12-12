@@ -49,7 +49,7 @@ const placesHref = await getPageHref(PLACES_PAGE_ID, lang);
     <p class="place-header__headline">{pick(place, "headline", lang)}</p>
     <PlaceFigures place={place} lang={lang} compact cards pulse />
     <div class="place-header__action">
-      <ActionLink action={module.primary} lang={lang} large block primary />
+      <ActionLink action={module.primary} lang={lang} large block primary track="place-header" />
     </div>
   </div>
   {place.image_credit && <p class="place-header__credit">{place.image_credit}</p>}

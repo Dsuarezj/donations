@@ -31,7 +31,7 @@ const translate = useTranslations(lang);
           <h3>{localize(way.title, lang)}</h3>
           <p>{localize(way.text, lang)}</p>
           <div class="help-ways__cta">
-            {way.action && <ActionLink action={way.action} lang={lang} variant={index === 0 ? "light" : "ghost"} block />}
+            {way.action && <ActionLink action={way.action} lang={lang} variant={index === 0 ? "light" : "ghost"} block track={`help-ways-${index + 1}`} />}
             {way.share && <Share lang={lang} text={translate("share.text")} compact />}
           </div>
         </li>

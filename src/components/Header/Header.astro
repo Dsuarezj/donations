@@ -45,7 +45,7 @@ const currentPath = Astro.url.pathname;
         }
       </ul>
       <div class="site-nav__donate">
-        <ActionLink action={DONATE_ACTION} lang={lang} block />
+        <ActionLink action={DONATE_ACTION} lang={lang} block track="header-mobile" />
       </div>
     </nav>
 
@@ -67,7 +67,7 @@ const currentPath = Astro.url.pathname;
         }
       </nav>
       <div class="site-header__donate">
-        <ActionLink action={DONATE_ACTION} lang={lang} small />
+        <ActionLink action={DONATE_ACTION} lang={lang} small track="header" />
       </div>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
         <span class="visually-hidden">{translate("nav.menu")}</span>

@@ -145,10 +145,10 @@ const mapData = {
         module.action &&
           (split ? (
             <p class="crisis-map__more">
-              <ActionLink action={module.action} lang={lang} variant="text-contrast" />
+              <ActionLink action={module.action} lang={lang} variant="text-contrast" track="crisis-map-more" />
             </p>
           ) : (
-            <ActionLink action={module.action} lang={lang} block />
+            <ActionLink action={module.action} lang={lang} block track="crisis-map" />
           ))
       }
     </div>

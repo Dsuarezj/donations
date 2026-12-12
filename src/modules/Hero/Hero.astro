@@ -72,8 +72,8 @@ const mobileImage = mobilePhoto ? await responsive(mobilePhoto, [480, 750, 1080]
     <h1 set:html={emphasize(localize(module.title, lang))} />
     <p class="hero__lead">{localize(module.lead, lang)}</p>
     <div class="hero__actions">
-      <ActionLink action={module.primary} lang={lang} large primary />
-      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text-contrast" />}
+      <ActionLink action={module.primary} lang={lang} large primary track="hero-primary" />
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text-contrast" track="hero-secondary" />}
     </div>
   </div>
 </section>

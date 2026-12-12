@@ -49,8 +49,8 @@ const stats = [
           <p>{localize(module.startingText, lang)}</p>
           {(module.action || module.secondary) && (
             <div class="actions">
-              {module.action && <ActionLink action={module.action} lang={lang} />}
-              {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+              {module.action && <ActionLink action={module.action} lang={lang} track="impact-primary" />}
+              {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" track="impact-secondary" />}
             </div>
           )}
         </div>
@@ -81,8 +81,8 @@ const stats = [
         {campaign.goal && <p class="impact-goal">{translate("impact.goal", { amount: formatMoney(campaign.goal, campaign.currency, lang) })}</p>}
         {(module.action || module.secondary) && (
           <div class="actions">
-            {module.action && <ActionLink action={module.action} lang={lang} />}
-            {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" />}
+            {module.action && <ActionLink action={module.action} lang={lang} track="impact-primary" />}
+            {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="ghost" track="impact-secondary" />}
           </div>
         )}
       </>

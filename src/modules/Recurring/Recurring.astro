@@ -85,8 +85,8 @@ const levels = (module.levels?.items ?? []).flatMap((item) => {
     }
 
     <div class="recurring__cta">
-      <ActionLink action={module.action} lang={lang} large />
-      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text" />}
+      <ActionLink action={module.action} lang={lang} large track="recurring-primary" />
+      {module.secondary && <ActionLink action={module.secondary} lang={lang} variant="text" track="recurring-secondary" />}
       {
         module.reassurance && (
           <p class="recurring__reassurance">

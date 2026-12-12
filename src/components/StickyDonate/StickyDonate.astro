@@ -14,7 +14,7 @@ const translate = useTranslations(lang);
 
 <aside class="sticky-donate" data-sticky-donate hidden>
   <p>{translate("sticky.text")}</p>
-  <ActionLink action={DONATE_ACTION} lang={lang} small />
+  <ActionLink action={DONATE_ACTION} lang={lang} small track="sticky-donate" />
 </aside>
 
 <style>

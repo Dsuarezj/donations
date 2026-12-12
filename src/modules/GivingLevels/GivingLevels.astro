@@ -37,7 +37,7 @@ const estimates = (await getRows("estimates")).sort((first, second) => first.amo
     }
   </ul>
   <div class="giving__footer">
-    <ActionLink action={module.action} lang={lang} large />
+    <ActionLink action={module.action} lang={lang} large track="giving-levels" />
     <p class="fine-print">
       <strong>{translate("giving.disclaimerLabel")}:</strong>
       {localize(module.disclaimer, lang)}

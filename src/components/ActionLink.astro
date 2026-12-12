@@ -14,9 +14,10 @@ interface Props {
   small?: boolean;
   block?: boolean;
   primary?: boolean;
+  track?: string;
 }
 
-const { action, lang, large = false, small = false, block = false, primary = false } = Astro.props;
+const { action, lang, large = false, small = false, block = false, primary = false, track } = Astro.props;
 const translate = useTranslations(lang);
 const resolved = await resolveLink(action.to, lang);
 const variant = Astro.props.variant ?? (resolved.donate ? "donate" : "solid");
@@ -34,6 +35,7 @@ const isText = variant === "text" || variant === "text-contrast";
   rel={resolved.external ? "noopener" : undefined}
   data-donate={resolved.donate ? "" : undefined}
   data-donate-primary={resolved.donate && primary ? "" : undefined}
+  data-goatcounter-click={track ? `cta/${lang}/${track}` : undefined}
 >
   {resolved.donate && <Icon name="heart" />}
   <span>{localize(action.label, lang)}</span>

@@ -61,8 +61,8 @@ const translate = useTranslations(lang);
         </div>
 
         <footer class="place-drawer__actions">
-          <ActionLink action={DONATE_ACTION} lang={lang} block large />
-          <ActionLink action={{ label: LEARN_MORE_LABEL, to: { place: place.id } }} lang={lang} variant="text-contrast" />
+          <ActionLink action={DONATE_ACTION} lang={lang} block large track={`place-drawer-${place.id}-donate`} />
+          <ActionLink action={{ label: LEARN_MORE_LABEL, to: { place: place.id } }} lang={lang} variant="text-contrast" track={`place-drawer-${place.id}-more`} />
         </footer>
       </article>
     ))

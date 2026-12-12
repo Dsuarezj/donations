@@ -73,7 +73,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
       )}
       {module.action && placeNeeds.length > 0 && (
         <div class="needs-place__action">
-          <ActionLink action={module.action} lang={lang} large block />
+          <ActionLink action={module.action} lang={lang} large block track="needs-place" />
         </div>
       )}
     </Block>
@@ -81,7 +81,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
     <Block module={module} class="needs">
       <div class="needs__top">
         <SectionHead eyebrow={localize(module.eyebrow, lang)} heading={localize(module.heading, lang)} lead={localize(module.lead, lang)} />
-        {module.action && <ActionLink action={module.action} lang={lang} large />}
+        {module.action && <ActionLink action={module.action} lang={lang} large track="needs-primary" />}
       </div>
 
       {allNeeds.length > 0 ? (
@@ -116,7 +116,7 @@ const latest = placeNeeds.map((need) => need.updated_on).sort().at(-1);
           </ul>
           {module.placesAction && (
             <p class="needs__more">
-              <ActionLink action={module.placesAction} lang={lang} variant="text-contrast" />
+              <ActionLink action={module.placesAction} lang={lang} variant="text-contrast" track="needs-places-more" />
             </p>
           )}
         </>
