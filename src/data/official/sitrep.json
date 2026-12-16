@@ -1,33 +1,33 @@
 {
   "report": {
-    "number": 147,
-    "publishedOn": "2026-12-15",
-    "publishedAt": "2026-12-15T15:31",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_147_Lluvias_29082026_al_15122026_15h30.pdf"
+    "number": 148,
+    "publishedOn": "2026-12-16",
+    "publishedAt": "2026-12-16T10:30",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_148_Lluvias_29082026_al_16122026_10h30.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3128,
+    "events": 3170,
     "deaths": 63,
     "injured": 82,
-    "impacted": 245481,
-    "affected": 118443,
-    "displaced": 127038,
-    "familiesAffected": 46019,
-    "familiesDisplaced": 68910,
-    "homesAffected": 65617,
-    "homesDestroyed": 288,
+    "impacted": 245714,
+    "affected": 118466,
+    "displaced": 127248,
+    "familiesAffected": 46030,
+    "familiesDisplaced": 68992,
+    "homesAffected": 65652,
+    "homesDestroyed": 289,
     "provinces": 24,
     "cantons": 191,
-    "parishes": 699,
+    "parishes": 700,
     "shelters": 26,
-    "shelteredFamilies": 548,
-    "shelteredPeople": 1896
+    "shelteredFamilies": 508,
+    "shelteredPeople": 1816
   },
   "provinces": [
     {
       "name": "Guayas",
-      "events": 754,
+      "events": 775,
       "deaths": 13,
       "injured": 6,
       "impacted": 64800,
@@ -40,7 +40,7 @@
     },
     {
       "name": "Los Ríos",
-      "events": 348,
+      "events": 352,
       "deaths": 7,
       "injured": 13,
       "impacted": 56426,
@@ -53,7 +53,7 @@
     },
     {
       "name": "Esmeraldas",
-      "events": 206,
+      "events": 207,
       "deaths": 0,
       "injured": 0,
       "impacted": 48772,
@@ -66,28 +66,28 @@
     },
     {
       "name": "Manabí",
-      "events": 314,
+      "events": 321,
       "deaths": 11,
       "injured": 48,
-      "impacted": 31061,
-      "affected": 14651,
-      "displaced": 16410,
-      "familiesAffected": 6016,
-      "familiesDisplaced": 7498,
-      "homesAffected": 13274,
+      "impacted": 31274,
+      "affected": 14663,
+      "displaced": 16611,
+      "familiesAffected": 6022,
+      "familiesDisplaced": 7577,
+      "homesAffected": 13298,
       "homesDestroyed": 137
     },
     {
       "name": "El Oro",
-      "events": 219,
+      "events": 220,
       "deaths": 4,
       "injured": 0,
-      "impacted": 18630,
+      "impacted": 18637,
       "affected": 6161,
-      "displaced": 12469,
+      "displaced": 12476,
       "familiesAffected": 3532,
-      "familiesDisplaced": 8422,
-      "homesAffected": 7177,
+      "familiesDisplaced": 8424,
+      "homesAffected": 7179,
       "homesDestroyed": 3
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "name": "Santa Elena",
-      "events": 148,
+      "events": 150,
       "deaths": 6,
       "injured": 0,
       "impacted": 7796,
@@ -126,12 +126,12 @@
       "displaced": 2093,
       "familiesAffected": 598,
       "familiesDisplaced": 971,
-      "homesAffected": 667,
+      "homesAffected": 671,
       "homesDestroyed": 37
     },
     {
       "name": "Loja",
-      "events": 103,
+      "events": 104,
       "deaths": 0,
       "injured": 0,
       "impacted": 2595,
@@ -147,8 +147,8 @@
       "events": 100,
       "deaths": 4,
       "injured": 1,
-      "impacted": 579,
-      "affected": 396,
+      "impacted": 580,
+      "affected": 397,
       "displaced": 183,
       "familiesAffected": 115,
       "familiesDisplaced": 56,
@@ -157,7 +157,7 @@
     },
     {
       "name": "Santo Domingo de los Tsáchilas",
-      "events": 119,
+      "events": 121,
       "deaths": 5,
       "injured": 0,
       "impacted": 513,
@@ -183,16 +183,16 @@
     },
     {
       "name": "Cotopaxi",
-      "events": 81,
+      "events": 83,
       "deaths": 1,
       "injured": 0,
-      "impacted": 410,
-      "affected": 375,
-      "displaced": 35,
-      "familiesAffected": 101,
-      "familiesDisplaced": 10,
-      "homesAffected": 29,
-      "homesDestroyed": 5
+      "impacted": 422,
+      "affected": 385,
+      "displaced": 37,
+      "familiesAffected": 105,
+      "familiesDisplaced": 11,
+      "homesAffected": 33,
+      "homesDestroyed": 6
     },
     {
       "name": "Chimborazo",
@@ -274,15 +274,15 @@
     },
     {
       "name": "Morona Santiago",
-      "events": 29,
+      "events": 30,
       "deaths": 0,
       "injured": 0,
       "impacted": 64,
       "affected": 54,
       "displaced": 10,
-      "familiesAffected": 16,
+      "familiesAffected": 17,
       "familiesDisplaced": 3,
-      "homesAffected": 13,
+      "homesAffected": 14,
       "homesDestroyed": 3
     },
     {
@@ -630,6 +630,23 @@
     },
     {
       "province": "Manabí",
+      "canton": "Portoviejo",
+      "parish": "Riochico (rio Chico)",
+      "sectors": "Varios Sectores",
+      "kind": "Inundación",
+      "date": "2026-12-05",
+      "affected": 4,
+      "displaced": 270,
+      "estimated": 0,
+      "families": 107,
+      "homesAffected": 48,
+      "homesDestroyed": 0,
+      "deaths": 0,
+      "missing": 0,
+      "sheltered": 0
+    },
+    {
+      "province": "Manabí",
       "canton": "Rocafuerte",
       "parish": "Sosote",
       "sectors": "Varios Sectores",
@@ -642,23 +659,6 @@
       "homesAffected": 68,
       "homesDestroyed": 0,
       "deaths": 1,
-      "missing": 0,
-      "sheltered": 0
-    },
-    {
-      "province": "Manabí",
-      "canton": "Portoviejo",
-      "parish": "Riochico (rio Chico)",
-      "sectors": "Varios Sectores",
-      "kind": "Inundación",
-      "date": "2026-12-05",
-      "affected": 4,
-      "displaced": 86,
-      "estimated": 0,
-      "families": 36,
-      "homesAffected": 33,
-      "homesDestroyed": 0,
-      "deaths": 0,
       "missing": 0,
       "sheltered": 0
     },
@@ -1583,6 +1583,13 @@
   ],
   "shelters": [
     {
+      "province": "Bolívar",
+      "place": "Chimbo Telimbela",
+      "openedOn": "2026-12-14",
+      "families": 3,
+      "people": 12
+    },
+    {
       "province": "Azuay",
       "place": "Cuenca Molleturo",
       "openedOn": "2026-12-09",
@@ -1609,13 +1616,6 @@
       "openedOn": "2026-12-05",
       "families": 5,
       "people": 5
-    },
-    {
-      "province": "Esmeraldas",
-      "place": "Esmeraldas Tabiazo",
-      "openedOn": "2026-12-06",
-      "families": 2,
-      "people": 12
     },
     {
       "province": "Galápagos",
@@ -1754,8 +1754,8 @@
       "province": "Manabí",
       "place": "San Vicente San Vicente",
       "openedOn": "2026-12-05",
-      "families": 171,
-      "people": 645
+      "families": 130,
+      "people": 565
     },
     {
       "province": "Santo Domingo de los Tsáchilas",
