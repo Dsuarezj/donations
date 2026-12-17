@@ -1,39 +1,39 @@
 {
   "report": {
-    "number": 148,
+    "number": 149,
     "publishedOn": "2026-12-16",
-    "publishedAt": "2026-12-16T10:30",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_148_Lluvias_29082026_al_16122026_10h30.pdf"
+    "publishedAt": "2026-12-16T15:30",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_149_Lluvias_29082026_al_16122026_15h30.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3170,
+    "events": 3175,
     "deaths": 63,
     "injured": 82,
-    "impacted": 245714,
-    "affected": 118466,
-    "displaced": 127248,
-    "familiesAffected": 46030,
-    "familiesDisplaced": 68992,
-    "homesAffected": 65652,
-    "homesDestroyed": 289,
+    "impacted": 246339,
+    "affected": 118544,
+    "displaced": 127795,
+    "familiesAffected": 45873,
+    "familiesDisplaced": 69228,
+    "homesAffected": 65912,
+    "homesDestroyed": 294,
     "provinces": 24,
     "cantons": 191,
-    "parishes": 700,
+    "parishes": 701,
     "shelters": 26,
     "shelteredFamilies": 508,
-    "shelteredPeople": 1816
+    "shelteredPeople": 1812
   },
   "provinces": [
     {
       "name": "Guayas",
-      "events": 775,
+      "events": 776,
       "deaths": 13,
       "injured": 6,
-      "impacted": 64800,
-      "affected": 49271,
+      "impacted": 64804,
+      "affected": 49275,
       "displaced": 15529,
-      "familiesAffected": 17851,
+      "familiesAffected": 17852,
       "familiesDisplaced": 8177,
       "homesAffected": 12582,
       "homesDestroyed": 4
@@ -66,29 +66,29 @@
     },
     {
       "name": "Manabí",
-      "events": 321,
+      "events": 322,
       "deaths": 11,
       "injured": 48,
-      "impacted": 31274,
-      "affected": 14663,
-      "displaced": 16611,
-      "familiesAffected": 6022,
-      "familiesDisplaced": 7577,
-      "homesAffected": 13298,
-      "homesDestroyed": 137
+      "impacted": 31776,
+      "affected": 14705,
+      "displaced": 17071,
+      "familiesAffected": 5846,
+      "familiesDisplaced": 7775,
+      "homesAffected": 13316,
+      "homesDestroyed": 138
     },
     {
       "name": "El Oro",
       "events": 220,
       "deaths": 4,
       "injured": 0,
-      "impacted": 18637,
-      "affected": 6161,
-      "displaced": 12476,
-      "familiesAffected": 3532,
-      "familiesDisplaced": 8424,
-      "homesAffected": 7179,
-      "homesDestroyed": 3
+      "impacted": 18698,
+      "affected": 6179,
+      "displaced": 12519,
+      "familiesAffected": 3541,
+      "familiesDisplaced": 8446,
+      "homesAffected": 7208,
+      "homesDestroyed": 5
     },
     {
       "name": "Galápagos",
@@ -105,28 +105,28 @@
     },
     {
       "name": "Santa Elena",
-      "events": 150,
+      "events": 152,
       "deaths": 6,
       "injured": 0,
-      "impacted": 7796,
-      "affected": 7394,
-      "displaced": 402,
-      "familiesAffected": 2278,
-      "familiesDisplaced": 129,
-      "homesAffected": 1935,
-      "homesDestroyed": 4
+      "impacted": 7831,
+      "affected": 7395,
+      "displaced": 436,
+      "familiesAffected": 2279,
+      "familiesDisplaced": 139,
+      "homesAffected": 2134,
+      "homesDestroyed": 6
     },
     {
       "name": "Bolívar",
       "events": 189,
       "deaths": 2,
       "injured": 0,
-      "impacted": 3780,
-      "affected": 1687,
-      "displaced": 2093,
-      "familiesAffected": 598,
-      "familiesDisplaced": 971,
-      "homesAffected": 671,
+      "impacted": 3803,
+      "affected": 1700,
+      "displaced": 2103,
+      "familiesAffected": 606,
+      "familiesDisplaced": 977,
+      "homesAffected": 685,
       "homesDestroyed": 37
     },
     {
@@ -300,7 +300,7 @@
     },
     {
       "name": "Napo",
-      "events": 20,
+      "events": 21,
       "deaths": 0,
       "injured": 0,
       "impacted": 10,
@@ -1583,13 +1583,6 @@
   ],
   "shelters": [
     {
-      "province": "Bolívar",
-      "place": "Chimbo Telimbela",
-      "openedOn": "2026-12-14",
-      "families": 3,
-      "people": 12
-    },
-    {
       "province": "Azuay",
       "place": "Cuenca Molleturo",
       "openedOn": "2026-12-09",
@@ -1602,6 +1595,13 @@
       "openedOn": "2026-12-12",
       "families": 100,
       "people": 424
+    },
+    {
+      "province": "Bolívar",
+      "place": "Chimbo Telimbela",
+      "openedOn": "2026-12-14",
+      "families": 3,
+      "people": 12
     },
     {
       "province": "Esmeraldas",
@@ -1699,7 +1699,7 @@
       "place": "Mocache Mocache",
       "openedOn": "2026-11-25",
       "families": 12,
-      "people": 37
+      "people": 33
     },
     {
       "province": "Los Ríos",
