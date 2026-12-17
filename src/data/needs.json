@@ -1340,12 +1340,10 @@
     "urgency": "critical",
     "status": "needed",
     "updated_on": "2026-12-17",
-    "item_es": "Agua segura para beber",
     "item_en": "Safe drinking water",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Agua segura para beber",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "quininde-hygiene",
@@ -1354,12 +1352,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-17",
-    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
     "item_en": "Hygiene items (soap, shampoo, sanitary pads)",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Artículos de aseo (jabón, champú, toallas sanitarias)",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "quininde-baby",
@@ -1368,12 +1364,10 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-17",
-    "item_es": "Pañales y pañitos húmedos",
     "item_en": "Nappies and wet wipes",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Pañales y pañitos húmedos",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   },
   {
     "id": "quininde-food",
@@ -1382,11 +1376,9 @@
     "urgency": "high",
     "status": "needed",
     "updated_on": "2026-12-17",
-    "item_es": "Alimentos no perecibles",
     "item_en": "Non-perishable food",
-    "note_es": "",
-    "note_en": "",
-    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)",
-    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)"
+    "item_es": "Alimentos no perecibles",
+    "reported_by_en": "Initial baseline needs in rain emergencies (pending confirmation with a local contact)",
+    "reported_by_es": "Necesidades básicas iniciales en emergencias por lluvias (pendiente de confirmar con contacto local)"
   }
 ]
