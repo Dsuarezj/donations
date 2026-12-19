@@ -1,33 +1,33 @@
 {
   "report": {
-    "number": 152,
+    "number": 153,
     "publishedOn": "2026-12-18",
-    "publishedAt": "2026-12-18T10:27",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_152_Lluvias_29082026_al_18122026_10h30.pdf"
+    "publishedAt": "2026-12-18T16:09",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_153_Lluvias_29082026_al_18122026_16h00.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3244,
-    "deaths": 64,
+    "events": 3286,
+    "deaths": 74,
     "injured": 83,
-    "impacted": 264604,
-    "affected": 123126,
-    "displaced": 141478,
-    "familiesAffected": 47833,
-    "familiesDisplaced": 75237,
-    "homesAffected": 70535,
-    "homesDestroyed": 303,
+    "impacted": 265039,
+    "affected": 123152,
+    "displaced": 141887,
+    "familiesAffected": 47873,
+    "familiesDisplaced": 75468,
+    "homesAffected": 70745,
+    "homesDestroyed": 307,
     "provinces": 24,
     "cantons": 191,
-    "parishes": 705,
-    "shelters": 25,
-    "shelteredFamilies": 406,
-    "shelteredPeople": 1410
+    "parishes": 708,
+    "shelters": 28,
+    "shelteredFamilies": 428,
+    "shelteredPeople": 1498
   },
   "provinces": [
     {
       "name": "Guayas",
-      "events": 794,
+      "events": 796,
       "deaths": 13,
       "injured": 6,
       "impacted": 67545,
@@ -40,20 +40,20 @@
     },
     {
       "name": "Los Ríos",
-      "events": 353,
+      "events": 356,
       "deaths": 7,
       "injured": 13,
-      "impacted": 61457,
-      "affected": 16689,
-      "displaced": 44768,
-      "familiesAffected": 7407,
-      "familiesDisplaced": 25384,
-      "homesAffected": 10813,
-      "homesDestroyed": 37
+      "impacted": 61843,
+      "affected": 16895,
+      "displaced": 44948,
+      "familiesAffected": 7487,
+      "familiesDisplaced": 25483,
+      "homesAffected": 11003,
+      "homesDestroyed": 39
     },
     {
       "name": "Esmeraldas",
-      "events": 214,
+      "events": 223,
       "deaths": 0,
       "injured": 0,
       "impacted": 51992,
@@ -66,16 +66,16 @@
     },
     {
       "name": "Manabí",
-      "events": 337,
-      "deaths": 12,
+      "events": 350,
+      "deaths": 22,
       "injured": 49,
-      "impacted": 35683,
-      "affected": 15035,
-      "displaced": 20648,
-      "familiesAffected": 6258,
-      "familiesDisplaced": 9637,
-      "homesAffected": 14918,
-      "homesDestroyed": 140
+      "impacted": 35734,
+      "affected": 14861,
+      "displaced": 20873,
+      "familiesAffected": 6219,
+      "familiesDisplaced": 9767,
+      "homesAffected": 14930,
+      "homesDestroyed": 142
     },
     {
       "name": "El Oro",
@@ -105,7 +105,7 @@
     },
     {
       "name": "Santa Elena",
-      "events": 165,
+      "events": 174,
       "deaths": 6,
       "injured": 0,
       "impacted": 8145,
@@ -118,7 +118,7 @@
     },
     {
       "name": "Bolívar",
-      "events": 189,
+      "events": 191,
       "deaths": 2,
       "injured": 0,
       "impacted": 4824,
@@ -131,7 +131,7 @@
     },
     {
       "name": "Loja",
-      "events": 105,
+      "events": 106,
       "deaths": 0,
       "injured": 0,
       "impacted": 4539,
@@ -139,7 +139,7 @@
       "displaced": 837,
       "familiesAffected": 1598,
       "familiesDisplaced": 387,
-      "homesAffected": 488,
+      "homesAffected": 494,
       "homesDestroyed": 15
     },
     {
@@ -160,12 +160,12 @@
       "events": 122,
       "deaths": 5,
       "injured": 0,
-      "impacted": 513,
-      "affected": 335,
-      "displaced": 178,
-      "familiesAffected": 117,
-      "familiesDisplaced": 59,
-      "homesAffected": 149,
+      "impacted": 510,
+      "affected": 328,
+      "displaced": 182,
+      "familiesAffected": 115,
+      "familiesDisplaced": 61,
+      "homesAffected": 150,
       "homesDestroyed": 8
     },
     {
@@ -222,20 +222,20 @@
     },
     {
       "name": "Imbabura",
-      "events": 54,
+      "events": 55,
       "deaths": 2,
       "injured": 1,
-      "impacted": 198,
-      "affected": 136,
+      "impacted": 199,
+      "affected": 137,
       "displaced": 62,
-      "familiesAffected": 31,
+      "familiesAffected": 32,
       "familiesDisplaced": 23,
-      "homesAffected": 47,
+      "homesAffected": 48,
       "homesDestroyed": 2
     },
     {
       "name": "Zamora Chinchipe",
-      "events": 22,
+      "events": 24,
       "deaths": 2,
       "injured": 5,
       "impacted": 159,
@@ -339,6 +339,40 @@
     }
   ],
   "events": [
+    {
+      "province": "Manabí",
+      "canton": "San Vicente",
+      "parish": "San Vicente",
+      "sectors": "Varios sectores",
+      "kind": "Inundación",
+      "date": "2026-12-18",
+      "affected": 0,
+      "displaced": 0,
+      "estimated": 0,
+      "families": 0,
+      "homesAffected": 0,
+      "homesDestroyed": 0,
+      "deaths": 9,
+      "missing": 14,
+      "sheltered": 0
+    },
+    {
+      "province": "Manabí",
+      "canton": "Manta",
+      "parish": "Tarqui",
+      "sectors": "Jocay, 4 de noviembre, San Pedro, San Valentín, Calle 114 Tarquí, María Auxiliadora, Porvenir Alto, Miraflores",
+      "kind": "Inundación",
+      "date": "2026-12-18",
+      "affected": 0,
+      "displaced": 0,
+      "estimated": 22240,
+      "families": 0,
+      "homesAffected": 0,
+      "homesDestroyed": 0,
+      "deaths": 0,
+      "missing": 0,
+      "sheltered": 0
+    },
     {
       "province": "Santa Elena",
       "canton": "La Libertad",
@@ -465,10 +499,10 @@
       "sectors": "Varios Sectores (bálsamo, Villegas, Rancho Rojo, Centro Urbano, Av",
       "kind": "Inundación",
       "date": "2026-12-05",
-      "affected": 1290,
-      "displaced": 8012,
+      "affected": 1081,
+      "displaced": 8221,
       "estimated": 0,
-      "families": 4327,
+      "families": 4397,
       "homesAffected": 6725,
       "homesDestroyed": 60,
       "deaths": 6,
@@ -495,7 +529,7 @@
     {
       "province": "Esmeraldas",
       "canton": "Esmeraldas",
-      "parish": "Simón Plata Torres",
+      "parish": "Simon Plata Torres",
       "sectors": "Gatazo, La Tormenta, 50 Casas, 31 De Mayo",
       "kind": "Inundación",
       "date": "2026-12-05",
@@ -1777,13 +1811,6 @@
       "province": "Los Ríos",
       "place": "Vinces Antonio Sotomayor (cab. En Playas De Vinces)",
       "openedOn": "2026-12-02",
-      "families": 10,
-      "people": 26
-    },
-    {
-      "province": "Los Ríos",
-      "place": "Vinces Antonio Sotomayor (cab. En Playas De Vinces)",
-      "openedOn": "2026-12-02",
       "families": 7,
       "people": 21
     },
@@ -1800,6 +1827,27 @@
       "openedOn": "2026-12-05",
       "families": 130,
       "people": 565
+    },
+    {
+      "province": "Manabí",
+      "place": "Manta Manta de la mujer Manta",
+      "openedOn": "2026-12-18",
+      "families": 13,
+      "people": 52
+    },
+    {
+      "province": "Manabí",
+      "place": "Manta Los Esteros",
+      "openedOn": "2026-12-18",
+      "families": 5,
+      "people": 20
+    },
+    {
+      "province": "Santa Elena",
+      "place": "Salinas Salinas",
+      "openedOn": "2026-12-17",
+      "families": 4,
+      "people": 16
     },
     {
       "province": "Santo Domingo de los Tsáchilas",

@@ -8,7 +8,7 @@
     "severity": "critical",
     "event_date": "2026-12-05",
     "people_affected": 9302,
-    "families_affected": 4327,
+    "families_affected": 4397,
     "homes_affected": 6725,
     "sheltered": 565,
     "figures_as_of": "2026-12-18",
@@ -27,7 +27,8 @@
     "summary_en": "On 5 December, water, mud and debris poured down the ravines into the centre of San Vicente. More than 9,300 people were affected and 640 are sleeping in the municipal market, now a shelter.",
     "summary_es": "El 5 de diciembre, el agua, el lodo y los escombros bajaron por las quebradas hasta el centro de San Vicente. Más de 9.300 personas resultaron afectadas y 640 duermen en el mercado municipal, convertido en albergue.",
     "story_en": "Before dawn on 5 December 2026, after hours of rain, the ravines above San Vicente burst. Mud, tree trunks and debris swept through Bálsamo, Villegas, Rancho Rojo and the town centre. At least three people died and 60 homes were destroyed.\n\nThe municipal market is now a shelter for 640 people. Public aid is arriving, but what runs out every day arrives least: hygiene items and nappies. That is where we are starting.",
-    "story_es": "En la madrugada del 5 de diciembre de 2026, tras horas de lluvia, las quebradas sobre San Vicente se desbordaron. Lodo, troncos y escombros arrasaron Bálsamo, Villegas, Rancho Rojo y el centro. Al menos tres personas fallecieron y 60 viviendas quedaron destruidas.\n\nEl mercado municipal es ahora albergue de 640 personas. La ayuda pública llega, pero lo que se gasta cada día es lo que menos llega: artículos de aseo y pañales. Por ahí empezamos."
+    "story_es": "En la madrugada del 5 de diciembre de 2026, tras horas de lluvia, las quebradas sobre San Vicente se desbordaron. Lodo, troncos y escombros arrasaron Bálsamo, Villegas, Rancho Rojo y el centro. Al menos tres personas fallecieron y 60 viviendas quedaron destruidas.\n\nEl mercado municipal es ahora albergue de 640 personas. La ayuda pública llega, pero lo que se gasta cada día es lo que menos llega: artículos de aseo y pañales. Por ahí empezamos.",
+    "latest_event_on": "2026-12-18"
   },
   {
     "id": "santa-cruz",
@@ -287,7 +288,7 @@
     "lng": -80.8169,
     "severity": "high",
     "event_date": "2026-11-25",
-    "latest_event_on": "2026-11-25",
+    "latest_event_on": "2026-12-18",
     "people_affected": 569,
     "families_affected": 232,
     "homes_affected": 217,
@@ -306,7 +307,8 @@
     "headline_en": "Rain emergency in Manta: 806 people affected and 1 death according to the official report.",
     "headline_es": "Emergencia por lluvias en Manta: 806 personas afectadas y 1 persona fallecida según el informe oficial.",
     "summary_en": "SNGR Situation Report No. 134 records rain-related events in Manta (Manabí), most recently on 2026-11-25. We are still looking for a trusted local contact there to confirm specific needs.",
-    "summary_es": "El informe de situación n.º 134 de la SNGR registra lluvias intensas, inundación en Manta (Manabí) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales."
+    "summary_es": "El informe de situación n.º 134 de la SNGR registra lluvias intensas, inundación en Manta (Manabí) con último evento el 2026-11-25. Todavía estamos buscando un contacto de confianza en la zona para confirmar necesidades puntuales.",
+    "sheltered": 72
   },
   {
     "id": "pedro-carbo",
