@@ -67,6 +67,10 @@
     "lat": -1.8312,
     "lng": -79.824
   },
+  "guayas/simon bolivar": {
+    "lat": -2.0424,
+    "lng": -79.4219
+  },
   "loja/puyango": {
     "lat": -3.9653,
     "lng": -80.0735
@@ -74,6 +78,10 @@
   "loja/zapotillo": {
     "lat": -4.2341,
     "lng": -80.2891
+  },
+  "los rios/baba": {
+    "lat": -1.6728,
+    "lng": -79.6616
   },
   "los rios/babahoyo": {
     "lat": -1.8763,
@@ -87,6 +95,10 @@
     "lat": -1.8026,
     "lng": -79.3481
   },
+  "los rios/palenque": {
+    "lat": -1.3353,
+    "lng": -79.7183
+  },
   "los rios/quevedo": {
     "lat": -1.067,
     "lng": -79.4777
@@ -98,6 +110,10 @@
   "los rios/ventanas": {
     "lat": -1.3254,
     "lng": -79.3352
+  },
+  "manabi/bolivar": {
+    "lat": -0.9258,
+    "lng": -80.0174
   },
   "manabi/chone": {
     "lat": -0.3828,
@@ -147,6 +163,10 @@
     "lat": -2.2207,
     "lng": -80.9087
   },
+  "santa elena/salinas": {
+    "lat": -2.2612,
+    "lng": -80.9238
+  },
   "santa elena/santa elena": {
     "lat": -2.2167,
     "lng": -80.7324
@@ -154,5 +174,9 @@
   "santo domingo de los tsachilas/santo domingo": {
     "lat": -0.2546,
     "lng": -79.1687
+  },
+  "zamora chinchipe/paquisha": {
+    "lat": -3.9623,
+    "lng": -78.6094
   }
 }
