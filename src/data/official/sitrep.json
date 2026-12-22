@@ -1,78 +1,78 @@
 {
   "report": {
-    "number": 159,
-    "publishedOn": "2026-12-21",
-    "publishedAt": "2026-12-21T15:52",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_159_Lluvias_29082026_al_21122026_20h30.pdf"
+    "number": 160,
+    "publishedOn": "2026-12-22",
+    "publishedAt": "2026-12-22T09:39",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_160_Lluvias_29082026_al_22122026_09h38.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3393,
-    "deaths": 86,
-    "injured": 86,
-    "impacted": 310691,
-    "affected": 160308,
-    "displaced": 150383,
-    "familiesAffected": 57882,
-    "familiesDisplaced": 80188,
-    "homesAffected": 80174,
-    "homesDestroyed": 324,
+    "events": 3422,
+    "deaths": 88,
+    "injured": 88,
+    "impacted": 350483,
+    "affected": 174895,
+    "displaced": 175588,
+    "familiesAffected": 62524,
+    "familiesDisplaced": 92680,
+    "homesAffected": 84500,
+    "homesDestroyed": 332,
     "provinces": 24,
     "cantons": 192,
-    "parishes": 715,
+    "parishes": 721,
     "shelters": 40,
-    "shelteredFamilies": 0,
-    "shelteredPeople": 0
+    "shelteredFamilies": 682,
+    "shelteredPeople": 2266
   },
   "provinces": [
     {
       "name": "Los Ríos",
-      "events": 365,
-      "deaths": 7,
-      "injured": 13,
-      "impacted": 71710,
-      "affected": 19118,
-      "displaced": 52592,
-      "familiesAffected": 8511,
-      "familiesDisplaced": 29872,
-      "homesAffected": 11481,
-      "homesDestroyed": 39
+      "events": 371,
+      "deaths": 8,
+      "injured": 15,
+      "impacted": 111119,
+      "affected": 34107,
+      "displaced": 77012,
+      "familiesAffected": 13245,
+      "familiesDisplaced": 41946,
+      "homesAffected": 14275,
+      "homesDestroyed": 40
     },
     {
       "name": "Guayas",
       "events": 825,
       "deaths": 13,
       "injured": 6,
-      "impacted": 69166,
+      "impacted": 69167,
       "affected": 53428,
-      "displaced": 15738,
+      "displaced": 15739,
       "familiesAffected": 18952,
-      "familiesDisplaced": 8247,
+      "familiesDisplaced": 8248,
       "homesAffected": 13371,
       "homesDestroyed": 4
     },
     {
       "name": "Manabí",
-      "events": 375,
-      "deaths": 33,
+      "events": 385,
+      "deaths": 34,
       "injured": 49,
       "impacted": 65202,
-      "affected": 43964,
-      "displaced": 21238,
-      "familiesAffected": 13566,
-      "familiesDisplaced": 9914,
-      "homesAffected": 22382,
+      "affected": 43384,
+      "displaced": 21818,
+      "familiesAffected": 13421,
+      "familiesDisplaced": 10206,
+      "homesAffected": 23758,
       "homesDestroyed": 142
     },
     {
       "name": "Esmeraldas",
-      "events": 233,
+      "events": 240,
       "deaths": 0,
       "injured": 0,
-      "impacted": 51992,
-      "affected": 17218,
+      "impacted": 52022,
+      "affected": 17248,
       "displaced": 34774,
-      "familiesAffected": 6470,
+      "familiesAffected": 6476,
       "familiesDisplaced": 17127,
       "homesAffected": 17049,
       "homesDestroyed": 26
@@ -82,12 +82,12 @@
       "events": 226,
       "deaths": 4,
       "injured": 0,
-      "impacted": 18990,
-      "affected": 6331,
-      "displaced": 12659,
-      "familiesAffected": 3626,
-      "familiesDisplaced": 8507,
-      "homesAffected": 7331,
+      "impacted": 19208,
+      "affected": 6385,
+      "displaced": 12823,
+      "familiesAffected": 3638,
+      "familiesDisplaced": 8614,
+      "homesAffected": 7450,
       "homesDestroyed": 5
     },
     {
@@ -118,16 +118,16 @@
     },
     {
       "name": "Bolívar",
-      "events": 197,
+      "events": 198,
       "deaths": 3,
       "injured": 3,
-      "impacted": 4903,
-      "affected": 1757,
-      "displaced": 3146,
-      "familiesAffected": 683,
-      "familiesDisplaced": 1549,
-      "homesAffected": 675,
-      "homesDestroyed": 43
+      "impacted": 4967,
+      "affected": 1784,
+      "displaced": 3183,
+      "familiesAffected": 691,
+      "familiesDisplaced": 1566,
+      "homesAffected": 690,
+      "homesDestroyed": 50
     },
     {
       "name": "Loja",
@@ -139,20 +139,20 @@
       "displaced": 862,
       "familiesAffected": 1608,
       "familiesDisplaced": 397,
-      "homesAffected": 494,
+      "homesAffected": 507,
       "homesDestroyed": 15
     },
     {
       "name": "Santo Domingo de los Tsáchilas",
-      "events": 125,
+      "events": 128,
       "deaths": 5,
       "injured": 0,
-      "impacted": 888,
-      "affected": 593,
-      "displaced": 295,
-      "familiesAffected": 213,
-      "familiesDisplaced": 108,
-      "homesAffected": 267,
+      "impacted": 958,
+      "affected": 660,
+      "displaced": 298,
+      "familiesAffected": 240,
+      "familiesDisplaced": 109,
+      "homesAffected": 276,
       "homesDestroyed": 15
     },
     {
@@ -274,7 +274,7 @@
     },
     {
       "name": "Morona Santiago",
-      "events": 32,
+      "events": 33,
       "deaths": 0,
       "injured": 0,
       "impacted": 64,
@@ -300,7 +300,7 @@
     },
     {
       "name": "Napo",
-      "events": 23,
+      "events": 24,
       "deaths": 0,
       "injured": 0,
       "impacted": 10,
@@ -346,11 +346,11 @@
       "sectors": "Centro Poblado Río Cristal",
       "kind": "Inundación",
       "date": "2026-12-19",
-      "affected": 265,
-      "displaced": 113,
+      "affected": 332,
+      "displaced": 116,
       "estimated": 0,
-      "families": 144,
-      "homesAffected": 116,
+      "families": 170,
+      "homesAffected": 123,
       "homesDestroyed": 7,
       "deaths": 0,
       "missing": 0,
@@ -397,15 +397,32 @@
       "sectors": "Varios Sectores",
       "kind": "Aluvión (Flujos)",
       "date": "2026-12-18",
-      "affected": 9000,
-      "displaced": 0,
-      "estimated": 12600,
-      "families": 2250,
-      "homesAffected": 2250,
+      "affected": 8420,
+      "displaced": 580,
+      "estimated": 0,
+      "families": 2470,
+      "homesAffected": 3626,
       "homesDestroyed": 0,
-      "deaths": 20,
+      "deaths": 21,
       "missing": 0,
       "sheltered": 0
+    },
+    {
+      "province": "Los Ríos",
+      "canton": "Montalvo",
+      "parish": "Montalvo",
+      "sectors": "Centro De Montalvo, Pisagua Alto, Puente San Pedro, San Cristóbal, La Constancia, Río Tigrera, Río Cristal",
+      "kind": "Inundación",
+      "date": "2026-12-18",
+      "affected": 24,
+      "displaced": 2124,
+      "estimated": 0,
+      "families": 1703,
+      "homesAffected": 30,
+      "homesDestroyed": 0,
+      "deaths": 0,
+      "missing": 0,
+      "sheltered": 36
     },
     {
       "province": "Los Ríos",
@@ -436,6 +453,23 @@
       "estimated": 0,
       "families": 134,
       "homesAffected": 77,
+      "homesDestroyed": 0,
+      "deaths": 0,
+      "missing": 0,
+      "sheltered": 0
+    },
+    {
+      "province": "El Oro",
+      "canton": "Pasaje",
+      "parish": "Buenavista",
+      "sectors": "El Zapote, Barrio Las Brisas, Barrio 3 De Abril, Barrio Mariana, Ciudadela Chofer #2",
+      "kind": "Inundación",
+      "date": "2026-12-18",
+      "affected": 74,
+      "displaced": 164,
+      "estimated": 0,
+      "families": 139,
+      "homesAffected": 139,
       "homesDestroyed": 0,
       "deaths": 0,
       "missing": 0,
@@ -531,6 +565,23 @@
       "canton": "Simón Bolívar",
       "parish": "Crnl. Lorenzo de Garaicoa (pedregal)",
       "sectors": "Varios Sectores (Bella Luz, San Agustín, Palmas De Limonal)",
+      "kind": "Inundación",
+      "date": "2026-12-10",
+      "affected": 632,
+      "displaced": 0,
+      "estimated": 0,
+      "families": 158,
+      "homesAffected": 158,
+      "homesDestroyed": 0,
+      "deaths": 0,
+      "missing": 0,
+      "sheltered": 0
+    },
+    {
+      "province": "Guayas",
+      "canton": "Simon Bolivar",
+      "parish": "Crnel.lorenzo de Garaicoa (pedregal)",
+      "sectors": "Varios Sectores (bella Luz, San Agustín, Palmas De Limonal)",
       "kind": "Inundación",
       "date": "2026-12-10",
       "affected": 632,
@@ -1907,13 +1958,6 @@
       "people": 18
     },
     {
-      "province": "Esmeraldas",
-      "place": "Muisne San Gregorio",
-      "openedOn": "2026-12-18",
-      "families": 6,
-      "people": 25
-    },
-    {
       "province": "Galápagos",
       "place": "Santa Cruz Bellavista",
       "openedOn": "2026-11-01",
@@ -1925,7 +1969,7 @@
       "place": "Santa Cruz Bellavista",
       "openedOn": "2026-11-13",
       "families": 8,
-      "people": 25
+      "people": 23
     },
     {
       "province": "Galápagos",
@@ -1957,10 +2001,10 @@
     },
     {
       "province": "Guayas",
-      "place": "Santa Lucia Santa Lucia",
-      "openedOn": "2026-12-11",
-      "families": 14,
-      "people": 50
+      "place": "Salitre (Urbina Jado) La Victoria",
+      "openedOn": "2026-12-20",
+      "families": 4,
+      "people": 11
     },
     {
       "province": "Loja",
@@ -2064,8 +2108,8 @@
       "province": "Manabí",
       "place": "Manta Manta",
       "openedOn": "2026-12-18",
-      "families": 44,
-      "people": 126
+      "families": 35,
+      "people": 106
     },
     {
       "province": "Manabí",
@@ -2073,6 +2117,13 @@
       "openedOn": "2026-11-09",
       "families": 2,
       "people": 8
+    },
+    {
+      "province": "Manabí",
+      "place": "Portoviejo Portoviejo",
+      "openedOn": "2026-12-18",
+      "families": 27,
+      "people": 71
     },
     {
       "province": "Manabí",
@@ -2103,18 +2154,18 @@
       "people": 16
     },
     {
-      "province": "Manabí",
-      "place": "Portoviejo Andrés de Vera",
-      "openedOn": "2026-12-18",
-      "families": 27,
-      "people": 71
-    },
-    {
       "province": "Santa Elena",
       "place": "Salinas Salinas",
       "openedOn": "2026-12-18",
       "families": 7,
       "people": 23
+    },
+    {
+      "province": "Santa Elena",
+      "place": "Santa Elena Santa Elena (cabecera Cantonal)",
+      "openedOn": "2026-12-18",
+      "families": 34,
+      "people": 125
     },
     {
       "province": "Santa Elena",
@@ -2128,13 +2179,20 @@
       "place": "Santa Elena Santa Elena (cabecera Cantonal)",
       "openedOn": "2026-12-18",
       "families": 6,
-      "people": 22
+      "people": 18
     },
     {
       "province": "Santa Elena",
       "place": "Santa Elena Santa Elena (cabecera Cantonal)",
       "openedOn": "2026-12-18",
-      "families": 8,
+      "families": 9,
+      "people": 26
+    },
+    {
+      "province": "Santo Domingo de los Tsáchilas",
+      "place": "Santo Domingo Santo Domingo De Los Colorados",
+      "openedOn": "2026-12-07",
+      "families": 5,
       "people": 20
     }
   ]
