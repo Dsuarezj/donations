@@ -1,9 +1,9 @@
 {
   "report": {
-    "number": 164,
+    "number": 165,
     "publishedOn": "2026-12-24",
-    "publishedAt": "2026-12-24T13:23",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_164_Lluvias_29082026_al_24122026_13h20.pdf"
+    "publishedAt": "2026-12-24T15:10",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_165_Lluvias_29082026_al_24122026_15h07.pdf"
   },
   "national": {
     "name": "Total",
@@ -11,12 +11,12 @@
     "deaths": 89,
     "injured": 88,
     "impacted": 2,
-    "affected": 369118,
-    "displaced": 185817,
-    "familiesAffected": 183301,
-    "familiesDisplaced": 67359,
-    "homesAffected": 97614,
-    "homesDestroyed": 89941,
+    "affected": 369209,
+    "displaced": 185757,
+    "familiesAffected": 183452,
+    "familiesDisplaced": 67384,
+    "homesAffected": 97661,
+    "homesDestroyed": 90384,
     "provinces": 24,
     "cantons": 192,
     "parishes": 727,
@@ -44,12 +44,12 @@
       "deaths": 14,
       "injured": 6,
       "impacted": 0,
-      "affected": 78579,
-      "displaced": 56581,
-      "familiesAffected": 21998,
-      "familiesDisplaced": 21367,
-      "homesAffected": 12339,
-      "homesDestroyed": 17925
+      "affected": 78608,
+      "displaced": 56609,
+      "familiesAffected": 21999,
+      "familiesDisplaced": 21395,
+      "homesAffected": 12340,
+      "homesDestroyed": 17947
     },
     {
       "name": "Manabí",
@@ -57,12 +57,12 @@
       "deaths": 34,
       "injured": 49,
       "impacted": 2,
-      "affected": 66618,
-      "displaced": 44391,
-      "familiesAffected": 22227,
-      "familiesDisplaced": 13904,
-      "homesAffected": 10381,
-      "homesDestroyed": 24173
+      "affected": 66664,
+      "displaced": 44423,
+      "familiesAffected": 22241,
+      "familiesDisplaced": 13916,
+      "homesAffected": 10388,
+      "homesDestroyed": 24189
     },
     {
       "name": "Esmeraldas",
@@ -88,7 +88,7 @@
       "familiesAffected": 13512,
       "familiesDisplaced": 3750,
       "homesAffected": 9154,
-      "homesDestroyed": 7696
+      "homesDestroyed": 8101
     },
     {
       "name": "Santa Elena",
@@ -96,11 +96,11 @@
       "deaths": 6,
       "injured": 0,
       "impacted": 0,
-      "affected": 12182,
-      "displaced": 11423,
-      "familiesAffected": 759,
-      "familiesDisplaced": 3403,
-      "homesAffected": 243,
+      "affected": 12198,
+      "displaced": 11303,
+      "familiesAffected": 895,
+      "familiesDisplaced": 3388,
+      "homesAffected": 282,
       "homesDestroyed": 3281
     },
     {
@@ -1966,6 +1966,13 @@
       "openedOn": "2026-12-16",
       "families": 10,
       "people": 40
+    },
+    {
+      "province": "Bolívar",
+      "place": "San Miguel Balsapamba",
+      "openedOn": "2026-12-20",
+      "families": 15,
+      "people": 39
     },
     {
       "province": "Galápagos",
