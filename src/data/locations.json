@@ -74,6 +74,7 @@
     "people_affected": 0,
     "families_affected": 41283,
     "homes_affected": 17135,
+    "sheltered": 22,
     "figures_as_of": "2026-12-25",
     "field_contact": false,
     "official_province": "Esmeraldas",
@@ -96,8 +97,7 @@
     "figures_note_en": "Figures for the whole of Esmeraldas province.",
     "figures_note_es": "Cifras de toda la provincia de Esmeraldas.",
     "image_alt_en": "A wooden house on stilts surrounded by stagnant water in the Pianguapí neighbourhood, Esmeraldas.",
-    "image_alt_es": "Una casa de madera sobre pilotes rodeada de agua estancada en el barrio Pianguapí, Esmeraldas.",
-    "sheltered": 22
+    "image_alt_es": "Una casa de madera sobre pilotes rodeada de agua estancada en el barrio Pianguapí, Esmeraldas."
   },
   {
     "id": "babahoyo",
