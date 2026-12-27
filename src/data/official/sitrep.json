@@ -1,33 +1,33 @@
 {
   "report": {
-    "number": 168,
-    "publishedOn": "2026-12-26",
-    "publishedAt": "2026-12-26T17:18",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_168_Lluvias_29082026_al_26122026_16h56.pdf"
+    "number": 169,
+    "publishedOn": "2026-12-27",
+    "publishedAt": "2026-12-27T12:16",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_169_Lluvias_29082026_al_27122026_12h00.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3590,
+    "events": 3611,
     "deaths": 108,
     "injured": 90,
     "impacted": 2,
-    "affected": 373815,
-    "displaced": 187452,
-    "familiesAffected": 186363,
-    "familiesDisplaced": 68188,
-    "homesAffected": 99265,
-    "homesDestroyed": 92657,
+    "affected": 376780,
+    "displaced": 188808,
+    "familiesAffected": 187972,
+    "familiesDisplaced": 68615,
+    "homesAffected": 99798,
+    "homesDestroyed": 93232,
     "provinces": 24,
-    "cantons": 192,
-    "parishes": 731,
-    "shelters": 42,
-    "shelteredFamilies": 756,
-    "shelteredPeople": 2288
+    "cantons": 193,
+    "parishes": 736,
+    "shelters": 44,
+    "shelteredFamilies": 797,
+    "shelteredPeople": 2433
   },
   "provinces": [
     {
       "name": "Los Ríos",
-      "events": 381,
+      "events": 383,
       "deaths": 8,
       "injured": 15,
       "impacted": 0,
@@ -40,16 +40,16 @@
     },
     {
       "name": "Guayas",
-      "events": 848,
+      "events": 849,
       "deaths": 15,
       "injured": 6,
       "impacted": 0,
-      "affected": 78608,
-      "displaced": 56609,
+      "affected": 78808,
+      "displaced": 56809,
       "familiesAffected": 21999,
-      "familiesDisplaced": 21395,
+      "familiesDisplaced": 21445,
       "homesAffected": 12340,
-      "homesDestroyed": 17947
+      "homesDestroyed": 17997
     },
     {
       "name": "Manabí",
@@ -57,24 +57,24 @@
       "deaths": 34,
       "injured": 49,
       "impacted": 2,
-      "affected": 70746,
-      "displaced": 45280,
-      "familiesAffected": 25466,
-      "familiesDisplaced": 14505,
-      "homesAffected": 12149,
-      "homesDestroyed": 26269
+      "affected": 71727,
+      "displaced": 45593,
+      "familiesAffected": 26134,
+      "familiesDisplaced": 14615,
+      "homesAffected": 12433,
+      "homesDestroyed": 26574
     },
     {
       "name": "Esmeraldas",
-      "events": 292,
+      "events": 294,
       "deaths": 18,
       "injured": 2,
       "impacted": 0,
-      "affected": 52061,
-      "displaced": 17255,
-      "familiesAffected": 34806,
-      "familiesDisplaced": 6478,
-      "homesAffected": 17135,
+      "affected": 52792,
+      "displaced": 17475,
+      "familiesAffected": 35317,
+      "familiesDisplaced": 6555,
+      "homesAffected": 17265,
       "homesDestroyed": 17051
     },
     {
@@ -83,12 +83,12 @@
       "deaths": 4,
       "injured": 0,
       "impacted": 0,
-      "affected": 20822,
-      "displaced": 7302,
+      "affected": 20823,
+      "displaced": 7303,
       "familiesAffected": 13520,
-      "familiesDisplaced": 3944,
+      "familiesDisplaced": 3945,
       "homesAffected": 9157,
-      "homesDestroyed": 8298
+      "homesDestroyed": 8299
     },
     {
       "name": "Santa Elena",
@@ -96,12 +96,12 @@
       "deaths": 6,
       "injured": 0,
       "impacted": 0,
-      "affected": 12200,
-      "displaced": 11305,
-      "familiesAffected": 895,
-      "familiesDisplaced": 3390,
-      "homesAffected": 282,
-      "homesDestroyed": 3283
+      "affected": 13252,
+      "displaced": 11927,
+      "familiesAffected": 1325,
+      "familiesDisplaced": 3579,
+      "homesAffected": 401,
+      "homesDestroyed": 3502
     },
     {
       "name": "Galápagos",
@@ -131,7 +131,7 @@
     },
     {
       "name": "Loja",
-      "events": 112,
+      "events": 116,
       "deaths": 0,
       "injured": 0,
       "impacted": 0,
@@ -157,7 +157,7 @@
     },
     {
       "name": "Azuay",
-      "events": 111,
+      "events": 112,
       "deaths": 4,
       "injured": 1,
       "impacted": 0,
@@ -183,7 +183,7 @@
     },
     {
       "name": "Cotopaxi",
-      "events": 85,
+      "events": 86,
       "deaths": 1,
       "injured": 0,
       "impacted": 0,
@@ -235,7 +235,7 @@
     },
     {
       "name": "Zamora Chinchipe",
-      "events": 27,
+      "events": 28,
       "deaths": 2,
       "injured": 5,
       "impacted": 0,
@@ -261,7 +261,7 @@
     },
     {
       "name": "Pastaza",
-      "events": 15,
+      "events": 19,
       "deaths": 0,
       "injured": 1,
       "impacted": 0,
@@ -287,7 +287,7 @@
     },
     {
       "name": "Cañar",
-      "events": 34,
+      "events": 37,
       "deaths": 0,
       "injured": 0,
       "impacted": 0,
@@ -300,7 +300,7 @@
     },
     {
       "name": "Napo",
-      "events": 28,
+      "events": 30,
       "deaths": 0,
       "injured": 0,
       "impacted": 0,
@@ -1978,15 +1978,29 @@
       "province": "Esmeraldas",
       "place": "Atacames Atacames",
       "openedOn": "2026-12-26",
-      "families": 26,
-      "people": 73
+      "families": 77,
+      "people": 240
+    },
+    {
+      "province": "Esmeraldas",
+      "place": "Esmeraldas Esmeraldas (cabecera Cantonal)",
+      "openedOn": "2026-12-26",
+      "families": 37,
+      "people": 99
     },
     {
       "province": "Esmeraldas",
       "place": "Esmeraldas Esmeraldas (cabecera Cantonal)",
       "openedOn": "2026-12-06",
-      "families": 60,
-      "people": 189
+      "families": 45,
+      "people": 165
+    },
+    {
+      "province": "Esmeraldas",
+      "place": "Esmeraldas Simón Plata Torres",
+      "openedOn": "2026-12-26",
+      "families": 14,
+      "people": 48
     },
     {
       "province": "Esmeraldas",
@@ -1994,6 +2008,13 @@
       "openedOn": "2026-12-26",
       "families": 8,
       "people": 23
+    },
+    {
+      "province": "Esmeraldas",
+      "place": "Esmeraldas Vuelta Larga",
+      "openedOn": "2026-12-26",
+      "families": 2,
+      "people": 4
     },
     {
       "province": "Esmeraldas",
@@ -2041,8 +2062,8 @@
       "province": "Guayas",
       "place": "Milagro Milagro Cabecera Cantonal",
       "openedOn": "2026-11-14",
-      "families": 80,
-      "people": 243
+      "families": 67,
+      "people": 200
     },
     {
       "province": "Guayas",
@@ -2141,13 +2162,6 @@
       "openedOn": "2026-12-19",
       "families": 4,
       "people": 16
-    },
-    {
-      "province": "Manabí",
-      "place": "Manta Manta",
-      "openedOn": "2026-12-18",
-      "families": 35,
-      "people": 106
     },
     {
       "province": "Manabí",
