@@ -1,28 +1,28 @@
 {
   "report": {
-    "number": 167,
+    "number": 168,
     "publishedOn": "2026-12-26",
-    "publishedAt": "2026-12-26T10:49",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_167_Lluvias_29082026_al_26122026_10h48.pdf"
+    "publishedAt": "2026-12-26T17:18",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_168_Lluvias_29082026_al_26122026_16h56.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3582,
-    "deaths": 106,
+    "events": 3590,
+    "deaths": 108,
     "injured": 90,
-    "impacted": 3,
-    "affected": 373030,
-    "displaced": 186704,
-    "familiesAffected": 186326,
-    "familiesDisplaced": 67991,
-    "homesAffected": 99254,
-    "homesDestroyed": 92449,
+    "impacted": 2,
+    "affected": 373815,
+    "displaced": 187452,
+    "familiesAffected": 186363,
+    "familiesDisplaced": 68188,
+    "homesAffected": 99265,
+    "homesDestroyed": 92657,
     "provinces": 24,
     "cantons": 192,
     "parishes": 731,
     "shelters": 42,
-    "shelteredFamilies": 727,
-    "shelteredPeople": 2214
+    "shelteredFamilies": 756,
+    "shelteredPeople": 2288
   },
   "provinces": [
     {
@@ -41,9 +41,9 @@
     {
       "name": "Guayas",
       "events": 848,
-      "deaths": 14,
+      "deaths": 15,
       "injured": 6,
-      "impacted": 1,
+      "impacted": 0,
       "affected": 78608,
       "displaced": 56609,
       "familiesAffected": 21999,
@@ -57,17 +57,17 @@
       "deaths": 34,
       "injured": 49,
       "impacted": 2,
-      "affected": 70709,
+      "affected": 70746,
       "displaced": 45280,
-      "familiesAffected": 25429,
+      "familiesAffected": 25466,
       "familiesDisplaced": 14505,
-      "homesAffected": 12138,
-      "homesDestroyed": 26258
+      "homesAffected": 12149,
+      "homesDestroyed": 26269
     },
     {
       "name": "Esmeraldas",
-      "events": 290,
-      "deaths": 17,
+      "events": 292,
+      "deaths": 18,
       "injured": 2,
       "impacted": 0,
       "affected": 52061,
@@ -79,20 +79,20 @@
     },
     {
       "name": "El Oro",
-      "events": 233,
+      "events": 235,
       "deaths": 4,
       "injured": 0,
       "impacted": 0,
-      "affected": 20074,
-      "displaced": 6554,
+      "affected": 20822,
+      "displaced": 7302,
       "familiesAffected": 13520,
-      "familiesDisplaced": 3747,
+      "familiesDisplaced": 3944,
       "homesAffected": 9157,
-      "homesDestroyed": 8101
+      "homesDestroyed": 8298
     },
     {
       "name": "Santa Elena",
-      "events": 189,
+      "events": 190,
       "deaths": 6,
       "injured": 0,
       "impacted": 0,
@@ -131,7 +131,7 @@
     },
     {
       "name": "Loja",
-      "events": 109,
+      "events": 112,
       "deaths": 0,
       "injured": 0,
       "impacted": 0,
@@ -1962,7 +1962,7 @@
     },
     {
       "province": "Bolívar",
-      "place": "Echeandía Echeandia",
+      "place": "Echeandía Echeandía",
       "openedOn": "2026-12-16",
       "families": 10,
       "people": 40
@@ -1983,10 +1983,10 @@
     },
     {
       "province": "Esmeraldas",
-      "place": "Esmeraldas Esmeraldas",
-      "openedOn": "2026-12-25",
-      "families": 31,
-      "people": 115
+      "place": "Esmeraldas Esmeraldas (cabecera Cantonal)",
+      "openedOn": "2026-12-06",
+      "families": 60,
+      "people": 189
     },
     {
       "province": "Esmeraldas",
@@ -2046,7 +2046,7 @@
     },
     {
       "province": "Guayas",
-      "place": "Salitre (urbina Jado) La Victoria",
+      "place": "Salitre (Urbina Jado) La Victoria",
       "openedOn": "2026-12-20",
       "families": 4,
       "people": 11
@@ -2116,7 +2116,7 @@
     },
     {
       "province": "Los Ríos",
-      "place": "Ventanas Los Ángeles",
+      "place": "Ventanas Los Angeles",
       "openedOn": "2026-12-02",
       "families": 14,
       "people": 43
