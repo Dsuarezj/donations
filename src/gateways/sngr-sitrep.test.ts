@@ -152,9 +152,77 @@ describe("parseSitrep with the layout introduced in report 137", () => {
   });
 });
 
+describe("parseSitrep with the Personas extraviadas column", () => {
+  const reportWithMissingColumn = [
+    "Fecha y hora de publicación: martes, 29 de diciembre de 2026 - 11:19:23 / página 1 de 17",
+    "SitRep 172 – Lluvias con incidencia del Evento El Niño, del 29 de agosto de 2026 a la fecha",
+    "afectando a 24 provincias, 196 cantones y 750 parroquias.",
+    "4. Detalle de afectaciones por provincias",
+    "Nro. de eventos",
+    "Personas fallecidas",
+    "Personas heridas",
+    "Personas extraviadas",
+    "Personas impactadas",
+    "Personas afectadas",
+    "Personas damnificadas",
+    "Familias afectadas",
+    "Familias damnificadas",
+    "Viviendas afectadas",
+    "Viviendas destruidas",
+    "1 Los Ríos 389 8 15 - 119.749 42.675 77.074 15.107 41.975 16.344 40 8 - 3 - 15 1 11 13,35 5.816,14 8.471,55 - 10",
+    "3 Manabí 422 34 49 2 73.099 46.088 27.011 14.988 13.185 27.453 145 1 1 7 1 13 1 4 19,68 908,70 893,25 705 1.857",
+    "25 Total general 3.711 111 93 2 384.967 193.232 191.735 70.025 101.966 96.970 405 87 23 212 15 241 61 143 107,49 19.793,82 33.339,97 1.096 3.783"
+  ].join("\n");
+
+  const parsedWithMissing = parseSitrep(reportWithMissingColumn, "https://example.org/sitrep-172.pdf");
+
+  it("should read national totals without shifting columns when Personas extraviadas is present", () => {
+    expect(parsedWithMissing.national).toMatchObject({
+      events: 3711,
+      deaths: 111,
+      injured: 93,
+      impacted: 384967,
+      affected: 193232,
+      displaced: 191735,
+      familiesAffected: 70025,
+      familiesDisplaced: 101966,
+      homesAffected: 96970,
+      homesDestroyed: 405
+    });
+  });
+
+  it("should read province rows without shifting columns when Personas extraviadas is present", () => {
+    expect(parsedWithMissing.provinces.find((province) => province.name === "Manabí")).toMatchObject({
+      events: 422,
+      deaths: 34,
+      injured: 49,
+      impacted: 73099,
+      affected: 46088,
+      displaced: 27011,
+      familiesAffected: 14988,
+      familiesDisplaced: 13185,
+      homesAffected: 27453,
+      homesDestroyed: 145
+    });
+  });
+});
+
 describe("findSnapshotProblems", () => {
   it("rejects a document that is not a national report", () => {
     expect(findSnapshotProblems(parseSitrep("Informe provincial sin tabla", "")).length).toBeGreaterThan(0);
+  });
+
+  it("should report a problem when national impacted does not match affected plus displaced", () => {
+    const shiftedSnapshot = {
+      ...snapshot,
+      national: {
+        ...snapshot.national,
+        impacted: 2,
+        affected: 384967,
+        displaced: 193232
+      }
+    };
+    expect(findSnapshotProblems(shiftedSnapshot).length).toBeGreaterThan(0);
   });
 });
 

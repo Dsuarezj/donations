@@ -147,19 +147,10 @@ function parseCount(value: string): number {
   return Number(value.replace(",", "."));
 }
 
-function toProvince(name: string, values: number[]): SitrepProvince {
-  const [
-    events,
-    deaths,
-    injured,
-    impacted,
-    affected,
-    displaced,
-    familiesAffected,
-    familiesDisplaced,
-    homesAffected,
-    homesDestroyed
-  ] = values;
+function toProvince(name: string, values: number[], hasMissingColumn = false): SitrepProvince {
+  const [events, deaths, injured, ...remaining] = values;
+  const [impacted, affected, displaced, familiesAffected, familiesDisplaced, homesAffected, homesDestroyed] =
+    hasMissingColumn ? remaining.slice(1) : remaining;
   return {
     name,
     events,
@@ -176,6 +167,7 @@ function toProvince(name: string, values: number[]): SitrepProvince {
 }
 
 function parseProvinceTable(lines: string[]) {
+  const hasMissingColumn = lines.some((line) => /^Personas extraviadas$/i.test(line));
   const provinces: SitrepProvince[] = [];
   let total: SitrepProvince | undefined;
   let pending = "";
@@ -191,12 +183,12 @@ function parseProvinceTable(lines: string[]) {
     }
     const values = row[3].split(" ").map(parseCount);
     if (placeKey(row[2]).startsWith("total")) {
-      total = toProvince("Total", values);
+      total = toProvince("Total", values, hasMissingColumn);
       continue;
     }
     const name = canonicalProvince(row[2]);
     if (name && !provinces.some((province) => province.name === name)) {
-      provinces.push(toProvince(name, values));
+      provinces.push(toProvince(name, values, hasMissingColumn));
     }
   }
   return { provinces, total };
@@ -389,6 +381,15 @@ export function findSnapshotProblems(snapshot: SitrepSnapshot): string[] {
     Math.abs(provinceSum - snapshot.national.impacted) > snapshot.national.impacted * 0.02
   ) {
     problems.push(`province rows add up to ${provinceSum}, but the national total is ${snapshot.national.impacted}`);
+  }
+  const impactedBreakdown = snapshot.national.affected + snapshot.national.displaced;
+  if (
+    snapshot.national.impacted > 0 &&
+    Math.abs(impactedBreakdown - snapshot.national.impacted) > snapshot.national.impacted * 0.02
+  ) {
+    problems.push(
+      `affected plus displaced add up to ${impactedBreakdown}, but national impacted is ${snapshot.national.impacted}`
+    );
   }
   return problems;
 }
