@@ -43,6 +43,10 @@
     "lat": 0.3287,
     "lng": -79.4726
   },
+  "esmeraldas/rioverde": {
+    "lat": 1.0742,
+    "lng": -79.4125
+  },
   "guayas/guayaquil": {
     "lat": -2.1901,
     "lng": -79.8869
@@ -110,6 +114,10 @@
   "los rios/ventanas": {
     "lat": -1.3254,
     "lng": -79.3352
+  },
+  "los rios/vinces": {
+    "lat": -1.5235,
+    "lng": -79.766
   },
   "manabi/bolivar": {
     "lat": -0.9258,
