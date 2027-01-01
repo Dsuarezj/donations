@@ -1,28 +1,28 @@
 {
   "report": {
-    "number": 176,
+    "number": 177,
     "publishedOn": "2026-12-31",
-    "publishedAt": "2026-12-31T12:11",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_176_Lluvias_29082026_al_31122026_12h09.pdf"
+    "publishedAt": "2026-12-31T15:18",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_177_Lluvias_29082026_al_31122026_15h07.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3817,
-    "deaths": 113,
+    "events": 3820,
+    "deaths": 114,
     "injured": 93,
-    "impacted": 403308,
+    "impacted": 403325,
     "affected": 196824,
-    "displaced": 206484,
+    "displaced": 206501,
     "familiesAffected": 71578,
-    "familiesDisplaced": 110578,
-    "homesAffected": 103365,
-    "homesDestroyed": 567,
+    "familiesDisplaced": 110583,
+    "homesAffected": 103370,
+    "homesDestroyed": 569,
     "provinces": 24,
     "cantons": 196,
     "parishes": 755,
-    "shelters": 44,
-    "shelteredFamilies": 913,
-    "shelteredPeople": 2826
+    "shelters": 45,
+    "shelteredFamilies": 944,
+    "shelteredPeople": 2922
   },
   "provinces": [
     {
@@ -56,18 +56,18 @@
       "events": 440,
       "deaths": 34,
       "injured": 49,
-      "impacted": 73808,
+      "impacted": 73825,
       "affected": 46477,
-      "displaced": 27331,
+      "displaced": 27348,
       "familiesAffected": 15415,
-      "familiesDisplaced": 13405,
-      "homesAffected": 27599,
-      "homesDestroyed": 146
+      "familiesDisplaced": 13410,
+      "homesAffected": 27602,
+      "homesDestroyed": 148
     },
     {
       "name": "Esmeraldas",
       "events": 307,
-      "deaths": 21,
+      "deaths": 22,
       "injured": 2,
       "impacted": 61583,
       "affected": 18037,
@@ -157,7 +157,7 @@
     },
     {
       "name": "Azuay",
-      "events": 118,
+      "events": 120,
       "deaths": 4,
       "injured": 1,
       "impacted": 588,
@@ -204,12 +204,12 @@
       "displaced": 78,
       "familiesAffected": 72,
       "familiesDisplaced": 24,
-      "homesAffected": 61,
+      "homesAffected": 63,
       "homesDestroyed": 2
     },
     {
       "name": "Carchi",
-      "events": 30,
+      "events": 31,
       "deaths": 2,
       "injured": 0,
       "impacted": 218,
@@ -371,7 +371,7 @@
       "homesDestroyed": 3,
       "deaths": 0,
       "missing": 0,
-      "sheltered": 0
+      "sheltered": 51
     },
     {
       "province": "Esmeraldas",
@@ -513,7 +513,7 @@
       "province": "Esmeraldas",
       "canton": "Esmeraldas",
       "parish": "Esmeraldas",
-      "sectors": "Las Orquídeas",
+      "sectors": "Las Orquideas",
       "kind": "Deslizamiento",
       "date": "2026-12-25",
       "affected": 0,
@@ -632,7 +632,7 @@
       "province": "Manabí",
       "canton": "Manta",
       "parish": "Tarqui",
-      "sectors": "Jocay, 4 De Noviembre, San Pedro, San Valentin, Calle 114 Tarquí, Maria Auxiliadora, Porvenir Alto, Miraflores",
+      "sectors": "Jocay, 4 De Noviembre, San Pedro, San Valentin, Calle 114 Tarquí, María Auxiliadora, Porvenir Alto, Miraflores",
       "kind": "Inundación",
       "date": "2026-12-18",
       "affected": 19764,
@@ -2234,7 +2234,7 @@
     },
     {
       "province": "Bolívar",
-      "place": "Echeandía Echeandia",
+      "place": "Echeandía Echeandía",
       "openedOn": "2026-12-16",
       "families": 9,
       "people": 15
@@ -2269,17 +2269,24 @@
     },
     {
       "province": "Esmeraldas",
+      "place": "Esmeraldas 5 De Agosto",
+      "openedOn": "2026-12-30",
+      "families": 31,
+      "people": 98
+    },
+    {
+      "province": "Esmeraldas",
       "place": "Esmeraldas Esmeraldas (cabecera Cantonal)",
       "openedOn": "2026-12-26",
       "families": 65,
-      "people": 162
+      "people": 166
     },
     {
       "province": "Esmeraldas",
       "place": "Esmeraldas Esmeraldas (cabecera Cantonal)",
       "openedOn": "2026-12-06",
-      "families": 52,
-      "people": 184
+      "families": 51,
+      "people": 183
     },
     {
       "province": "Esmeraldas",
@@ -2292,15 +2299,15 @@
       "province": "Esmeraldas",
       "place": "Esmeraldas Simón Plata Torres",
       "openedOn": "2026-12-29",
-      "families": 51,
-      "people": 161
+      "families": 49,
+      "people": 155
     },
     {
       "province": "Esmeraldas",
       "place": "Esmeraldas Tabiazo",
       "openedOn": "2026-12-26",
-      "families": 11,
-      "people": 32
+      "families": 14,
+      "people": 33
     },
     {
       "province": "Esmeraldas",
@@ -2495,8 +2502,8 @@
       "province": "Santa Elena",
       "place": "Santa Elena Santa Elena (cabecera Cantonal)",
       "openedOn": "2026-12-18",
-      "families": 3,
-      "people": 11
+      "families": 6,
+      "people": 19
     },
     {
       "province": "Santa Elena",
