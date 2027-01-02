@@ -1,33 +1,33 @@
 {
   "report": {
-    "number": 177,
-    "publishedOn": "2026-12-31",
-    "publishedAt": "2026-12-31T15:18",
-    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_177_Lluvias_29082026_al_31122026_15h07.pdf"
+    "number": 178,
+    "publishedOn": "2027-01-01",
+    "publishedAt": "2027-01-01T16:08",
+    "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2027/01/SitRep_No_178_Lluvias_29082026_al_01012027_16h07-1.pdf"
   },
   "national": {
     "name": "Total",
-    "events": 3820,
-    "deaths": 114,
+    "events": 3844,
+    "deaths": 116,
     "injured": 93,
-    "impacted": 403325,
-    "affected": 196824,
-    "displaced": 206501,
-    "familiesAffected": 71578,
-    "familiesDisplaced": 110583,
-    "homesAffected": 103370,
-    "homesDestroyed": 569,
+    "impacted": 404713,
+    "affected": 197302,
+    "displaced": 207411,
+    "familiesAffected": 71829,
+    "familiesDisplaced": 110905,
+    "homesAffected": 103737,
+    "homesDestroyed": 570,
     "provinces": 24,
     "cantons": 196,
     "parishes": 755,
-    "shelters": 45,
-    "shelteredFamilies": 944,
-    "shelteredPeople": 2922
+    "shelters": 49,
+    "shelteredFamilies": 949,
+    "shelteredPeople": 2933
   },
   "provinces": [
     {
       "name": "Los Ríos",
-      "events": 398,
+      "events": 400,
       "deaths": 8,
       "injured": 15,
       "impacted": 129740,
@@ -40,34 +40,34 @@
     },
     {
       "name": "Guayas",
-      "events": 891,
+      "events": 900,
       "deaths": 15,
       "injured": 6,
-      "impacted": 82426,
+      "impacted": 82963,
       "affected": 59524,
-      "displaced": 22902,
+      "displaced": 23439,
       "familiesAffected": 22358,
-      "familiesDisplaced": 12662,
-      "homesAffected": 18906,
+      "familiesDisplaced": 12820,
+      "homesAffected": 19032,
       "homesDestroyed": 4
     },
     {
       "name": "Manabí",
-      "events": 440,
+      "events": 442,
       "deaths": 34,
       "injured": 49,
-      "impacted": 73825,
-      "affected": 46477,
-      "displaced": 27348,
-      "familiesAffected": 15415,
-      "familiesDisplaced": 13410,
-      "homesAffected": 27602,
+      "impacted": 74561,
+      "affected": 46869,
+      "displaced": 27692,
+      "familiesAffected": 15628,
+      "familiesDisplaced": 13568,
+      "homesAffected": 27805,
       "homesDestroyed": 148
     },
     {
       "name": "Esmeraldas",
       "events": 307,
-      "deaths": 22,
+      "deaths": 24,
       "injured": 2,
       "impacted": 61583,
       "affected": 18037,
@@ -79,20 +79,20 @@
     },
     {
       "name": "El Oro",
-      "events": 258,
+      "events": 261,
       "deaths": 4,
       "injured": 0,
-      "impacted": 21129,
-      "affected": 7400,
-      "displaced": 13729,
-      "familiesAffected": 3980,
-      "familiesDisplaced": 9235,
-      "homesAffected": 8437,
+      "impacted": 21220,
+      "affected": 7484,
+      "displaced": 13736,
+      "familiesAffected": 4015,
+      "familiesDisplaced": 9237,
+      "homesAffected": 8471,
       "homesDestroyed": 5
     },
     {
       "name": "Santa Elena",
-      "events": 202,
+      "events": 205,
       "deaths": 6,
       "injured": 0,
       "impacted": 12275,
@@ -105,7 +105,7 @@
     },
     {
       "name": "Galápagos",
-      "events": 24,
+      "events": 25,
       "deaths": 2,
       "injured": 0,
       "impacted": 8527,
@@ -118,16 +118,16 @@
     },
     {
       "name": "Bolívar",
-      "events": 215,
+      "events": 216,
       "deaths": 3,
       "injured": 3,
-      "impacted": 5087,
-      "affected": 1882,
-      "displaced": 3205,
-      "familiesAffected": 720,
-      "familiesDisplaced": 1574,
-      "homesAffected": 731,
-      "homesDestroyed": 77
+      "impacted": 5108,
+      "affected": 1889,
+      "displaced": 3219,
+      "familiesAffected": 724,
+      "familiesDisplaced": 1577,
+      "homesAffected": 732,
+      "homesDestroyed": 78
     },
     {
       "name": "Loja",
@@ -144,7 +144,7 @@
     },
     {
       "name": "Santo Domingo de los Tsáchilas",
-      "events": 132,
+      "events": 133,
       "deaths": 5,
       "injured": 0,
       "impacted": 1032,
@@ -152,7 +152,7 @@
       "displaced": 306,
       "familiesAffected": 273,
       "familiesDisplaced": 111,
-      "homesAffected": 314,
+      "homesAffected": 317,
       "homesDestroyed": 9
     },
     {
@@ -160,8 +160,8 @@
       "events": 120,
       "deaths": 4,
       "injured": 1,
-      "impacted": 588,
-      "affected": 405,
+      "impacted": 586,
+      "affected": 403,
       "displaced": 183,
       "familiesAffected": 117,
       "familiesDisplaced": 56,
@@ -196,7 +196,7 @@
     },
     {
       "name": "Chimborazo",
-      "events": 84,
+      "events": 85,
       "deaths": 3,
       "injured": 2,
       "impacted": 326,
@@ -222,14 +222,14 @@
     },
     {
       "name": "Imbabura",
-      "events": 58,
+      "events": 59,
       "deaths": 2,
       "injured": 2,
-      "impacted": 208,
-      "affected": 144,
-      "displaced": 64,
-      "familiesAffected": 34,
-      "familiesDisplaced": 24,
+      "impacted": 213,
+      "affected": 141,
+      "displaced": 72,
+      "familiesAffected": 33,
+      "familiesDisplaced": 25,
       "homesAffected": 50,
       "homesDestroyed": 2
     },
@@ -513,7 +513,7 @@
       "province": "Esmeraldas",
       "canton": "Esmeraldas",
       "parish": "Esmeraldas",
-      "sectors": "Las Orquideas",
+      "sectors": "Las Orquídeas",
       "kind": "Deslizamiento",
       "date": "2026-12-25",
       "affected": 0,
@@ -632,7 +632,7 @@
       "province": "Manabí",
       "canton": "Manta",
       "parish": "Tarqui",
-      "sectors": "Jocay, 4 De Noviembre, San Pedro, San Valentin, Calle 114 Tarquí, María Auxiliadora, Porvenir Alto, Miraflores",
+      "sectors": "Jocay, 4 De Noviembre, San Pedro, San Valentín, Calle 114 Tarqui, María Auxiliadora, Porvenir Alto, Miraflores",
       "kind": "Inundación",
       "date": "2026-12-18",
       "affected": 19764,
@@ -2234,7 +2234,7 @@
     },
     {
       "province": "Bolívar",
-      "place": "Echeandía Echeandía",
+      "place": "Echeandía Echeandia",
       "openedOn": "2026-12-16",
       "families": 9,
       "people": 15
@@ -2247,6 +2247,34 @@
       "people": 39
     },
     {
+      "province": "El Oro",
+      "place": "Santa Rosa Jumón (satélite)",
+      "openedOn": "2027-01-01",
+      "families": 6,
+      "people": 15
+    },
+    {
+      "province": "El Oro",
+      "place": "Santa Rosa Jumón (satélite)",
+      "openedOn": "2027-01-01",
+      "families": 4,
+      "people": 13
+    },
+    {
+      "province": "El Oro",
+      "place": "Santa Rosa Santa Rosa",
+      "openedOn": "2026-12-31",
+      "families": 1,
+      "people": 5
+    },
+    {
+      "province": "El Oro",
+      "place": "Santa Rosa Torata",
+      "openedOn": "2026-12-31",
+      "families": 1,
+      "people": 2
+    },
+    {
       "province": "Esmeraldas",
       "place": "Atacames Atacames",
       "openedOn": "2026-12-26",
@@ -2255,7 +2283,7 @@
     },
     {
       "province": "Esmeraldas",
-      "place": "Atacames Sua (cab. En La Bocana)",
+      "place": "Atacames Súa (cab. en La Bocana)",
       "openedOn": "2026-12-26",
       "families": 55,
       "people": 202
@@ -2276,14 +2304,14 @@
     },
     {
       "province": "Esmeraldas",
-      "place": "Esmeraldas Esmeraldas (cabecera Cantonal)",
+      "place": "Esmeraldas Esmeraldas (cabecera Cantónal)",
       "openedOn": "2026-12-26",
-      "families": 65,
-      "people": 166
+      "families": 64,
+      "people": 148
     },
     {
       "province": "Esmeraldas",
-      "place": "Esmeraldas Esmeraldas (cabecera Cantonal)",
+      "place": "Esmeraldas Esmeraldas (cabecera Cantónal)",
       "openedOn": "2026-12-06",
       "families": 51,
       "people": 183
@@ -2306,8 +2334,8 @@
       "province": "Esmeraldas",
       "place": "Esmeraldas Tabiazo",
       "openedOn": "2026-12-26",
-      "families": 14,
-      "people": 33
+      "families": 12,
+      "people": 32
     },
     {
       "province": "Esmeraldas",
@@ -2334,8 +2362,8 @@
       "province": "Galápagos",
       "place": "Santa Cruz Puerto Ayora",
       "openedOn": "2026-11-03",
-      "families": 32,
-      "people": 71
+      "families": 28,
+      "people": 66
     },
     {
       "province": "Guayas",
@@ -2346,7 +2374,7 @@
     },
     {
       "province": "Guayas",
-      "place": "Balzar Balzar (cabecera Cantonal)",
+      "place": "Balzar Balzar (cabecera Cantónal)",
       "openedOn": "2026-12-09",
       "families": 29,
       "people": 117
@@ -2360,7 +2388,7 @@
     },
     {
       "province": "Guayas",
-      "place": "Salitre (urbina Jado) La Victoria",
+      "place": "Salitre (Urbina Jado) La Victoria",
       "openedOn": "2026-12-20",
       "families": 4,
       "people": 11
@@ -2374,7 +2402,7 @@
     },
     {
       "province": "Los Ríos",
-      "place": "Babahoyo Babahoyo (cabecera Cantonal)",
+      "place": "Babahoyo Babahoyo (cabecera Cantónal)",
       "openedOn": "2026-12-23",
       "families": 39,
       "people": 113
@@ -2451,7 +2479,7 @@
     },
     {
       "province": "Manabí",
-      "place": "Montecristi Montecristi (cabecera Cantonal)",
+      "place": "Montecristi Montecristi (cabecera Cantónal)",
       "openedOn": "2026-11-09",
       "families": 1,
       "people": 6
@@ -2465,7 +2493,7 @@
     },
     {
       "province": "Manabí",
-      "place": "Sucre Bahía De Caráquez (cabecera Cantonal)",
+      "place": "Sucre Bahía De Caráquez (cabecera Cantónal)",
       "openedOn": "2026-12-18",
       "families": 35,
       "people": 101
@@ -2493,21 +2521,28 @@
     },
     {
       "province": "Santa Elena",
-      "place": "Santa Elena Santa Elena (cabecera Cantonal)",
+      "place": "Santa Elena Santa Elena (cabecera Cantónal)",
       "openedOn": "2026-12-18",
       "families": 38,
       "people": 121
     },
     {
       "province": "Santa Elena",
-      "place": "Santa Elena Santa Elena (cabecera Cantonal)",
+      "place": "Santa Elena Santa Elena (cabecera Cantónal)",
+      "openedOn": "2026-12-18",
+      "families": 3,
+      "people": 11
+    },
+    {
+      "province": "Santa Elena",
+      "place": "Santa Elena Santa Elena (cabecera Cantónal)",
       "openedOn": "2026-12-18",
       "families": 6,
       "people": 19
     },
     {
       "province": "Santa Elena",
-      "place": "Santa Elena Santa Elena (cabecera Cantonal)",
+      "place": "Santa Elena Santa Elena (cabecera Cantónal)",
       "openedOn": "2026-12-18",
       "families": 8,
       "people": 20
